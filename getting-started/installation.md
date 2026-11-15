@@ -1,0 +1,188 @@
+# Installation
+
+## Requirements
+
+- **Windows 10 or 11, x64.** Linux comes later; for macOS there is a
+  [test build](#macos-test-build).
+- **Firefox** (optional, version 140 or newer): installed the usual way, if you want Firefox
+  views. rBrowser drives your installed Firefox with a profile of its own; it never touches your
+  personal profile. See [Engines](engines#firefox).
+- **Node.js is not needed.** The package carries its own pinned Node runtime for WebKit, flows and
+  Lighthouse. You can point rBrowser at another one under **Settings › Engines › Node runtime**
+  (`engines.nodePath`); it must have the same major version, see [Engines](engines).
+- **WSL** (optional): only if your projects live inside a WSL distribution; see
+  [WSL setup](wsl-setup).
+
+## Install
+
+The package is portable: no installer and no administrator rights.
+
+1. Unpack the whole `rbrowser-<version>-windows-x64.zip` into a folder of your own, e.g.
+   `C:\Tools\rbrowser-<version>-windows-x64`. Do not start `rbrowser.exe` from inside the ZIP,
+   and do not put it on a WSL share (`\\wsl.localhost\...`): the browser sandbox refuses both.
+2. Start `rbrowser.exe`.
+
+### From a terminal
+
+In PowerShell or cmd, type `rbrowser`, not `rbrowser.exe`: that runs `rbrowser.com`, the console
+twin, which waits for a command and shows its output (`rbrowser.exe` is a window program; a shell
+neither waits for it nor shows what it prints). In the app folder PowerShell needs `.\`:
+
+```powershell
+cd C:\Tools\rbrowser-<version>-windows-x64
+.\rbrowser init --url https://example.com
+```
+
+To type `rbrowser ...` in any folder, put the app folder on your `PATH`: **Settings › System ›
+About › Advanced system settings › Environment Variables**, select `Path` under your user
+variables, **Edit › New**, paste the folder, and open a new terminal. See
+[Command line](cli).
+
+### What is in the ZIP
+
+| In the folder | What it is |
+| --- | --- |
+| `rbrowser.exe`, `rbrowser.dll` | rBrowser: Chromium's sandboxed start-up program with rBrowser's icon and version, and the app itself |
+| `rbrowser.com` | The console twin for PowerShell and cmd: `rbrowser ...` in a terminal waits for a command and shows its output |
+| `libcef.dll`, `*.pak`, `*.dat`, `*.bin`, `locales\` | The Chromium runtime (CEF) |
+| `ui\` | The shell UI: toolbar, settings, dialogs |
+| `node\node.exe` | The pinned Node runtime, with its `LICENSE` |
+| `sidecar\` | The Node sidecar (`dist\main.js` and Playwright's `playwright-core`), which runs WebKit, flows and Lighthouse; started only when one of them is needed |
+| `plugins\` | The bundled first-party plugins, signed (in 0.1 the breakpoint analyser) |
+| `crash_reporter.cfg` | Keeps crash dumps on this machine; nothing is uploaded |
+| `README.txt` | Start, SmartScreen, portable mode, diagnostics |
+| `VERSION.txt` | The version, the commit and the bundled CEF and Node versions |
+| `LICENSE`, `NOTICE`, `licenses\chromium-credits.html` | rBrowser's licence (GPL-3.0-or-later), the bundled third-party software and its licences, Chromium's credits |
+| `CHANGELOG.md` | What changed |
+
+The `rbrowser-wsl` helper is not in the package yet. WebKit is not in it either: you
+download it once, see below.
+
+### Windows SmartScreen
+
+The builds are **unsigned**. On first start Windows Defender SmartScreen may say *"Windows
+protected your PC"*. Choose **More info › Run anyway** — only for a ZIP you downloaded from
+rBrowser's [releases](https://github.com/degoya/rBrowser/releases). Windows remembers the decision
+for this file.
+
+Code signing is **prepared but switched off**: the packaging can sign `rbrowser.exe`,
+`rbrowser.dll` and the CEF libraries with an Authenticode certificate (SHA-256, with a timestamp),
+and the release workflow is ready for it. It is switched on with the public release
+*(planned, 1.1)*; until then no signature is checked or shown. See [Updates](updates).
+
+### Portable mode
+
+Create an empty file named `portable` (no extension) beside `rbrowser.exe`. Settings, logs and
+browser profiles then live in a `data\` folder beside `rbrowser.exe` instead of your user
+profile. Delete the file to switch back; the `data\` folder stays until you delete it. The ZIP
+never carries `portable` or `data\` itself.
+
+### Downloaded on demand
+
+- **ffmpeg** (LGPL build) is downloaded only when you ask for it - **Video: download ffmpeg**
+  (`⌘ X F`) after the first recording told you what it needs - checked against its SHA-256 and
+  stored in `%LOCALAPPDATA%\rBrowser\tools\ffmpeg\<version>\`. See
+  [Video recording](video). *(built, 0.8; the download mirror is not online yet)*
+- **WebKit** is Playwright's build of the version the bundled `playwright-core` names. **Update
+  engines (download WebKit)** (`⌘ V U`, or the command palette) downloads it into
+  `%LOCALAPPDATA%\rBrowser\ms-playwright` (**Settings › Engines › WebKit/Playwright ›
+  Playwright browsers folder** chooses another folder); the status line shows the progress, and
+  a second run says it is installed already. The archive is checked against a SHA-256 pin. See
+  [Engines](engines).
+
+## macOS (test build)
+
+> **A test build, not a release.** It has not been tried on a Mac yet, is built on GitHub's macOS
+> runners only, and lacks parts of the Windows package (below). Code signing by a registered
+> developer and notarisation come later *(1.1)*.
+
+**Requirements:** macOS 13 or later. There is one build per processor - pick the one for your
+Mac (Apple menu › **About This Mac**, *Chip*):
+
+| Your Mac | File |
+| --- | --- |
+| Apple Silicon (M1 and later) | `rbrowser-<version>-macos-aarch64.dmg` or `.zip` |
+| Intel | `rbrowser-<version>-macos-x86_64.dmg` or `.zip` |
+
+**Install.** Open the DMG and drag **rBrowser** into **Applications**, or double-click the ZIP and
+move `rBrowser.app` into **Applications**.
+
+**First start - Gatekeeper.** The app is signed ad hoc, not notarised, so macOS refuses it at the
+first start. Either:
+
+- open **System Settings › Privacy & Security**, scroll to the message about rBrowser, click
+  **Open Anyway**, start rBrowser again and confirm; or
+- remove the quarantine flag once in Terminal:
+
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/rBrowser.app
+  ```
+
+macOS remembers the decision. Only do this for a build you got from the team.
+
+**Command line.** The executable inside the bundle takes the same commands as on Windows:
+
+```bash
+/Applications/rBrowser.app/Contents/MacOS/rbrowser --help
+/Applications/rBrowser.app/Contents/MacOS/rbrowser open ~/work/my-site
+```
+
+**Not in the test build yet:**
+
+- WebKit views, flows and Lighthouse: the bundle carries no Node runtime and no sidecar.
+- Firefox and WebKit inside the grid cells: they open as windows of their own.
+- The right mouse button on a label strip, the middle-button pan of the canvas, the title bar in
+  rBrowser's dark theme, a dialog for an error before the window opens (it goes to the terminal).
+- Shortcuts are shown with `Ctrl`, not the macOS symbols; the bindings are the Windows ones.
+- The Chromium sandbox of the helper processes.
+- Folders after the Linux pattern, not `~/Library`: settings in `~/.config/rbrowser/`, logs,
+  profiles and instance files in `~/.local/state/rBrowser/` (logs in `logs/`).
+
+`rbrowser diagnostics --out <folder>` packs the logs and the settings (secrets masked) into a ZIP
+for a bug report, as on Windows.
+
+## Open a project
+
+```text
+rbrowser.exe C:\work\my-site
+rbrowser.exe --project \\wsl.localhost\Ubuntu\home\me\my-site http://localhost:5173
+```
+
+All commands and options: [Command line](cli).
+
+- **No config yet.** A folder without `.rbrowser/config.json` opens with the default grid. Run
+  `rbrowser init --url <your site>` in it, or **Find CSS breakpoints** (`⌘ B A`) in the window:
+  the [breakpoint analyser](breakpoint-analyzer) reads your site's CSS and proposes
+  breakpoints.
+- **A project you have not trusted.** Until you trust a project, rBrowser shows its breakpoints
+  and layout but blocks its flows, plugins, mocks and network overrides; a badge in the toolbar
+  says so. **Trust this project** (`⌘ , G`) lifts the block. See
+  [Workspace trust](workspace-trust).
+
+`⌘` is the leader chord `Ctrl+Shift+Space`.
+
+## Where rBrowser keeps its files
+
+| What | Where | Portable mode |
+| --- | --- | --- |
+| Your settings and shortcuts | `%APPDATA%\rBrowser\settings.json` | `data\settings.json` |
+| The projects you trust | `%APPDATA%\rBrowser\trust.json` | `data\trust.json` |
+| Logs | `%LOCALAPPDATA%\rBrowser\logs` | `data\local\logs` |
+| Browser profiles, one per project | `%LOCALAPPDATA%\rBrowser\profiles` | `data\local\profiles` |
+| Instance files of the running windows | `%LOCALAPPDATA%\rBrowser\instances` | `data\local\instances` |
+| Diagnostics ZIPs | `%LOCALAPPDATA%\rBrowser\diagnostics` | `data\local\diagnostics` |
+| WebKit, Playwright's build (`engines.playwrightBrowsersPath` moves it) | `%LOCALAPPDATA%\rBrowser\ms-playwright` | the same; it does not move into `data\` |
+| Downloaded tools *(planned)* | `%LOCALAPPDATA%\rBrowser\tools` | |
+| Project config | `.rbrowser\` in the project | `.rbrowser\` in the project |
+
+Nothing is sent anywhere. To report a problem, run `rbrowser diagnostics` (or **Create
+diagnostics ZIP**, `⌘ , D`): it packs logs, crash dumps, versions and your config without
+secrets into a ZIP you attach by hand.
+
+## Building from source
+
+rBrowser is cross-built from WSL2 with cargo-xwin: see [Building](building) for the
+pinned versions and the commands.
+`scripts/package-windows.sh` builds the ZIP into `artifacts/windows/`, and
+`scripts/run-windows.sh --package` unpacks it into `%LOCALAPPDATA%\rbrowser-package\` and starts
+it, as a tester would.

@@ -1,0 +1,164 @@
+# Sessions and environments
+
+## Environments
+
+Most sites run in several places: on your machine, on staging, live. An **environment** names
+one of them, and rBrowser switches every view between them while keeping the page you are on.
+
+Define them in `.rbrowser/config.json` (**Settings › Project › Environments**, `environments`):
+
+```json
+"environments": [
+  { "id": "local",   "url": "http://localhost:5173",       "color": "#2e7d32" },
+  { "id": "staging", "url": "https://staging.example.com", "color": "#f9a825" },
+  { "id": "live",    "url": "https://www.example.com",     "color": "#c62828" }
+]
+```
+
+| Field | What it is |
+| --- | --- |
+| `id` | A unique name, shown in the toolbar |
+| `url` | The environment's origin |
+| `color` | Optional: the colour of the frame around the grid, as `#rrggbb` |
+
+### Switching
+
+Pick the environment in the toolbar's **Environment** select, or use the keys:
+
+| Keys | Command | What it does |
+| --- | --- | --- |
+| `⌘ E 1` ... `⌘ E 9` | `environments.switch.1` ... `9` | The first to ninth environment of the config |
+| `⌘ E E` | `environments.select` | The next environment in config order |
+
+`⌘` is the leader `Ctrl+Shift+Space` (see [Keyboard shortcuts](keyboard-shortcuts)).
+Both are covered by the MCP tool `environment_set`.
+
+When you switch, **every view** loads its current page in the new environment: only the
+environment's part of the address changes, the **path, query and hash stay**. On `local` at
+`/products/42?x=1#top`, switching to `staging` opens
+`https://staging.example.com/products/42?x=1#top` in every view. A view that shows no web page
+(such as `about:blank`) opens the environment's URL itself.
+
+### The colour frame
+
+With a `color`, a thin frame in that colour runs around the grid, and the toolbar shows a swatch
+of it beside the select. Give live a warning colour and you always see where you are.
+
+### At start
+
+rBrowser starts in the environment the start URL belongs to, else in the first one of the
+config. Editing the environments while rBrowser runs keeps the current one when it still exists.
+
+## Comparing environments
+
+> **Built for 0.8, not accepted on Windows yet.** A panel for the results, a colour frame per
+> cell and a split layout for the live comparison are *planned*; for now the run writes an HTML
+> report.
+
+Is staging the same as your machine? Is live? Two ways to find out, both over the environments
+above:
+
+| Keys | Command | What it does |
+| --- | --- | --- |
+| `⌘ E C` | `env.compare.live` | The active view's breakpoint once per environment, side by side and synced; again returns to your grid |
+| `⌘ E R` | `env.compare.run` | A pixel-diff run: every environment × breakpoint, one image per pair |
+| `⌘ E O` | `env.compare.report` | Opens the last run's report in the active view |
+
+### Live, side by side
+
+`⌘ E C` replaces the grid with one row: the active view's breakpoint once in each environment,
+each on the page you were on under its own host. Sync stays on - click an internal link in one
+view and every view follows **to the same path in its own environment**; a link to another host
+is not rewritten. While the comparison shows, the colour frame around the grid is off. `⌘ E C`
+again brings back your grid and environment.
+
+### The diff run
+
+`⌘ E R` captures the active view's page in **every environment and breakpoint** - in hidden views,
+so the grid stays usable meanwhile - and compares every pair of environments per breakpoint pixel
+by pixel. It waits like [Sitemap capture](sitemap-capture) does (load, a quiet network, the
+selectors and banner selectors of **Settings › Capture › Sitemap**), plus **Extra wait**. Only
+Chromium breakpoints are captured. One run at a time.
+
+The results go to `.rbrowser/out/env-compare/<run>/`: the screenshots, a difference image per
+pair, `report.json` and `report.html`. The report works offline: a matrix of environment pairs ×
+breakpoints with the share of differing pixels, and per cell the two images side by side, a
+slider between them, the difference image and a link to the page. `⌘ E O` opens it.
+
+### Settings
+
+Under **Settings › Capture › Environment compare**, for the project or locally
+([reference](settings#environment-compare)):
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Environments** (`envCompare.environments`) | empty: all | The environments compared |
+| **Breakpoints** (`envCompare.breakpoints`) | empty: all Chromium ones | The breakpoints of a diff run |
+| **Colour threshold** (`envCompare.threshold`) | empty: `visual.threshold` | How different two pixels may be and still count as equal (0 to 1) |
+| **Tolerated difference** (`envCompare.maxDiffPercent`) | 0 | The share of differing pixels, in percent, up to which two environments count as the same |
+| **Full page** (`envCompare.fullPage`) | on | The whole page, not only the viewport |
+| **Extra wait** (`envCompare.waitMs`) | 0 | A further pause before each screenshot, in ms |
+| **Shots at once** (`envCompare.parallel`) | 4 | Hidden views working at the same time (1 to 8) |
+
+### For AI agents
+
+- `env_compare_live` shows or leaves the live comparison (`target`, `environments`, `enabled`).
+- `env_compare` starts a diff run: `target`, `environments` (at least two), `paths` (`/about`, or
+  a URL under an environment - another host is refused), `breakpoints`, `fullPage`, `threshold`. It
+  answers at once with a `runId` and the folder.
+- `env_compare_result` (`runId`, the latest when absent) answers the state and, per path,
+  environment pair and breakpoint, `same`, `differs`, `sizeMismatch`, `failed` or `pending` with
+  the share of differing pixels and the difference image.
+
+See [MCP tools](mcp-tools).
+
+## Sessions
+
+By default every Chromium view shares **one session**: one set of cookies, cache and storage, so
+a login in one view logs in every view. A **named session** gives views a set of their own - logged
+in as `admin` in one view, as a customer in another, side by side.
+
+```json
+"sessions": ["default", "admin"],
+"sessionColors": { "admin": "#c62828" },
+"breakpoints": [
+  { "id": "mobile",  "device": "iphone-15" },
+  { "id": "admin-desktop", "width": 1440, "height": 900, "session": "admin" }
+]
+```
+
+| Field | What it is |
+| --- | --- |
+| `sessions` | The named sessions (**Settings › Project › Sessions**); `default` always exists |
+| `sessionColors` | Optional: the badge colour of a session as `#rrggbb`; a session without one gets a colour of its own |
+| `breakpoints[].session` | The session of that breakpoint's view; `default` when absent |
+
+A view in a named session shows a small **badge in the session's colour** beside its label;
+`default` shows none.
+
+### Changing a view's session
+
+- `⌘ E S` (**Choose the session of the active view…**) picks the session; rBrowser recreates the
+  view in it and loads the page again. MCP: `session_assign`.
+- `⌘ E K` (**Clear a session's data…**) deletes one session's cookies, cache and storage, after
+  you confirm; only the views of that session are logged out. MCP: `session_clear`.
+
+### Sessions and sync
+
+Sync runs across sessions as usual, with one exception: a form submit. With **One leader per
+session** (`sync.leaderPerSession`, on) every session has a leader of its own, so a synced login
+form is posted once per session - the `default` views log in as one user, the `admin` view as
+the admin. Off, the active view alone submits, as without sessions. See
+[Sync › Submit only once](sync#submit-only-once).
+
+### After a restart
+
+Sessions live on disk in rBrowser's local data folder for the project, so a login with a
+persistent cookie survives a restart. **Session cookies** - cookies without an expiry date, which
+many logins use - end when rBrowser closes, as in a browser. **Keep session cookies**
+(`sessions.persistSessionCookies`, a user setting under **Settings › Security & Privacy ›
+Sessions**, off) keeps them on disk too; it takes effect at the next start, and MCP cannot change
+it.
+
+Sessions are not a security boundary between projects: they only separate cookies and storage
+inside the project's own profile. Firefox and WebKit windows have profiles of their own.

@@ -1,0 +1,196 @@
+# Engines
+
+rBrowser shows your site in three engines. Which versions you have is on **Settings › About**
+(`⌘ , A`, see [About and licences](about)).
+
+| Engine | What it is | Where it runs |
+| --- | --- | --- |
+| **Chromium** | The Chromium of the bundled CEF runtime | Every view of the grid |
+| **Firefox** | Your installed Firefox, driven over WebDriver BiDi with a profile of its own | Windows of their own, kept in sync |
+| **WebKit** | Playwright's WebKit build - close to Safari's engine, but **not Safari** | Windows of their own, kept in sync, labelled "WebKit (not Safari)" |
+
+A breakpoint chooses its engine in the config: `"engine": "firefox"` or `"engine": "webkit"`
+(`chromium` when absent):
+
+```json
+"breakpoints": [
+  { "id": "mobile", "device": "iphone-15" },
+  { "id": "mobile-webkit", "device": "iphone-15", "engine": "webkit" },
+  { "id": "desktop-firefox", "width": 1440, "height": 900, "engine": "firefox" }
+]
+```
+
+## Chromium
+
+Chromium comes with rBrowser; you install nothing. It follows Chromium's releases through new
+rBrowser packages, and rBrowser warns at start-up when its build is older than six weeks
+(**Settings › General › Updates**). The views run in Chromium's sandbox; see
+[Grid and views](grid-and-views#sandbox) for the rare machine where it does not start.
+Unpacked Chrome extensions load into the Chromium views: see [Chrome extensions](extensions).
+
+## External windows: in the cell
+
+Firefox and WebKit cannot be embedded in rBrowser's process like Chromium, so each of their views
+runs in a **window of its own**, placed beside the main window (**Window placement**,
+`engines.external.placement`: `beside`, `monitor:<n>`, or `remember` - where it was last;
+restoring that after a restart of rBrowser is not built yet).
+
+**Experimental, off by default:** with **Views in their cells** (`engines.external.embed`) on,
+that window **sits in the view's grid cell** like a Chromium view: rBrowser makes the main window
+its owner, takes its frame, title bar and taskbar entry away - Firefox gets a profile without
+tabs and address bar, the WebKit shell loses its menu bar and toolbar - and keeps the window over
+the cell through every layout, move, resize, minimise, restore, mode switch and canvas pan; a
+cell reaching outside the grid area is clipped. The cell behaves like a Chromium cell: label
+strip, engine badge (**in its cell**), active on a click, and the page is shown at the
+**breakpoint's width scaled to the cell**; a zoomed cell changes the factor, and screenshots stay
+breakpoint-sized. Keys pressed inside the engine window go to the page, not to rBrowser's
+shortcuts. While the window starts, and when embedding fails (the log names the reason), the cell
+shows Chromium's rendering underneath.
+
+- **Firefox renders every view at one factor** - the smallest of its cells' - because Firefox
+  scales a window only through its profile; a wider cell shows its page smaller than the cell,
+  and a changed factor **restarts Firefox** with its pages. WebKit scales per view: a changed
+  factor opens a new window, bound to its cell again. Every WebKit view runs in a process of its
+  own, so each window is tied to its view.
+- `⌘ V D` (*Arrange external windows*) shows every such view as a window of its own beside the
+  main window again, *Pop out* (`⌘ V X`) one of them; *Pop in* (`⌘ V V`) puts one back into its
+  cell. MCP's `views_list` answers `embedded: true|false`.
+- A cell's new size is applied once it has rested for 300 ms, so dragging the window edge
+  restarts nothing on the way. WebKit reports the cell's factor as `devicePixelRatio`; the
+  emulation report marks the breakpoint's DPR as approximated.
+- **Scale the page to the cell** (`engines.external.scaleToCell`, on) switches the scaling off:
+  the window then shows the page at 100 %, cut to the cell.
+- The setting stays off until the embedding is accepted on Windows.
+
+The view's cell shows a **tile** with the engine, its state and the buttons **Show window** and
+**Restart** (**Show external views in the grid**, `engines.external.showTiles`).
+
+- **One window per view.** The window stays across layout modes, presets and config reloads as
+  long as the view's breakpoint and engine stay; focus mode closes it with the view and opens it
+  once again on the way back. A view whose breakpoint moves to another engine closes its window
+  before the new one opens. Every start is logged with its reason (new view, engine changed,
+  crashed, reopened by user), so a diagnostics ZIP shows why a window opened.
+- **Closing a window by hand keeps it closed.** The tile says **window closed** with **Open
+  again**; **Restart an external engine** (`⌘ R E`) or the MCP tool `engine_restart` opens it
+  again with its last page. Firefox quitting with its last window counts as closed, too. MCP's
+  `views_list` answers `externalWindow: open` or `closed` per external view.
+- **A crash restarts the window** with its last page, at most three times in a row, while
+  **Restart after a crash** (`engines.external.restartOnCrash`, on; `autoRestart` before 0.8 still
+  reads) is on; off leaves the tile at **engine stopped** with **Restart**. A start that fails
+  names its reason at the tile, with **Restart**; nothing retries on its own.
+- `⌘ V W` brings the external windows to the front.
+- The windows close with rBrowser.
+
+They take part in [sync](sync) like the grid's views: they follow navigation, scrolling,
+clicks, keys and text, and with **Firefox leads the sync too** (`engines.firefox.syncSource`) and
+**Sync from WebKit windows** (`engines.webkit.syncSource`), both on, a click in such a window
+makes it the active view the others follow. A view whose engine cannot emulate a field of its
+breakpoint is marked **not emulable** at the tile, with the fields; MCP's `views_list` lists them as
+`unsupported`.
+
+## Firefox
+
+rBrowser uses the Firefox installed on your machine (version 140 or newer) and finds it by itself;
+**Firefox path** (`engines.firefox.path`) points it at another one. `⌘ R F` starts or stops the
+Firefox windows.
+
+**Which Firefox.** rBrowser finds every installed edition - release, ESR, Developer Edition and
+Nightly - with its version (read from `application.ini`, Firefox is not started for it): the
+registry's App Paths entry, the Mozilla Firefox folder under Program Files, Program Files (x86)
+and the local app data, the registry's uninstall entries, then the folders of the other editions.
+While the **Firefox path** field is empty it shows *Found: <path>* - the installation an empty
+field starts, the first of that order - and, when several are installed, lists them as
+*<edition> <version> - <path>* to pick from (the choice writes the path; empty keeps the first).
+Without any it says *Not found* and leaves you **Browse**; a path you set that no longer exists is
+marked under the field. The window shows the list as of its last opening: rBrowser enumerates
+in the background, never while you wait. `engines_list` (MCP) and `rbrowser engines firefox
+--list [--json]` print the same list.
+
+**Which engine a view runs.** Every view's label strip ends in an **engine badge** - Chromium,
+Firefox or WebKit - and a click on it opens a menu to switch that view's engine
+([Grid and views](grid-and-views)). An engine that cannot run (Firefox not
+found, WebKit not downloaded) is dimmed with the reason.
+
+- **Its own profile.** rBrowser never touches your personal profile. It makes one per project in
+  its local data folder - never inside the project, where a cloned repository could plant
+  settings, certificates or extensions (**Profile folder**, `engines.firefox.profileDir`).
+- **What Firefox cannot emulate per view:** touch, reduced motion and most media features, network
+  throttling, safe areas, text scale and CPU throttling; the mobile mode is approximated by user
+  agent and viewport, `navigator.platform` stays the host's. Geolocation, time zone and offline
+  work where the installed Firefox supports them. **Extra Firefox prefs**
+  (`engines.firefox.extraPrefs`) sets profile-wide prefs for the rest, such as
+  `ui.prefersReducedMotion: 1`.
+- **No page API** and no message bus in Firefox windows yet.
+- rBrowser talks to Firefox over a WebDriver BiDi port on `127.0.0.1`. That port has no token of
+  its own: another program of yours on the same machine could reach it while the windows are
+  open.
+
+## WebKit
+
+WebKit is not in the package; you download it once:
+
+1. Run **Update engines (download WebKit)**: `⌘ V U`, or from the command palette.
+2. rBrowser downloads the WebKit build that its bundled Playwright names into
+   `%LOCALAPPDATA%\rBrowser\ms-playwright`. The status bar shows the progress in steps of a
+   quarter; a second run says it is installed already.
+
+**Settings › Engines › WebKit/Playwright › Playwright browsers folder**
+(`engines.playwrightBrowsersPath`) chooses another folder - an absolute path; MCP cannot change
+it. An AI agent cannot start the download either: it fetches programs from the network, so only
+you run it.
+
+The download comes over HTTPS from Playwright's servers and is checked against a **SHA-256 pin**
+of the exact build that ships with rBrowser; a different archive is thrown away.
+
+`⌘ V K` switches the WebKit windows on and off (**WebKit windows**, `engines.webkit.enabled`; off,
+those breakpoints stay in Chromium). Without the download, a WebKit view says "WebKit not
+installed" and offers **Update engines**. WebKit cannot emulate `navigator.platform`, some media
+features (reduced data, reduced transparency, colour gamut), network throttling, safe areas, text
+scale and CPU throttling; a change of the time zone recreates the view's context.
+
+## The Node sidecar
+
+WebKit, flows and Lighthouse run in Playwright, which needs Node. rBrowser therefore ships a
+pinned **Node runtime** (`node\node.exe`) and a small Node program, the **sidecar**
+(`sidecar\`), and talks to it over its standard input and output - it opens no network port.
+Chromium, Firefox, sync, MCP and screenshots work without it.
+
+- **Started only when needed.** Nothing starts Node until a feature asks for it, such as the
+  WebKit download. A session with Chromium alone never runs Node.
+- **Restarted after a crash.** A request that was running ends with an error instead of hanging,
+  and the next one starts the sidecar again after a growing delay. After five crashes or failed
+  starts in a row rBrowser stops trying and says so; **Restart the Node sidecar** (`⌘ R S`)
+  starts it again by hand.
+- **Your own Node.** **Settings › Engines › Node runtime › Node runtime** (`engines.nodePath`)
+  points rBrowser at another `node.exe`, an absolute path. It must have the major version
+  rBrowser is built for; otherwise the message says *"Node 26 expected, 24.x found"*. Clear the
+  setting to go back to the bundled runtime. rBrowser never falls back to a `node` on your
+  `PATH`.
+- **Timeout.** **Node request timeout** (`engines.nodeRpcTimeoutMs`, 30 s by default) is how
+  long a request waits for its answer.
+- **Changes apply without a restart of rBrowser:** the timeout at once, a new Node path or
+  browsers folder at the sidecar's next start - run **Restart the Node sidecar** (`⌘ R S`) to
+  apply them now.
+- **A clean environment.** Node and Playwright get only the environment variables they need.
+  Variables that could load code, switch off certificate checks or redirect the download -
+  `NODE_OPTIONS`, `NODE_TLS_REJECT_UNAUTHORIZED`, `PLAYWRIGHT_DOWNLOAD_HOST`, proxy variables
+  and the like - never reach them.
+
+The sidecar's messages go into rBrowser's log, with secrets masked, and the diagnostics ZIP
+(`⌘ , D`) names its Node and Playwright versions when it runs.
+
+## Keys
+
+| Keys | Command |
+| --- | --- |
+| `⌘ V U` | Update engines (download WebKit) |
+| `⌘ V K` | Switch WebKit windows on or off |
+| `⌘ R F` | Start or stop the Firefox windows |
+| `⌘ B E` | Choose the engine of the active view (the engine badge's menu) |
+| `⌘ R E` | Restart an external engine |
+| `⌘ V D` | Arrange the external windows |
+| `⌘ V W` | Bring the external windows to the front |
+| `⌘ R S` | Restart the Node sidecar |
+
+`⌘` is the leader `Ctrl+Shift+Space`. All engine settings are in
+[Settings reference › Engines](settings#engines).

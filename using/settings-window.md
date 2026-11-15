@@ -1,0 +1,279 @@
+# Settings
+
+Everything rBrowser can do is set in one place: the **settings window**. It is a window of its
+own beside the main one, so it never covers a view. Open it with `⌘ , ,` (`settings.open`) or
+the **Settings** button in the [toolbar](toolbar). `⌘` is the leader `Ctrl+Shift+Space`.
+
+The window is generated from rBrowser's settings schema, so every setting appears in it, each
+exactly once. The full list, with defaults and allowed values, is
+[Settings reference](settings).
+
+## Categories
+
+The categories sit on the left, always in this order:
+
+General, Project, Breakpoints & Devices, Layout, Sync, Emulation, Engines, DevTools & Debugging,
+Reload & Files, Network, Capture, Checks, Automation, Security & Privacy, Plugins, Keyboard
+Shortcuts, Advanced, About.
+
+Pick one and its sections appear on the right, each as a **card** with one heading. A category
+without settings yet says so. **About** is the exception: it shows the versions and licences
+instead, see [About and licences](about).
+
+## Sections as tabs
+
+Every category with more than one section shows **one section at a time**, in tabs above the
+cards, so you do not scroll through fields that belong elsewhere - Layout, for example, has the
+tabs Layout presets · Grid · Zoom · Focus mode · Further modes · Pop-out. A category of one
+section stays one page.
+
+The tabs stay **one row** at every window width. Where they do not fit, the row scrolls sideways
+with a back and a forward button at its ends, and the tab you are on is always scrolled into
+view, after a click, the arrow keys, a deep link or a resize; tabs never wrap or overlap. The
+same row serves the categories, the groups of Keyboard Shortcuts and About.
+
+The arrow keys move between tabs. Each category remembers the tab you left it on. The tab you are
+on is part of the window's address (for example `#/settings/layout?tab=grid`), so a
+[deep link](#deep-links) to a setting opens its category **and its tab**. **Search settings** and
+**Only changed** list their hits from every tab at once, with the tabs hidden.
+
+**Sections as tabs** (`settings.sectionTabs`, General › Settings window, on) puts every section of
+a category on one page again.
+
+**Plugins** has three tabs of its own: **Installed** (running, paused, waiting for workspace trust,
+or switched on again for the next start), **Disabled** (switched off, failed to load or refused,
+each with its reason) and **Settings** (the plugin system's keys under *Installed plugins*, then
+one card per plugin, headed by the plugin's name). Installed and Disabled carry their count once
+the list has loaded. A plugin you switch off moves to Disabled at once, and the focus stays in the
+list. A deep link to a key of the Plugins category opens Settings. See
+[The list of your plugins](plugins#the-list-of-your-plugins).
+
+A plugin's settings and commands read in the plugin's own words everywhere - its settings'
+labels and help, its commands' titles in Keyboard Shortcuts, the command palette, the which-key
+bar and the tooltips - never as a raw key such as `plugin.fonts.commands.check`.
+
+## Fields
+
+Every setting gets a control for its type:
+
+| Type | Control |
+| --- | --- |
+| On or off | A switch |
+| Number | A number field, held to its minimum and maximum |
+| Text | A text field |
+| A fixed choice | A drop-down |
+| Text with known values (`navigator.platform`, a locale, a time zone, axe tags) | A text field that suggests the known values while you type; the value stays free text |
+| Something the project or rBrowser names (a plugin, a plugin's panels or page scripts, a check rule, an environment, a breakpoint) | A pick list ([below](#pick-lists)) |
+| A list with a fixed set of entries (the Lighthouse categories) | One checkbox per entry, in the schema's order; a value the schema does not know stays, with **Remove invalid value** |
+| List | Entries with **Add**, **Remove** and move up / move down |
+| List of objects (breakpoints, device presets, grid cells, environments, layout presets) | One line per entry that opens to edit ([below](#lists-of-breakpoints-presets-and-cells)) |
+| File path (Node, Firefox, ffmpeg, the WSL helper) | A text field and **Browse...**, which opens the Windows **file** dialog |
+| Folder path (capture, flows, recorder, Playwright browsers, Firefox profile, mocks, an extension's folder) | A text field and **Browse...**, which opens the Windows **folder** dialog |
+
+**Choices by name.** Every drop-down, every list of checkboxes and every rule's severity shows
+its choices by name - *System*, *Light*, *Dark*; *Microsoft Teams* and *iMessage* among the SEO
+preview platforms - in rBrowser's own settings and in the plugins' alike. The id the file stores
+(`msteams`) appears only with **Show setting keys**, in brackets after the name.
+
+Every path setting has its dialog, the ones inside a list entry too. Cancel leaves the value as
+it was. A folder you pick inside the open project is stored relative to it for a project setting
+(`.rbrowser/out/shots`), as the project file wants it.
+
+A change applies **at once**, without a restart (for example `layout.gap` in the grid or
+`logs.level` in the log). rBrowser writes only the key you changed; the rest of the file, its
+order and its formatting stay as they were.
+
+A value that is not valid - a negative width, a number above the maximum, a choice that does
+not exist - is shown in red at the field with the reason, and **nothing is saved**. A list never
+saves an empty entry: **Add** adds one only with text, and an entry you empty is dropped.
+
+## Pick lists
+
+Where rBrowser knows the values, you choose them by name instead of typing an id: the plugins
+to switch off (`plugins.disabled`), the plugins whose panels or page scripts are hidden
+(`plugins.panelsHidden`, `plugins.pageScriptsDisabled`), the rule overrides (`checks.rules`), and
+the environments and breakpoints of the environment comparison (`envCompare`). Each chosen entry
+shows its name with its id below and a remove button. The **Add …** list (**Add plugin**, **Add
+rule**) offers what is not chosen yet, searched by name or id as you type, and adds your choice at
+once; a rule of a plugin that is not loaded can be typed in. The lists follow the project while
+the window is open: a plugin loaded or an environment added appears without reopening the
+settings.
+
+**Rule overrides** is one row per changed rule, the rule beside **Off**, **Error**, **Warning**
+or **Info**; with none changed it says **No rule changed**. The check rules take a moment to
+collect and read **Loading…** until then. An entry whose plugin, panel, rule, environment or
+breakpoint no longer exists stays and reads **Not found**, so nothing is lost silently; an entry
+that is no text at all (a hand-edited file) reads **Not allowed** until you remove it. A value in
+a config file outside the values a setting allows is ignored and reported as a config problem.
+In a list of checkboxes (the Lighthouse categories) it stays as a box of its own with **Remove
+invalid value** beside it.
+
+## A setting's key
+
+Every setting has a key - `sync.scroll`, `updates.channel` - which the config files, MCP's
+`settings_set` and a colleague's message use. The window shows it on request: it is in the
+tooltip of the setting's title, and a copy button appears beside the title when you point at the
+setting or move the focus into it (**Key copied** confirms). **Show setting keys**
+(`settings.showKeys`, General › Settings window, off) prints every key under its title and the
+id of every choice in brackets after its name. The search finds a setting by its key either way.
+
+## Help for every setting
+
+Every setting has a **help icon** beside its label. Its tooltip is the help text - what the
+setting is for, what it does, an example - followed by **Default:** and the default from the
+schema, so the two never drift. Click the icon and the same text opens as a paragraph under the
+field; click again to close it. **Search settings** finds the help text too, so a word from the
+explanation finds the setting. AI agents get the same text as `help` in `settings_get`.
+
+## Lists of breakpoints, presets and cells
+
+Breakpoints, device presets, the grid's cells, environments and layout presets are lists of
+objects. Each entry is **one line** with a summary of what sets it apart - a breakpoint reads
+`mobile · 375 × 667 · DPR 2 · Chromium · Touch`, a cell `mobile · column 1, row 2` - and opens
+with a click, **Enter** or **Space** to show its fields.
+
+- **Add** appends a new entry, **Duplicate** copies one below itself.
+- **Delete** asks for confirmation inside the entry (**Delete this entry?**) before it removes
+  anything; there is no browser dialog.
+- Move an entry with its move up / move down buttons, or **drag** it by its handle.
+- An empty list says so.
+
+Every change is written to the file the list belongs to, like any other field (below).
+
+**Settings › Layout › Grid** also shows a small **preview of the grid**: its columns and rows, and
+each cell with its breakpoint's name.
+
+## Where a value comes from, and where it goes
+
+Each field carries a badge that names the origin of the value in effect:
+
+| Badge | The value comes from |
+| --- | --- |
+| *Default* | rBrowser's built-in default |
+| *User* | Your user settings, `%APPDATA%\rBrowser\settings.json` |
+| *Project* | `.rbrowser/config.json`, checked in and shared with the team |
+| *Local* | `.rbrowser/config.local.json`, this machine only |
+
+Local wins over Project, Project over User, User over the default.
+
+Below a project setting, **Save to:** lets you choose where a change goes: **Project
+(config.json)** or **This machine only (config.local.json)**. It starts where the value is
+stored now. User settings always go to your user settings.
+
+Some settings are **local only**, for example `network.ignoreCertificateErrors` and
+`network.proxy`. For them the project choice is locked, with the reason: they may switch off
+security checks or redirect traffic, so they never go into the shared `config.json`. Without an
+open project, neither project choice is available.
+
+## Find a setting
+
+- **Search settings** searches the label, the key and the description: `scroll` finds
+  `sync.scroll`. The results come from every category and every tab, with the count on top;
+  **Show in** *category › section* at a result switches to its category and tab.
+- **Only changed** shows only the settings that are not at their default.
+
+## Reset
+
+- The reset button at a field (**Reset** *setting*) removes your value from the file it came
+  from, so the next one in line applies again.
+- **Reset section** resets every changed setting of that section.
+
+The origin badges, **Only changed**, the reset buttons and the JSON view work the same on every
+tab.
+
+## The JSON view
+
+**Show JSON** opens a read-only view of the settings as JSON. Choose what it shows - **In
+effect**, **User**, **Project** or **Local** - and **Copy** it to the clipboard. Keys (bold),
+strings, numbers, booleans, `null` and punctuation have colours of their own in both themes;
+**JSON view syntax colours** (`settings.jsonHighlight`, General › Appearance) switches them
+off, and so does **Syntax colours** (`ui.syntaxHighlight`, the same section), which covers all
+code rBrowser shows ([Syntax colours](devtools-panels#syntax-colours)). Copy always
+delivers the plain JSON.
+
+## Deep links
+
+Every setting has a link of the form `rbrowser://settings/<key>`, for example
+`rbrowser://settings/sync.scroll`; the [Settings reference](settings) lists the link
+of each one. A link opens the settings window at that setting's category and tab, scrolls it into view,
+highlights it and puts the focus on it. `rbrowser://settings/<category>` opens a category.
+
+The command `settings.open` takes the key as an argument (`settings.open { key }`) and opens the
+window the same way.
+
+## Theme, links and the plugin panels
+
+> **Built for 0.8, not accepted on Windows yet.**
+
+Under **Settings › General › Appearance** (user settings):
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Theme** (`ui.theme`) | `system` | `light`, `dark`, or `system` to follow Windows - for all of rBrowser's own surfaces: the toolbar, the status bar, the settings, the plugin panels, every window and also the native parts (the canvas board, the label strips, the menus, the frame and the title bar). It changes without a restart. The pages in the views keep their own colour scheme; [emulation](emulation) sets that |
+| **Theme switch in the toolbar** (`ui.toolbar.themeToggle`) | on | The [toolbar](toolbar)'s theme menu (System, Light, Dark); off, the theme is still set here, in the command palette and with `⌘ V 0` |
+| **Plugin panels switch in the toolbar** (`ui.toolbar.panelsToggle`) | off | The switch at the right end of the toolbar that opens the [plugin panels](devtools-panels#dock-the-panels-in-the-window) and folds them to their icon rail again; off by default, since the icon rail beside the views opens them. A file that never set the key follows the default; a saved *on* stays |
+| **Open links in** (`ui.openLinksIn`) | `system` | Where a link from rBrowser's own surfaces opens - a finding's help page, a plugin panel's link: `system` your default browser, `activeView` the grid's active view (with navigation sync on, every view), `ask` asks each time. Only `http` and `https` links open |
+
+Under **Settings › Plugins › Installed plugins**, how the docked plugin panels behave
+([Dock the panels](devtools-panels#dock-the-panels-in-the-window)):
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Plugin panels position** (`panels.dock`) | `right` | Docked `right`, `left` or `bottom`, or `floating` in a window of their own |
+| **Docked plugin panels** (`panels.dockState`) | `rail` | Now: `open` at their size, `rail` folded to the icon rail, or `hidden` |
+| **Plugin panels at the start** (`panels.dockAtStart`) | `rail` | `rail`, `hidden`, or `last` as they were left |
+| **Closing the panels** (`panels.closeTo`) | `rail` | What Close does: `rail` folds them to the icon rail, `hidden` hides them |
+
+`panels.dockState` replaces the older `panels.dockCollapsed`; a settings file that still has it
+is read as `rail` (folded) or `open`.
+
+## Settings › Keyboard Shortcuts
+
+Every command of rBrowser is listed here with its bindings, **one tab per leader group**
+(Breakpoints, Layout, Sync, ...), the first group open. `⌘ , K` (`shortcuts.edit`) opens this
+page directly. A command shows its title - a plugin's command too, in the plugin's own words -
+and its id (`layout.zoom_to_fit`) in the title's tooltip; **Show setting keys**
+(`settings.showKeys`) prints the id under the title as well, and the search finds it either
+way. Search the commands by text or by pressing their keys, or show **Only changed**: the hits
+of every group are then listed at once, with the tabs hidden. **Flat list** shows every
+command in one list without groups.
+
+**Record a binding**: click **Record** at a command and press the keys.
+
+- A direct combination (modifiers and one key) is complete with one press.
+- A chord starts with the leader `Ctrl+Shift+Space`, followed by one or two keys. After the
+  first key, **Enter** ends the chord; a second key ends it by itself.
+- **Escape** cancels the recording.
+
+Before a binding is saved, rBrowser checks it:
+
+- A **reserved** combination is refused with the reason: shortcuts of the browser, DevTools,
+  text editing or Windows, `Alt+<letter>` (pages use it for `accesskey`) and `Ctrl+Alt+<key>`
+  (AltGr on German, French and Spanish keyboards).
+- A combination that is **bound to another command** already is refused and names that command.
+
+Remove a single binding with its remove button, reset a command to its default with **Reset**,
+or everything with **Reset all**. Your bindings are saved in your user settings
+(`shortcuts.bindings`).
+
+**Export and import**: **Export** fills the text field with your shortcut file as JSON; copy it
+from there. To import, paste a shortcut file into the field and click **Import**.
+
+The leader waits for the next key until you press one or cancel with **Escape**, and the
+which-key bar stays that long. **Leader timeout** (`shortcuts.leaderTimeoutMs`, `0` by default,
+0 to 10000) under **Settings › Keyboard Shortcuts › Behaviour** sets a time in milliseconds after
+which the chord ends by itself; `0` means no timeout. Every default key is listed in
+[Keyboard shortcuts: every command](keyboard-shortcuts).
+
+## The which-key bar
+
+After you press the leader `Ctrl+Shift+Space`, a bar covers the toolbar strip and shows what you
+have typed so far and every key that can come next: the groups (`B` breakpoints, `L` layout,
+...) and, inside a group, its commands with their names. It takes no focus and no clicks; your
+keys still go to rBrowser. The bar hides as soon as the chord has run or was cancelled with
+**Escape**; it stays as long as you like, unless you set a **Leader timeout**
+(`shortcuts.leaderTimeoutMs`, above).
+
+The leader works with the keyboard focus in a page or the toolbar, and also where no page has
+it - on the canvas background of the [canvas layout](layouts#canvas), on the window
+itself, in a panel or an overlay without a page.
