@@ -39,7 +39,9 @@ The overlays that were on come back when the project opens again (`overlays.rest
 
 **Settings** under **DevTools & Debugging › Overlays**
 ([reference](settings#overlays)): the re-check delay while the page changes, marking
-`100vw` elements, outlining containers only, the colours, the target size (24 or 44 px for WCAG
+`100vw` elements, outlining containers only, the four colours (overflow, its cause, `100vw`
+elements and the highlight; `#rrggbb`, each with the colour picker of the
+[settings window](settings-window#fields)), the target size (24 or 44 px for WCAG
 2.5.5), the small text limit, the scrollbar tolerance, the content chaos factor, whether CSS off
 includes inline styles, and reporting findings.
 
@@ -78,6 +80,15 @@ as the browser walks it: positive `tabindex` first, then the document order; ope
 A white ring with a dark edge keeps markers and lines visible on light and dark pages. The
 answer also warns about a stop far from its place in the visual order.
 
+**Reading order arrows:** **Tab order reading arrows** (`overlays.tabOrder.readingOrder`) draws
+the reading order - the source order, which screen readers follow - as dashed violet arrows
+**Beside the tab order** or **Instead of the tab order lines** (default **Off**). An element that
+shows before the one before it in the source (CSS `order`, grid placement, a reversed flex
+direction, absolute positioning) is framed in pink, and the arrow to it too (WCAG 1.3.2).
+Right-to-left content reads from the right; stops nobody sees and fixed or sticky ones are left
+out. Elements overlapping by up to `overlays.tabOrder.readingTolerancePx` CSS px (4) still count
+as one before the other - the same rule as the [outline's Reading order](devtools-panels#breakpoints-and-reading-order).
+
 **Live mode:** press **Tab** in one view and the same element is ringed in every view, without
 moving the focus there (`overlays.tabOrder.live`).
 
@@ -90,8 +101,9 @@ the same order. It needs at least two views.
 window while `overlays.reportFindings` is on.
 
 **Settings** under **DevTools & Debugging › Overlays** ([reference](settings#overlays)):
-**Tab order lines** (on), **Tab order live mode** and **Tab order includes iframes** (same-origin
-iframes walked into; off, each iframe is one stop).
+**Tab order lines** (on), **Tab order live mode**, **Tab order includes iframes** (same-origin
+iframes walked into; off, each iframe is one stop), **Tab order reading arrows** and **Reading
+order tolerance (px)**.
 
 **MCP:** `overlay_set` with `overlay: "tab-order"` switches it. `overlay_tab_order` measures the tab
 order of each target view and answers the ordered list (`index`, `selector`, `path`, `tabindex`,
@@ -119,31 +131,44 @@ column overlay per breakpoint and a baseline grid - the same in every view.
 - **Column overlay:** per breakpoint id - columns, gutter, margin, max width and alignment, or a
   template (`bootstrap`, `tailwind`) - and `*` for every other breakpoint.
 - **Baseline grid:** lines every `lineHeight` px from an offset.
+- **Colours:** the ruler bar, its ticks and numbers, the guides, the columns' fill, the columns'
+  edges and the baseline grid each have a colour with its opacity - `#rrggbb`, or `#rrggbbaa`
+  where the last two digits are the opacity (`#00a2ff59` is a light blue at about 35%). The
+  defaults are a light ruler bar, blue guides, see-through pink columns without an edge and a
+  light blue baseline grid. Every view follows a changed colour at once, without a reload.
 
 The **Rulers and guides** panel (`⌘ X P`) does all of this from the keyboard: a switch per layer
 (**Rulers**, **Column overlay**, **Baseline grid**), the guides as rows with their axis as a badge, unit,
 position and a remove action, pick lists for the breakpoint, the template and the alignment. Add,
-move and remove guides, set the columns per breakpoint and the baseline grid, and **Reset to the shared
-settings**. Every change applies at once - there is no Apply button; Enter in a field applies it
+move and remove guides, set the columns per breakpoint and the baseline grid, pick your own
+colours (**Colours**: a swatch button opens a colour picker with an opacity slider, the hex field
+beside it takes a value typed; the picked colour applies when the picker closes), and **Reset to
+the shared settings**, which drops your own guides, setups and colours. Every change applies at once - there is no Apply button; Enter in a field applies it
 too - and setting up the column overlay or the baseline grid switches it on. An empty column field
 shows the chosen template's value as its placeholder. A change that fails says why in a sentence.
 
 The rulers ask each view for one drawing at a time and nothing while they are hidden, so a busy
-grid no longer fills the views' consoles with `busy` or `timed_out`; a failure goes to the
+grid never fills the views' consoles with `busy` or `timed_out`; a failure goes to the
 rBrowser log (and, with `console.showRbrowserMessages`, to the [shared console](devtools-panels#console)),
 never to the page's console.
 
-**Shared and personal:** set guides and columns at project scope in **Settings › DevTools &
-Debugging › Rulers** to share them with the team (`rulers-guides.guides`,
-`rulers-guides.columns`). What you drag or type yourself is kept in
+**Shared and personal:** set guides, columns and colours at project scope in **Settings ›
+DevTools & Debugging › Rulers** to share them with the team (`rulers-guides.guides`,
+`rulers-guides.columns`, `rulers-guides.colors.*`), or at user scope as your default for every
+project. What you drag or type yourself is kept in
 `.rbrowser/out/rulers-guides/state.json` (out of Git) and wins until you reset.
 
 **Settings** ([reference](settings#rulers)): rulers shown at start, the unit of a new
-vertical guide, the snap step, the shared guides, the column overlay per breakpoint, and the
-baseline grid's line height and offset.
+vertical guide, the snap step, the shared guides, the column overlay per breakpoint, the
+baseline grid's line height and offset, and the six colours (`colors.ruler`, `colors.ticks`,
+`colors.guide`, `colors.columnFill`, `colors.columnEdge`, `colors.baseline`). A colour setting
+shows a swatch button that opens a colour picker in a popover, with an opacity slider, beside its
+hex field ([Settings window](settings-window#fields)).
 
-**MCP:** `rulers_set` sets guides, columns, the baseline grid and what is shown, and answers the
-state; without arguments it only answers the state.
+**MCP:** `rulers_set` sets guides, columns, the baseline grid, your own colours (`colors`:
+`{ruler, ticks, guide, columnFill, columnEdge, baseline}`, each `#rrggbb` or `#rrggbbaa`) and
+what is shown, and answers the state; without arguments it only answers the state. The shared
+colours are settings: `settings_set` with `rulers-guides.colors.<element>`.
 
 **Limits today:** there is no button to save your own guides into the project config; copy them
 into the project setting `rulers-guides.guides` by hand.

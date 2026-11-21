@@ -5,7 +5,7 @@
 rBrowser is a browser for building responsive websites. It shows **every breakpoint of your
 project at once**, side by side in one window, and keeps them in step: navigate, scroll, click,
 type or hover in one view and every other view does the same. It is written in Rust on Chromium
-and built for Windows first; Linux and macOS follow later.
+and runs on Windows and macOS; Linux follows later.
 
 ## Start here
 
@@ -26,12 +26,18 @@ and built for Windows first; Linux and macOS follow later.
 | Reload on save, also inside WSL | [Hot reload](hot-reload) |
 | Log in as two users side by side | [Sessions](sessions-and-environments#sessions) |
 | Take screenshots of every breakpoint, compare them with baselines | [Screenshots](screenshots), [Visual regression](visual-regression) |
+| Collect screenshots, errors and state of all views for a ticket | [Bug report](screenshots#bug-report) |
 | Annotate and redact a screenshot, record a video of the views | [Screenshot editor](screenshot-editor), [Video recording](video) |
 | Compare local, staging and live side by side or pixel by pixel | [Comparing environments](sessions-and-environments#comparing-environments) |
 | Put the views in one row, in two parts or freely on a canvas | [Layout modes](layouts#layout-modes) |
 | Record a test, run Playwright scripts in every view | [Recorder](recorder), [Flows](playwright-flows), [Playwright](playwright) |
 | See what the checks found; check accessibility, SEO and Lighthouse | [Checks and findings](checks), [SEO check](seo) |
 | Find unused CSS and JS per breakpoint, check a PWA, collect every view's errors | [Coverage](checks#coverage), [PWA check](checks#pwa-check), [Error report](checks#error-report) |
+| Validate the HTML source, inspect and check the page's schema.org data | [HTML validation](checks#html-validation), [Structured data](structured-data) |
+| Check images per pixel density, security headers per environment, what loads before consent | [Responsive images](responsive-images), [Security headers](security-headers), [Consent check](consent-check) |
+| Find layout breaks between the breakpoints, see container queries | [Width sweep](checks#width-sweep), [Container queries](container-queries) |
+| Test right to left and longer translations before translating | [Text direction and pseudo-localisation](emulation#text-direction-and-pseudo-localisation) |
+| Open another page in one decoupled view | [A view on its own page](sync#a-view-on-its-own-page) |
 | See the console, storage and structure of all views at once; run snippets | [Console, storage, outline, snippets](devtools-panels) |
 | Compare requests across views, mock or block them, export HAR | [Network panel and mocks](network-panel) |
 | Find overflow and layout bugs, check the tab order; rulers, guides and columns | [Overlays, rulers and guides](overlays) |
@@ -40,6 +46,7 @@ and built for Windows first; Linux and macOS follow later.
 | Pick a rendered colour, check contrast, measure line length | [Colour picker and text measure](color-picker) |
 | Fill forms with valid or invalid test data | [Form autofill](form-autofill) |
 | See which fonts load and render, check them | [Fonts](fonts) |
+| Keep the project's `.todo` files (Todo+ format) as checklists | [Todo lists](todo) |
 | Inspect an element on Alt+hover, see Web Vitals, read JSON | [Peek, Web Vitals, JSON viewer](inspecting) |
 | Find any command by typing | [Command palette](command-palette) |
 | Inspect a view | [DevTools](devtools) |

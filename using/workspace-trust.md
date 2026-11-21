@@ -56,12 +56,15 @@ reason in words (not only a colour):
   `Fetch`, `Input`, `Network`, `Page`, `Runtime`);
 - `network-rules`: mocks, blocks or rewrites every request of the views;
 - `console-logs`: reads every console message of the views, tokens and personal data included;
+- `consent-probe`: has rBrowser load web pages in a fresh, temporary session and report their
+  requests, cookie names and storage keys ([Plugins](plugins#what-a-plugin-may-do));
 - `sidecar` (and each of its methods): runs Lighthouse and Playwright in Node, outside the
   plugin sandbox. A plugin's Lighthouse runs stay on the sites the views show unless a person
   switches on **Lighthouse on any address** ([Plugins](plugins#what-a-plugin-may-do)).
 
 - **Trust this project** trusts it. The blocked parts become active; request headers reach the
-  views at once.
+  views at once, and the project's plugins load at once, without a restart
+  ([Live loading](plugins#live-loading)).
 - **Stay restricted** keeps everything blocked. Nothing is stored; the badge stays.
 
 `trust.grant` never trusts by itself: it only opens the dialog. The button in the dialog is the

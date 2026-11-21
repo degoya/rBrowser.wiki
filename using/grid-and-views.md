@@ -46,7 +46,8 @@ Clicks, wheel and keys in a scaled view reach the element under the mouse pointe
 The steps are 25, 33, 50, 67, 75, 90 and 100 %. A cell can keep a fixed zoom in the config
 (`"zoom": 0.5`, from `0.25` to `1`); without it, the cell takes **Settings › Layout › Zoom**
 (`grid.defaultZoom`, *fit* by default). Layout presets, focus mode and zoom to fit for the whole
-grid are on [Layouts](layouts).
+grid are on [Layouts](layouts). In the main menu these keys are ≡ › View › View scale ›;
+the scale changes how large a view is drawn, never the page's width or its breakpoint.
 `⌘` is the leader `Ctrl+Shift+Space` (see [Keyboard shortcuts](shortcuts)).
 
 ### Page zoom in a view
@@ -65,10 +66,21 @@ as in Chrome - and it changes the CSS width the page sees, so the breakpoint app
 
 **The zoom badge.** A zoomed view shows its level - *110%* - at the right of its label strip;
 its tooltip says that the breakpoint applies differently, and a click sets the page back to
-100 %. At 100 % there is no badge. The labels of the canvas board do not show it yet.
+100 %. At 100 % there is no badge. The labels of the canvas board show it the same way, beside
+the engine badge; there Enter or Space on the focused badge sets the page back to 100 % too.
 
 Chromium keeps a page zoom **per site**: views of one session that show the same host zoom
 together.
+
+**Firefox views.** A Firefox view's cell holds a Chromium stand-in, and that is what the page
+zoom sets: `Ctrl+0`, `Ctrl+Plus` and `Ctrl+Minus` - with the focus in its cell or in
+Firefox's own window -, the commands and `view_page_zoom` zoom it like a Chromium view, its badge
+shows the level, and **Zoom every view together** takes a zoom made there to every view.
+Firefox's own window keeps the zoom Firefox gives it on those keys and on `Ctrl` + mouse wheel:
+rBrowser can neither set nor read it, so a zoom made in another view or over MCP does not reach
+Firefox's window. The keys in Firefox's window reach rBrowser only while it reports input for
+sync - with sync off, or **Firefox leads the sync too** (`engines.firefox.syncSource`) off, they
+zoom Firefox's window alone. WebKit views do not zoom.
 
 Under **Settings › Layout › Zoom**:
 
@@ -90,6 +102,29 @@ view you work in leads [sync](sync) - and so does a click on its label (a click 
 active view's label opens the quick pick below); `⌘ V ]` and `⌘ V [` move to the next and previous view. The
 active view is the one the zoom keys and the breakpoint keys act on. Input that sync replays into
 the other views never moves the active view.
+
+Beside the name, the label strip shows:
+
+- **The address** of the view while it is not the active view's address - a view with its own
+  navigation, a view that could not follow, every view while sync is off. Hover for the whole
+  address; a click makes the view the active one - in a view with its own navigation, it opens
+  the view's [own address field](sync#a-view-on-its-own-page).
+- **The engine badge** at its right end, which for a Firefox or WebKit view also names the
+  window's state (**Engine badge** below).
+
+The view's Web Vitals stand in the [vitals bar](#the-vitals-bar) under the view.
+
+Under **Settings › Layout › Grid**:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Engine window state in the engine badge** (`ui.cellLabel.engineStatus`) | on | The state of a Firefox or WebKit view's window in its engine badge; off, the badge names the engine only |
+| **Address in the label strip** (`ui.cellLabel.address`) | When it differs from the active view | **When it differs from the active view**, **Always** or **Off** |
+| **Address field for a decoupled view** (`ui.cellLabel.addressEditable`) | on | A click on a decoupled view's address opens an address field for that view ([Sync](sync#a-view-on-its-own-page)) |
+
+In canvas mode the board's labels show the same pieces beside the name, with the same settings:
+each is a button you can reach with Tab, its details are its tooltip, and a click (or Enter or
+Space) does what it does on a grid strip.
 
 ## Change the size of a view
 
@@ -135,6 +170,17 @@ keeps its cell. When `config.local.json` already names an engine for that breakp
 into `config.json` changes nothing on screen; the status bar says so. **Engine badge**
 (`ui.engineBadge`, Layout › Grid, on) hides the badges; the chord and the palette still open the
 menu under the strip.
+
+For a Firefox or WebKit view the badge names the engine and its window's state in one -
+`Firefox · window closed`, `Firefox · in its cell`, `WebKit · engine stopped` - and its tooltip
+gives the state's details first, then the badge's own. A badge whose engine cannot run stays
+dimmed and its tooltip names the reason. The badge's menu then starts with the row the state
+calls for - **Open again** (a closed window), **Restart** (a stopped or failed engine) or
+**Show window** (a window of its own) - above the engines to choose from. The canvas board's
+labels show the same badge. With the engine badge hidden, the state stands in the label strip on
+its own (`Firefox: window closed`), and a click on it does what that row does. **Engine window
+state in the engine badge** (`ui.cellLabel.engineStatus`, on) switches the state off; the badge
+then names the engine only ([engines](engines)).
 
 **A new view instead.** Hold the **new-view modifier** (**Settings › Keyboard Shortcuts ›
 Behaviour**, `breakpointShortcuts.newViewModifier`: `Shift` or `Ctrl`, none by default) while
@@ -186,7 +232,9 @@ of the views.
 the layout mode buttons, the label of an empty cell, or a right-click on the free canvas: **Add
 view ›** with an entry per hidden breakpoint, **Add all** and **New size…**; on the canvas also
 **Zoom to fit** and **Center here**, and a view added there opens at the point you clicked. With
-every breakpoint open the menu says **All breakpoints are open**.
+every breakpoint open the menu says **All breakpoints are open**. The toolbar's **+** ends with
+**Devices & engines**: the Android devices, the adb download, Safari and iOS, as in
+[≡ › Devices & engines](toolbar#devices-and-engines).
 
 **What the layout does.** A grid with explicit `layout.cells` keeps the slot: the cell stays
 empty under a `hidden: <label>` entry that opens the add menu. A computed grid, the horizontal
@@ -207,8 +255,8 @@ breakpoint when the size is the same and is refused when it differs.
 
 > **Built for 0.8, not accepted on Windows yet.**
 
-Under every view a thin strip, the **breakpoint bar** (formerly called the footer; the settings
-keys still say `ui.viewFooter`), says what the view stands for. By default it names two things -
+Under every view a thin strip, the **breakpoint bar** (settings keys
+`ui.viewFooter.*`), says what the view stands for. By default it names two things -
 the widths the page's step holds for, and the page's class for them - since the header above the
 view already shows the breakpoint's name and the view's size:
 
@@ -225,7 +273,11 @@ view already shows the breakpoint's name and the view's size:
   (`1440-∞px`).
 - **Framework** - the page's class for the width (`md` with Tailwind or UnoCSS), when the
   [breakpoint analysis](breakpoint-analyzer) (`⌘ B A`) recognised the framework; without
-  one the field is left out.
+  one the field is left out. The names come from the project as Analyze Breakpoints reads them:
+  with **Scan project files** (`analyzer.static`, on) the bar also reads the project's Tailwind,
+  UnoCSS (`uno.config.*`, `unocss.config.*`), Bootstrap, SCSS and Less sources, so wide views get
+  their class too (`2xl`, `3xl`), and a project that moves the names off Tailwind's widths gets
+  its own names, not Tailwind's.
 
 Three more fields can be switched on in **Breakpoint bar fields** (`ui.viewFooter.fields`), always shown
 in this order: **Breakpoint** (its id, first), **Size** (width, height and pixel ratio, after the
@@ -265,7 +317,7 @@ have no value shows no breakpoint bar.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `ui.viewFooter.visible` (Layout › Grid, *Breakpoint bar under every view*) | on | Off gives the views their height back |
-| `ui.viewFooter.fields` (*Breakpoint bar fields*) | range, framework | Which parts the strip names; a settings file with exactly the old default (breakpoint, range, size, queries) is read as the new one, any other choice stays |
+| `ui.viewFooter.fields` (*Breakpoint bar fields*) | range, framework | Which parts the strip names |
 | `ui.viewFooter.analyze` (*Read the page's media queries for the breakpoint bar*) | on | Off, the breakpoint bar names the ends of the breakpoint's range, or what Analyze Breakpoints found |
 
 `⌘ O B` (`ui.view_footer.toggle`) switches the breakpoint bar, and so do the **Breakpoint bar
@@ -274,6 +326,81 @@ while the breakpoint bar is shown - set apart at the end of the view menu and of
 list, and in the [page's context menu](#the-pages-context-menu). AI agents read the range of every view
 from `views_list` (`range { from, to }`, `to: null` for the largest) and switch the breakpoint bar with
 `settings_set` on `ui.viewFooter.visible`.
+
+## The vitals bar
+
+Below the breakpoint bar, under every view, the **vitals bar** shows the view's Core Web
+Vitals - LCP, CLS and INP - each with the shape of its rating (a circle for good, a square for
+needs improvement, a triangle for poor), not only a colour:
+
+```text
+● LCP 1.84 s  ▲ CLS 0.30  INP –
+```
+
+A dash marks a vital not measured yet, so the bar keeps its place while a page loads. A view that
+uses much CPU or memory says so beside the vitals (`▲ CPU high`, `▲ Memory high`).
+
+- The tooltip lists all five vitals (LCP, CLS, INP, FCP and TTFB) with their ratings in words.
+- A click marks the element behind the worst-rated vital in the view, when the page reported
+  one; otherwise it makes the view the active one.
+- It shows in every layout - grid, focus, horizontal, split and canvas - and at the bottom of a
+  view in a [window of its own](#pop-a-view-out-at-its-real-size). The view gives it 18 px of its
+  height (scaled with Windows' text size); no view overlaps another. It shares the breakpoint
+  bar's room of at most half the view: in a low view the breakpoint bar's first line stays
+  longest, then the vitals bar, then the [Lighthouse bar](#the-lighthouse-bar), then the
+  breakpoint bar's second line.
+- A vital the view's engine never measures (CLS in Firefox) is left out of the bar, its reason
+  in the tooltip; a view that can measure none of them (WebKit) shows no vitals bar.
+- It needs [Web Vitals](inspecting#web-vitals-and-resources) measured (`vitals.enabled`,
+  `⌘ D C`), or the resource readings for the warning.
+
+It is on by default. Switch it with **Vitals bar under every view** (`ui.viewFooter.vitals`,
+Layout › Grid), `⌘ O W` (`ui.vitals_bar.toggle`), or the check entry **Vitals bar under every
+view** beside **Breakpoint bar under every view** - at the end of the label strip's view menu
+and size list, in ≡ › View and in the [page's context menu](#the-pages-context-menu). Switching
+it on that way also switches measuring the Web Vitals on (`vitals.enabled`) when it was off; the
+status bar says "Vitals bar on; Web Vitals measuring switched on for it". The setting
+`ui.viewFooter.vitals` switched in the settings does not; measuring is switched with **Measure
+the Web Vitals or stop measuring** in ≡ › DevTools (`⌘ D C`, `debug.vitals`) or the setting
+**Show Web Vitals** (`vitals.enabled`). AI agents switch the bar with `settings_set` on
+`ui.viewFooter.vitals`; `view_metrics` reads the vitals either way.
+
+## The Lighthouse bar
+
+Below the vitals bar, under every view, the **Lighthouse bar** shows the four category scores of
+the newest [Lighthouse](checks#lighthouse) run of the page the view shows, at the view's
+breakpoint - Performance, Accessibility, Best Practices and SEO:
+
+```text
+■ 72 Performance  ● 96 Accessibility  ■ 81 Best Practices  ● 100 SEO
+```
+
+Each score is a gauge in Lighthouse's colour - red for 0-49, orange for 50-89, green for 90-100 -
+with the shape of its rating in front (a triangle, a square, a circle), so the rating never rests
+on the colour alone. In a narrow view the category names are short (`Perf`, `A11y`, `BP`, `SEO`)
+or left out, the scores always stay.
+
+- **Which run.** The newest run that measured the view's breakpoint on the page the view shows
+  now - the address it asked for or the one it ended at after a redirect, compared without the
+  `#fragment`. A view on another page, or at a breakpoint the run did not measure (Lighthouse
+  measures Chromium views only), has no Lighthouse bar until a run measured it. A run of only
+  some categories (`checks.lighthouse.categories`) shows those.
+- **Tooltip and click.** The tooltip names when the run was made, in local time, and every score
+  with its rating in words. A click opens that run's report for the view's breakpoint in the
+  report window, as **Open report** in the Lighthouse panel's history does.
+- **When it changes.** After every Lighthouse run, deleted run or retention, the bars follow at
+  once. Only a trusted project's runs are shown, read from `.rbrowser/out/lighthouse/`.
+- **Room.** The bar is a line of the same strip as the breakpoint bar and the vitals bar; the view
+  gives it 18 px of its height (scaled with Windows' text size). In a low view the breakpoint
+  bar's first line stays longest, then the vitals bar, then the Lighthouse bar, then the
+  breakpoint bar's second line.
+
+It is on by default. Switch it with **Lighthouse bar under every view**
+(`ui.viewFooter.lighthouse`, Layout › Grid), `⌘ O Q` (`ui.lighthouse_bar.toggle`), or the check
+entry **Lighthouse bar under every view** beside the other bars - at the end of the label
+strip's view menu and size list, in ≡ › View and in the
+[page's context menu](#the-pages-context-menu). AI agents switch it with `settings_set` on
+`ui.viewFooter.lighthouse`; `lighthouse_reports` reads the scores of every run either way.
 
 ## Pop a view out at its real size
 
@@ -332,28 +459,36 @@ active view when absent).
 
 Right-click a page in a Chromium view: below Chromium's own entries (Back, Reload, Copy, …)
 comes rBrowser's block, every entry for the view you clicked. A right-click does not make the
-view active.
+view active. The block is grouped like the [main menu](toolbar#the-main-menu) `≡`: its submenus carry the
+main menu's names and stand in its order, and inside them the main menu's grouping holds
+(Capture › Screenshot, Flows › Recorder). Not every main menu entry is here, only the ones for
+the view you clicked. Inspect element and DevTools come first, flat; then the submenus:
 
 | Entry | What it does |
 | --- | --- |
 | **Inspect element** | Opens DevTools for the view, where you docked them, and selects the element under the cursor in the Elements panel (`devtools.inspect_at`, `⌘ D S`; see [DevTools](devtools#inspect-an-element)) |
-| **Open DevTools** / **Close DevTools** | For this view; the text follows the state |
-| **Screenshot ›** | This view (viewport), This view (full page), Element under the cursor, All views (viewport), All views (full page), Overview ([Screenshots](screenshots)) |
-| **Video ›** | Record this view / Stop recording, Record all views / Stop recording (all views) ([Video recording](video)) |
-| **Checks ›** | Run all checks (every view), then one entry per check plugin for this view - SEO, Lighthouse, Accessibility (axe), PWA check, Coverage, Error report - and Web Vitals overlay and Analyze breakpoints ([Checks and findings](checks)) |
-| **Emulation ›** | **Light**, **Dark** or **No colour scheme override**, **Reduced motion**, **Offline**, **Location…**, **Time zone…** and **Reset emulation** for this view, and the same under **All views ›**; what is on is checked, under All views only when every view agrees ([Emulation](emulation)) |
-| **Analyze breakpoints** | Runs the [breakpoint analysis](breakpoint-analyzer) |
-| **Panels ›** | Findings, Sitemap and every plugin panel (Network, Console, Storage, …), opened for this view ([Console, storage, outline, snippets](devtools-panels)) |
-| **Breakpoint bar under every view** | Shows or hides the [breakpoint bar](#the-breakpoint-bar) under every view; ticked while it is shown |
+| **DevTools** | A check entry like the bars: checked while this view's DevTools are open; choosing it closes them, or opens them for this view |
+| **View ›** | **Breakpoint bar under every view**, **Vitals bar under every view** and **Lighthouse bar under every view**: each shows or hides the [breakpoint bar](#the-breakpoint-bar), the [vitals bar](#the-vitals-bar) or the [Lighthouse bar](#the-lighthouse-bar) under every view, ticked while it is shown |
+| **Layout ›** | **Analyze breakpoints** runs the [breakpoint analysis](breakpoint-analyzer) |
+| **Sync ›** | Once sync runs: **Sync this view** and **Sync this view's navigation**, checked while on; choosing one turns it the other way for this view only; **Edit this view's address** for a decoupled view ([Sync](sync#a-view-on-its-own-page)) |
+| **Emulation ›** | **Light**, **Dark** or **No colour scheme override**, **Reduced motion**, **Offline**, **Location…**, **Time zone…**, **CPU ›** (off, 2x, 4x, 6x or 20x slower; the view's factor checked, a factor set elsewhere listed too), **Text direction ›** (The page's own, Left to right, Right to left, Auto), **Pseudo-localisation** and **Reset emulation** for this view, and the same under **All views ›**; what is on is checked, under All views only when every view agrees ([Emulation](emulation)) |
+| **Environments › Sessions ›** | When the project names sessions: the sessions, this view's checked; choosing one moves the view into it. **Clear a session's data…** asks to confirm, with this view's session chosen ([Environments and sessions](sessions-and-environments)) |
+| **Capture ›** | **Screenshot ›**: This view (viewport), This view (full page), Element under the cursor, All views (viewport), All views (full page), Overview ([Screenshots](screenshots)), Compare in Chromium, Firefox and WebKit ([Engines](engines#compare-the-engines)). **Video ›**: Record this view / Stop recording, Record all views / Stop recording (all views) ([Video recording](video)). **Bug report of all views** ([Bug report](screenshots#bug-report)) |
+| **Checks ›** | Run all checks (every view), then every check of the enabled check plugins for this view - among them the SEO check, the hreflang set, the parity of the views, llms.txt and security.txt, the fonts and the outline of every view, Lighthouse, Accessibility (axe), PWA check, Coverage, Error report, [HTML validation](checks#html-validation), [Structured data](structured-data), [Responsive images](responsive-images), [Consent check](consent-check) and the [width sweep](checks#width-sweep) (run, cancel) ([Checks and findings](checks)) |
+| **Tools ›** | **Force state ›**: `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`, `:visited` and `:target` for the element under the cursor in this view, **Reset states**, and the same under **All views ›**; a state is checked while it is forced in the view, under All views only when every view has it ([DevTools](devtools#force-a-state)). With the plugins enabled: **Peek: hover inspector** (every view), **Raw view of JSON or XML** (this view) and **Fill forms ›** with valid or invalid values, in this view or all views, and **Take form as preset** ([Peek, Web Vitals, JSON viewer](inspecting), [Form autofill](form-autofill)) |
+| **Flows ›** | **Run flow ›**: the project's flows, **Run all flows** and the Flows panel ([Flows](playwright-flows)). **Recorder ›**: start, pause or resume and stop recording, the checks **Check: element visible**, **Check: text visible** and **Wait for element** for the element under the cursor, **Play the last recording** and the Recorder panel ([Recorder](recorder)) |
+| **Panels ›** | Findings, Sitemap, Videos and every plugin panel (Network, Console, Storage, …), opened for this view ([Console, storage, outline, snippets](devtools-panels)) |
+
+A submenu with nothing in it is left out.
 
 Below them stay **Do not sync the next click** ([Sync](sync)), **Pop out into its own
 window** or **Back into the grid** ([above](#pop-a-view-out-at-its-real-size)) and **Remove view**
 ([above](#add-and-remove-views)).
 
-An entry that cannot run now is **disabled, not hidden**: Inspect element, DevTools and this
-view's screenshots while the view is still starting, Record this view while another view records
-(one recording at a time), Run all checks while a run is on. A check plugin that is off, or not
-trusted, is not listed.
+An entry that cannot run now is **disabled, not hidden**: Inspect element, DevTools, this
+view's screenshots and the raw view while the view has no DevTools session yet, Record this view
+while another view records (one recording at a time), Run all checks while a run is on. A check
+plugin that is off, or not trusted, is not listed.
 
 An entry whose view or plugin went away while the menu was open says so in the status bar
 instead of doing nothing.
@@ -361,8 +496,8 @@ instead of doing nothing.
 **Inspect element opens DevTools** (`devtools.openOnInspect`, DevTools, on): off, Inspect element
 neither opens nor moves DevTools; it is disabled unless they are open for the view. The MCP tool
 `devtools_inspect_at` always opens them. **Emulation in the page's context menu**
-(`ui.pageContextMenuEmulation`, Layout › Grid, on) takes the Emulation submenu and Analyze
-breakpoints out again.
+(`ui.pageContextMenuEmulation`, Layout › Grid, on) off leaves the Emulation submenu out; Analyze
+breakpoints stays under Layout.
 
 **rBrowser entries in the page's context menu** (`ui.pageContextMenu`, Layout › Grid, on)
 switches the block off: Chromium's menu then keeps only Do not sync the next click, Pop out /

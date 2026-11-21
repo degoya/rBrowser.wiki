@@ -64,6 +64,13 @@ shows Chromium's rendering underneath.
 
 The view's cell shows a **tile** with the engine, its state and the buttons **Show window** and
 **Restart** (**Show external views in the grid**, `engines.external.showTiles`).
+The view's [engine badge](grid-and-views#the-active-view) names the window's state as
+well - `Firefox · engine stopped`, `WebKit · window closed`, the reason in the tooltip; the badge's
+menu then starts with **Restart** (a stopped engine), **Open again** (a closed window) or **Show
+window** (a window of its own) (**Engine window state in the engine badge**,
+`ui.cellLabel.engineStatus`, Layout › Grid, on). With the engine badge hidden (`ui.engineBadge`)
+the state stands in the label strip on its own (`Firefox: engine stopped`) and a click on it does
+the same.
 
 - **One window per view.** The window stays across layout modes, presets and config reloads as
   long as the view's breakpoint and engine stay; focus mode closes it with the view and opens it
@@ -78,6 +85,12 @@ The view's cell shows a **tile** with the engine, its state and the buttons **Sh
   **Restart after a crash** (`engines.external.restartOnCrash`, on; `autoRestart` before 0.8 still
   reads) is on; off leaves the tile at **engine stopped** with **Restart**. A start that fails
   names its reason at the tile, with **Restart**; nothing retries on its own.
+- **A view that failed to start says why** in its label strip - *Firefox: failed: <reason>*, cut
+  to 48 characters, the whole reason in the tooltip. A click on that piece, or **Retry** in the
+  engine badge menu, starts it again.
+- **Engine settings apply at once.** A change under **Settings › Engines** - Android devices,
+  the external windows, Firefox, WebKit, Safari, iOS - reaches the engines without a restart of
+  rBrowser; a change of another setting restarts no running window.
 - `⌘ V W` brings the external windows to the front.
 - The windows close with rBrowser.
 
@@ -148,6 +161,91 @@ installed" and offers **Update engines**. WebKit cannot emulate `navigator.platf
 features (reduced data, reduced transparency, colour gamut), network throttling, safe areas, text
 scale and CPU throttling; a change of the time zone recreates the view's context.
 
+## Android devices
+
+With **Settings › Engines › Android devices** switched on - at once, no restart needed - **Add an
+Android device as a view** (`⌘ V ;`, or ≡ › **Devices & engines › Add Android device ›** and the
+end of the toolbar's **+** menu, [Devices and engines](toolbar#devices-and-engines)) adds Chrome on a USB-connected Android device to the grid at the device's own size. The
+device follows the grid's navigations, and screenshots work on it. rBrowser uses an installed
+`adb` - from **ADB path** (`engines.android.adbPath`), `PATH`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`
+or the usual SDK folders; without one, **Tools: download adb** (`⌘ X S`) downloads Google's
+Platform Tools after a notice that names version, size and licence. The menu row
+**Download adb** (≡ › Devices & engines) does the same. The device's DevTools port is
+forwarded to `127.0.0.1` only, and MCP lists the devices with `android_devices`. The device's own
+image in the cell and replaying clicks and keys on the device are still to come.
+
+### A dev server on localhost
+
+On the device, `localhost` is the device itself. So that a view can load the dev server on your
+computer, **Reach localhost from the device** (`engines.android.reverseLocalhost`, Settings ›
+Engines › Android devices, on) has rBrowser run `adb reverse` when an Android view loads an address on
+`localhost`, `127.0.0.1` or `[::1]` - before the page loads, on opening, navigating, a history step
+and a reload. The reverse covers exactly the port of the address the view loads now (80 or 443
+when the address names none), `tcp:<port>` to `tcp:<port>`, never a range; a view that moves on
+to another address gives the old port back, and two views of one port share it.
+
+While the reverse stands, **any app on the device can reach that one port** of your computer.
+rBrowser removes it when no view needs it any more - the view closes, moves to another address,
+Android or the setting is switched off - and when rBrowser quits. A reverse that another tool set
+up is never changed or removed. After a crash, a reverse rBrowser set can stay until the device
+reconnects; remove it yourself with `adb reverse --remove tcp:<port>` (`adb reverse --list` shows
+what stands). A page the device navigates to on its own gets its reverse with the next reload.
+
+With the setting off, a view that loads a loopback address says once per port that the device
+cannot reach it, with **Open the setting**; use your computer's network address instead, or
+switch the setting on and reload the view.
+
+### Connect a device
+
+Once per device and computer:
+
+1. **Developer options** on the phone: *Settings › About phone › Software information*, tap
+   **Build number** seven times.
+2. **USB debugging** on: *Settings › Developer options › USB debugging*.
+3. **Samsung:** switch **Auto Blocker** off (*Settings › Security and privacy › Auto Blocker*). While
+   it is on, it blocks commands over USB and USB debugging does not reach the computer.
+4. **Windows driver:** with the phone plugged in, Device Manager must list an *ADB Interface*
+   (Samsung: *SAMSUNG Android Phone › SAMSUNG Android ADB Interface*). If the phone shows only under
+   *Portable Devices*, install the maker's USB driver - Samsung's *Android USB Driver for Windows*,
+   for Pixel and most others Google's *USB Driver* (Android Studio's SDK Manager, *SDK Tools*).
+5. **Cable and USB mode:** a data cable, not a charging-only one; in the phone's USB notification
+   choose **File transfer** (not USB tethering).
+6. Plug in and allow **USB debugging** when the phone asks - **Always allow from this computer**.
+7. **Chrome** on the phone: open it once and keep the phone unlocked while the view starts.
+
+Then **Add an Android device as a view**. If it is not found, check what adb sees in a terminal:
+`adb devices -l` lists the phone as `device` when everything is in place; `unauthorized` means the
+question on the phone was not confirmed; an empty list means Windows does not see the phone as an
+ADB device (steps 2 to 5). `adb kill-server` restarts adb after a driver was installed.
+
+**When no device is found**, the message names what brings one to adb: a cable that carries data
+and the phone's USB mode **File transfer**, USB debugging on in the developer options with this
+computer allowed, on Windows the phone maker's USB driver, and on a Samsung phone Auto Blocker
+switched off - the steps above. In the menus the row **No device - how to connect…** opens this
+section and **Try again** looks again. A device adb lists but that is not ready shows its state
+there: *not authorized* (confirm USB debugging on the phone), *offline* or *no USB permission*.
+For a bug report, set **Log level** (`logs.level`, Settings › Advanced) to `debug`: the log names
+the adb in use, where it was found and its answer to `adb devices -l`.
+
+## Safari (macOS)
+
+On macOS a view can run in **Safari** (engine badge, `⌘ B E`, MCP `views_set_engine`). It opens the
+installed Safari through `safaridriver` in a window of its own at the breakpoint's width, follows
+navigation and scrolling and replays clicks, keys and text; it only follows, because Safari locks
+input in automated windows. With remote automation off, the view's message names
+`safaridriver --enable` and Develop › Allow Remote Automation. On Windows and Linux Safari is
+greyed out in the badge menu with the reason, and in ≡ › Devices & engines with *(macOS only)*. Settings › Engines › Safari (macOS).
+
+## iOS (macOS)
+
+On macOS a view can run as **iOS**: Mobile Safari in the iOS Simulator when Xcode is installed,
+otherwise on an iPhone or iPad on USB with Settings › Safari › Advanced › Remote Automation on.
+Choose a simulator model or a device with `⌘ B I`, the engine badge menu or ≡ › Devices & engines
+› **iOS simulators and devices…** (greyed with *(macOS only)* elsewhere); Settings › Engines ›
+iOS (macOS) sets where iOS views run, the default model and the boot timeout. An iOS view shows the
+device's own size (its width and pixel ratio are not emulated), follows the active view and
+replays clicks as taps. MCP `ios_devices` lists the simulators and devices.
+
 ## The Node sidecar
 
 WebKit, flows and Lighthouse run in Playwright, which needs Node. rBrowser therefore ships a
@@ -179,6 +277,45 @@ Chromium, Firefox, sync, MCP and screenshots work without it.
 The sidecar's messages go into rBrowser's log, with secrets masked, and the diagnostics ZIP
 (`⌘ , D`) names its Node and Playwright versions when it runs.
 
+## Compare the engines
+
+**Compare the engines at this breakpoint** (`⌘ C Q`, `compare.engines`; **Capture › Visual ›** in
+the main menu, **Screenshot › Compare in Chromium, Firefox and WebKit** in the page's context menu)
+shoots the active view's page at its breakpoint in Chromium, Firefox and WebKit and diffs every
+engine pair pixel by pixel. Each engine shoots the viewport at the breakpoint's size and pixel
+ratio with its own user agent - Chromium in a hidden view, Firefox and WebKit in a window of their
+own that closes after the shot. Anti-aliased pixels never count, so font smoothing is no
+difference; a layout that breaks in one engine is. The status bar says when it starts and how many
+engine pairs differ when it is done.
+
+An engine that cannot run - Firefox not installed, WebKit switched off or not downloaded - is left
+out and named with its reason; the others are still compared. One comparison runs at a time.
+
+The results go to `.rbrowser/out/engine-compare/<run>/`: each engine's screenshot, a difference
+image per pair, `report.json` and `report.html`. The report is the one of the
+[environment comparison](sessions-and-environments#the-diff-run) with the engines in place
+of the environments: per pair **same**, **differs** or **different size**, the two images side by
+side, a slider between them, the difference image and the **Differing areas** (position and size
+in pixels).
+
+Under **Settings › Capture › Engine compare**, for the project or locally
+([reference](settings#engine-compare)):
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Colour threshold** (`engineCompare.threshold`) | empty: `visual.threshold` | How different two pixels may be and still count as equal (0 to 1) |
+| **Tolerated difference** (`engineCompare.maxDiffPercent`) | 0 | The share of differing pixels, in percent, up to which two engines count as the same - 0.5 ignores a caret or a counter |
+| **Settle pause** (`engineCompare.waitMs`) | 1000 | The pause after the page loaded in each engine, in ms; Firefox and WebKit report no quiet network, so this is their wait |
+
+**MCP:** `compare_engines` (`target`, `breakpoint`, `engines`, `url`, `threshold`,
+`maxDiffPercent`) answers when done with the folder, the report, each engine's shot and per pair
+the status, the share of differing pixels, the difference image and the differing areas. A `url`
+is held to the rules of `navigate`: http or https, or a file inside the project.
+
+**Limits today:** the comparison is of pixels; comparing the boxes of elements per selector would
+need a script in every engine's view, which rBrowser does not run yet. Capture preparation
+(hiding banners, freezing animations) is not applied, since Firefox and WebKit have none.
+
 ## Keys
 
 | Keys | Command |
@@ -191,6 +328,7 @@ The sidecar's messages go into rBrowser's log, with secrets masked, and the diag
 | `⌘ V D` | Arrange the external windows |
 | `⌘ V W` | Bring the external windows to the front |
 | `⌘ R S` | Restart the Node sidecar |
+| `⌘ C Q` | [Compare the engines at this breakpoint](#compare-the-engines) |
 
 `⌘` is the leader `Ctrl+Shift+Space`. All engine settings are in
 [Settings reference › Engines](settings#engines).

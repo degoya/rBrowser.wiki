@@ -17,8 +17,9 @@ protected from MCP.
 
 ## 2. Add rBrowser to your client
 
-`⌘ , C` (**Show the Claude Code line for MCP**) shows the exact line for this machine. The two
-forms:
+`⌘ , C` (**Show the Claude Code line for MCP**) shows the exact line for this machine; so do
+the icon button under the **MCP server** switch in **Settings › Automation** (disabled while the
+server is off) and ≡ › App › MCP. The two forms:
 
 ### From WSL (recommended when you develop in WSL)
 
@@ -46,6 +47,16 @@ claude mcp add --transport http rbrowser http://127.0.0.1:<port>/mcp --header "A
 
 Port and token for this line come from `⌘ , C`; with **Port** empty the port changes at every
 start, so the stdio form is simpler.
+
+### From the setup wizard or the settings
+
+The setup wizard's **AI agent** step and **Settings › Automation › MCP** (`⌘ , N`) do both for
+you, per client - Claude Code, VS Code / Copilot, Cursor, Claude Desktop, Codex and pi: the
+client's file in the project (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`,
+`.pi/mcp.json`) and the connection for every project (the command to copy, or the client's user
+file after you tick it, with a backup). Both use stdio through `rbrowser.exe mcp`, so no token is
+written anywhere; without a project in the client's folder it connects to the one running
+rBrowser. **Check connection** shows whether a client reached rBrowser.
 
 ## 3. Try it
 

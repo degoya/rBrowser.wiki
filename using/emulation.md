@@ -23,8 +23,9 @@ For each field, the first of these that sets it wins:
 ]
 ```
 
-A value rBrowser cannot use (a pixel ratio or text scale outside 0 to 10, a locale that is not
-BCP 47, an unknown device ...) is an error naming the breakpoint and the field.
+A value rBrowser cannot use (a pixel ratio outside 0.25 to 10, a width or height over
+10000 CSS px, a text scale outside 0 to 10, a locale that is not BCP 47, an unknown device ...) is
+an error naming the breakpoint and the field.
 
 ## The fields
 
@@ -39,9 +40,11 @@ BCP 47, an unknown device ...) is an error naming the breakpoint and the field.
 | `media.mediaType` | `screen` or `print` (print media) |
 | `touch` | Touch events, `navigator.maxTouchPoints` and `pointer: coarse` |
 | `mobile` | A mobile device: meta viewport and overlay scrollbars; follows `touch` when not set |
-| `dpr` | Device pixel ratio; without one, the display's own |
+| `dpr` | Device pixel ratio, 0.25 to 10; without one, the display's own |
 | `userAgent`, `platform` | The user agent, `navigator.platform` and the client-hints platform |
 | `locale` | `Intl`, `navigator.language` and the `Accept-Language` header |
+| `dir` | The page's text direction on `<html dir>`: `ltr`, `rtl` or `auto` (Chromium views) |
+| `lang` | The page's language on `<html lang>`, a BCP 47 tag such as `ar` or `de-DE` (Chromium views) |
 | `textScale` | Accessibility font scaling; `1` is none |
 | `safeAreas` | Insets of a notch or home indicator in CSS px: `top`, `right`, `bottom`, `left` |
 | `orientation` | `portrait` or `landscape`; when it disagrees with width and height, they are swapped |
@@ -54,7 +57,7 @@ The emulation buttons in the toolbar act on the **active view** and show its cur
 light colour scheme, dark colour scheme, reduced motion, and reset to the breakpoint.
 **Shift-click** any of them to apply it to **every view**. The sun and moon are the **page colour
 scheme**: they change what the pages see as `prefers-color-scheme`, not rBrowser's own theme,
-which has a button of its own ([Theme or page colour scheme](toolbar#theme-or-page-colour-scheme)).
+which is set in the main menu and the settings ([Theme or page colour scheme](toolbar#theme-or-page-colour-scheme)).
 
 ## Keys and MCP
 
@@ -64,10 +67,15 @@ which has a button of its own ([Theme or page colour scheme](toolbar#theme-or-pa
 | `⌘ V M` | `emulation.toggle_reduced_motion` | Switches reduced motion for the active view |
 | `⌘ V R` | `emulation.reset_view` | Drops the live changes: the view goes back to its breakpoint |
 | `⌘ V E` | `emulation.set` | From the keyboard: opens **Settings › Emulation** |
+| `⌘ V .` | `emulation.toggle_dir` | Switches the active view's page between left to right and right to left |
+| `⌘ O Y` | `overlays.pseudo_locale` | Switches the [pseudo-localisation](#text-direction-and-pseudo-localisation) of the active view's page |
+| `⌘ S T` | `emulation.clock` | Sets the [clock](#clock-and-animations) of every view, or the real time again |
+| `⌘ O J` | `overlays.animations` | Steps the [animation rate](#clock-and-animations) of every view: stopped, 10 %, 25 %, 100 % |
 
 `⌘` is the leader `Ctrl+Shift+Space` (see [Keyboard shortcuts](keyboard-shortcuts)).
 
-All four commands are covered by the MCP tool `emulation_set`. It takes `target` (`"all"` or a
+The emulation commands are covered by the MCP tool `emulation_set`, the pseudo-localisation by
+`pseudo_locale`. It takes `target` (`"all"` or a
 view id; the active view without one) and `fields`, the fields above:
 
 ```json
@@ -83,6 +91,68 @@ Emulation changes apply **live, without reloading the page**: the page keeps its
 user agent, platform, locale (`Accept-Language`) and headers reach the server only with the next
 request, so a change to them puts *"Reload to see the whole change ..."* in the status bar;
 reload when you are ready (`⌘ R R`).
+
+## Clock and animations
+
+Pages that show dates - a calendar, a countdown, "3 days ago" - and animations look the same in
+every breakpoint and every time only when the clock and the animations hold still. Both apply to
+**every Chromium view at once**, so the views stay in sync.
+
+**Clock** (`⌘ S T`): sets the date and time the pages read - `Date` and `Intl` date formatting -
+to **Clock of the shortcut** (`emulation.clock.default`; empty for the moment you press it),
+running at **Clock speed** (`emulation.clock.speed`: 0 holds it fixed, 1 is real time, up to
+100). Pressed again while a clock runs, it gives the pages the real time back. A time without a
+zone, such as `2026-12-24T10:00`, is the local time of each page, the emulated
+[time zone](#location-time-zone-cpu-offline-and-print) included; with a zone or `Z` it is one
+moment everywhere. Timers, `requestAnimationFrame` and `performance.now()` keep running in real
+time. The clock is set before the page's own scripts run and holds over navigations and reloads.
+
+**Animations** (`⌘ O J`): steps every view through **Animation rates of the shortcut**
+(`emulation.animationRates`: stopped, 10 %, 25 %, 100 %); CSS animations, transitions and Web
+Animations follow. Stopped animations move on by **Step** - **Animation step**
+(`emulation.animationStepMs`, 100 ms) each time. The rate holds over navigations. A
+[screenshot](screenshots#without-cookie-banners-and-animations) of a view whose animations
+are stopped leaves them stopped.
+
+While the clock or a rate is changed, the [activity bar](toolbar#activity-bar) has an entry
+**Clock and animations** - "Clock stopped at ...", "Clock from ... at 2x", "animations at 10 %" -
+with **Step**, **100 %** and **Real time** (`ui.activityBar.show.time`; off, the compact form in
+the toolbar alone shows it). The page's context menu has both under **Emulation › Clock** and
+**Emulation › Animations**, with the clock from the settings and the animation rates.
+
+Firefox and WebKit views keep the real time and their animations; the status bar names them.
+
+**MCP:** `clock_set` (`time`, `speed`, `reset`; one clock for every view) and `animations_set`
+(`target`, the views - every view without one -, and `rate` or `stepMs`).
+
+The settings are under **Settings › Emulation › Clock and animations**
+([reference](settings#clock-and-animations)).
+
+## Text direction and pseudo-localisation
+
+An internationalisation stress test in every breakpoint, before the page is translated:
+
+- **Text direction and language.** The fields `dir` and `lang` set `dir` and `lang` on the page's
+  `<html>` element - per breakpoint in the config, for every breakpoint under **Settings ›
+  Emulation › Text direction and pseudo-localisation** (`emulation.dir`, `emulation.lang`), or
+  live with `emulation.set` and MCP `emulation_set { "fields": { "dir": "rtl", "lang": "ar" } }`.
+  The change is live: the page is not reloaded and keeps its state; `null` gives the page its own
+  values back. `⌘ V .` (`emulation.toggle_dir`) flips the active view to right to left and back.
+- **Pseudo-localisation.** `⌘ O Y` (`overlays.pseudo_locale`) rewrites the page's texts the way a
+  translation would stress them: longer (**Length factor**, `emulation.pseudoLocale.factor`,
+  1.4 = 40 % longer, 1 to 3), with accented letters (**Accented letters**,
+  `emulation.pseudoLocale.accents`, on), between the edge markers `[ ]`, and optionally right to
+  left (**Right to left**, `emulation.pseudoLocale.rtl`, off). Buttons and menus that cut a text
+  off, and text that skipped the translation, show at once. Form values, `<script>`, `<style>`,
+  `<code>`, `<pre>`, `<textarea>`, `<kbd>`, `<samp>` and editable text stay as they are; text the
+  page adds later is pseudo-localised too. Switching it off puts the original texts back without
+  a reload.
+
+Each view can have its own direction and pseudo-localisation: [sync](sync) finds the
+element you click in every view, as it names elements by their original texts. The page's
+context menu has both under **Emulation** - for the view you right-clicked or for all views.
+MCP: `pseudo_locale { target, on, factor, accents, rtl }` (`on` is `true` without it). Both work
+in Chromium views; a Firefox or WebKit view answers that it does not support them.
 
 ## Project defaults
 
@@ -146,7 +216,7 @@ What each engine can do:
 | Print view | yes | no | yes |
 
 A field an engine cannot emulate is marked **not emulable** at the view
-([Engines](engines#external-windows)). The values come back after a reconnect of the view
+([Engines](engines#external-windows-in-the-cell)). The values come back after a reconnect of the view
 and after a restart of rBrowser, from the config.
 
 ## Device presets

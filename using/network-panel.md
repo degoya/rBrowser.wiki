@@ -16,6 +16,8 @@ repeats them, saves sessions, exports and imports HAR files, and switches the ca
 | `⌘ P R` | Switch the request breakpoints on or off | For this session ([below](#the-http-debugger)) |
 | `⌘ R N` | Switch the cache off or on | In every Chromium view, for this session |
 | `⌘ R D` | Clear the site data of every view | Cookies, storage and caches of each view's site; the panel asks first |
+| `⌘ D G` | Open the network panel's request in the API client | The selected request, as an unsaved draft ([below](#into-the-api-client)) |
+| `⌘ D K` | Save the network panel's shown requests as API requests | Every request the filters show ([below](#into-the-api-client)) |
 
 `⌘` is the leader `Ctrl+Shift+Space`.
 
@@ -124,6 +126,56 @@ edited to another origin leaves the captured cookies and tokens behind.
 session in the list for display only - nothing of it is applied - and **Back to live requests**
 returns.
 
+## Into the API client
+
+A request the page made can go to the [API client](api-client) without typing it again. In
+the detail of the selected request:
+
+- **Open in API client** (`⌘ D G`) fills the API client's editor with the request - method, URL,
+  headers and body - as an unsaved draft, its folder chosen after the host. When the editor holds
+  changes you have not saved, the API client asks first: **Replace** takes the request, **Keep
+  mine** leaves the editor as it is.
+- **Save as request** saves it at once below `.rbrowser/api/<host>/`, named after its method and
+  path (`GET /v1/users` as `get-v1-users.http`).
+
+In the Requests tab's bar, beside the mocks and cache switches, **Save shown as requests**
+(`⌘ D K`; not while a saved session is shown) saves every request the filters show - a
+filter on XHR and Fetch picks the page's API calls - the newest of each method and path, 200 at
+most. A request saved before or a second one of the same method and path is skipped; the status
+line counts what was saved and skipped, and says when the list held more than 200 or showed only
+part of the captured requests. Saving needs a [trusted workspace](workspace-trust).
+
+**Secrets stay out of the files.** The `Cookie`, `Authorization`, API key and token headers,
+secret query parameters and secret body fields become variables named after the host,
+`{{<host>-<name>}}`, and the same value elsewhere in the request becomes the same variable. Their
+values go to the API client's private values in `config.local.json`, which is not checked in, so
+the request sends as the page did - or nowhere, with **Secrets of captured requests**
+(`api-client.captureSecrets`, Settings › Network › API client: **Into the private values**, the
+default, or **Leave the values out**). A value the capture held masked (`***`) is never known: it
+stays a variable without a value, and the status line and the API client name the variables
+still to set.
+
+**What can be missing.**
+
+- `Cookie` is often absent: Chromium adds it below the point where the views capture a request.
+- The body is left out, and said, when it was too large, when it could not be checked for
+  secrets, or when the view could not hand it over (another engine, a blob or a stream). A body is
+  checked whatever its type, JSON sent as `text/plain` and multipart fields included. Add it in
+  the API client.
+- An address the capture held shortened or masked is marked; check the URL before you send.
+
+## Endpoints
+
+The **Endpoints** tab groups the requests the views already made by method and path, with ids
+as placeholders (`/api/users/{id}`), and shows calls, median and p95 duration, time to first byte,
+sizes, statuses, caching and compression per endpoint and per breakpoint; **Show the requests**
+jumps to them. Its check (`⌘ K 7`, or `checks_run`) reports duplicate calls, N+1 patterns, large
+uncompressed or uncacheable answers, slow endpoints and endpoints one breakpoint calls more
+often. **Open in API client** in an endpoint's detail opens its newest request in the API client
+[as above](#into-the-api-client).
+The limits and your own path patterns are in Settings › Network › Endpoints; MCP
+`networkpanel_endpoints` answers the summary.
+
 ## Settings
 
 **Settings › Network** ([reference](settings#mocks)): **Mocks** (mocks on at start, the
@@ -149,6 +201,8 @@ and **Cache** (cache off at start, `network-panel.cacheDisabled`).
 | `networkpanel_continue`, `networkpanel_abort` | Let a held request go on, with edits, or fail it; `allViews` for the same request in every view |
 | `networkpanel_compose`, `networkpanel_repeat` | Send a request of your own, or a captured one again, from a view's context |
 | `networkpanel_session_save`, `networkpanel_session_open`, `networkpanel_sessions_list` | Save the capture as a HAR session, open one for display, list them |
+| `networkpanel_api_open` | One captured request as the API client would take it, every secret a variable, and per variable whether a value is present - a read only: nothing is opened, saved or kept |
+| `networkpanel_api_save` | Saves captured requests (up to 200) as API client requests; a secret's value is never kept over MCP |
 
 `networkpanel_mock_add` and `networkpanel_har_import` need a trusted workspace and, over MCP,
 **Settings › Security & Privacy › Allow evaluate** (`mcp.allowEvaluate`): a mocked response is

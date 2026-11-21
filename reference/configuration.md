@@ -133,6 +133,9 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `environments[].url` | string, required |  |  | The origin (path is kept when switching): an absolute `http`/`https` URL. |
 | `environments[].color` | string |  |  | The border colour of the views, `#rrggbb`. |
 | `environments[].reloadIntervalSec` | integer |  |  | The interval reload of this environment in seconds, over `reload.intervalSec`; 0 is off. |
+| `environments[].assetOrigins` | array of string |  |  | Further `http` origins the page loads its assets from - a Vite dev server beside a PHP app (`http://localhost:5173`): origins only, no path. The portal forwards them for a device while this environment is shown. |
+| `basicAuth` | object |  |  | The environments behind HTTP Basic auth; their credentials never live here. |
+| `basicAuth.environments` | array of string | `[]` | Project › Environments (protected from MCP) | The ids of the environments behind Basic auth. Their credentials are set with `environment.auth` and kept in the credential store, never here. The settings window offers the project's environments (`x-options`). |
 | `sessions` | array of string | `[]` | Project › Sessions | Named sessions; `default` always exists, shared by every Chromium view without one. |
 | `sessionColors` | map of string |  | Project › Sessions | The badge colour of each named session as `#rrggbb`; a session without one gets a colour of its own, and `default` shows no badge. |
 | `layouts` | object |  | Layout › Layout presets | Named layout presets. |
@@ -211,7 +214,8 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `breakpoints[].width` | integer |  |  | Viewport width in CSS px. May be left out when `device` names a device preset: the preset's viewport width applies. |
 | `breakpoints[].height` | integer |  |  | Viewport height in CSS px. May be left out when `device` names a device preset: the preset's viewport height applies. |
 | `breakpoints[].device` | string |  |  | A device preset id (`devices.json` or the user's `devices`) whose values fill the fields this breakpoint leaves out - width and height included; whatever the breakpoint sets wins. |
-| `breakpoints[].engine` | `"chromium"` or `"firefox"` or `"webkit"` | `"chromium"` |  | The engine; `chromium` by default. |
+| `breakpoints[].engine` | `"chromium"` or `"firefox"` or `"webkit"` or `"android"` or `"safari"` or `"ios"` | `"chromium"` |  | The engine; `chromium` by default. |
+| `breakpoints[].iosDevice` | string |  |  | With engine `ios`: the simulator model (`iPhone 16`) or the UDID of a simulator or a connected device; absent, `engines.ios.defaultSimulator` or the one device connected. |
 | `breakpoints[].session` | string |  |  | The session (cookie/storage partition) of `sessions[]`; `default` when absent. |
 | `breakpoints[].syncNavigation` | boolean | `true` |  | Whether the view follows synced navigation; `true` by default. |
 | `breakpoints[].shortcut` | string |  |  | A shortcut of its own that sets the active view to this breakpoint, in the text form of `rb-commands` (`"Ctrl+Shift+F9"`); checked against the reserved list. |
@@ -252,6 +256,8 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `breakpoints[].cpuThrottling` | number |  |  | CPU throttling factor, 1 to 100; `1` is none. |
 | `breakpoints[].offline` | boolean |  |  | No network: over the throttling's conditions, `false` lifts an offline preset. |
 | `breakpoints[].paper` | `"A4"` or `"Letter"` |  |  | The paper of a print view: width and height in CSS px at 96 dpi for a side the breakpoint leaves out (A4 794 px, Letter 816 px wide). With `media.mediaType: "print"`. |
+| `breakpoints[].dir` | `"ltr"` or `"rtl"` or `"auto"` |  |  | The text direction forced on the page's `<html dir>`, live. |
+| `breakpoints[].lang` | string |  |  | The language forced on the page's `<html lang>` (BCP 47), live; empty keeps the page's. |
 | `bookmarks` | array of any |  | Project › Bookmarks | Project bookmarks: a path after the environment's URL or an absolute URL. |
 | `bookmarks[].id` | string, required |  |  | Unique id; `config.local.json` changes or adds a bookmark by it. |
 | `bookmarks[].label` | string, required |  |  | The name in the toolbar list and the command palette. |
@@ -348,6 +354,8 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `emulation.cpuThrottling` | number |  | Emulation › Geolocation, time zone and CPU | CPU throttling factor, 1 to 100; `1` is none. |
 | `emulation.offline` | boolean |  | Emulation › Network throttling | No network: over the throttling's conditions, `false` lifts an offline preset. |
 | `emulation.paper` | `"A4"` or `"Letter"` |  | Emulation › Media features | The paper of a print view: width and height in CSS px at 96 dpi for a side the breakpoint leaves out (A4 794 px, Letter 816 px wide). With `media.mediaType: "print"`. |
+| `emulation.dir` | `"ltr"` or `"rtl"` or `"auto"` |  | Emulation › Text direction and pseudo-localisation | The text direction forced on the page's `<html dir>`, live. |
+| `emulation.lang` | string |  | Emulation › Text direction and pseudo-localisation | The language forced on the page's `<html lang>` (BCP 47), live; empty keeps the page's. |
 | `sync` | object |  |  | What is synced between the views. |
 | `sync.navigation` | boolean | `true` | Sync › Navigation | Navigation. |
 | `sync.scroll` | boolean | `true` | Sync › Scroll | Scrolling. |
@@ -398,6 +406,7 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `sitemap.waitSelector` | string | `""` | Capture › Sitemap | A CSS selector the page must show before its screenshot; empty for none. |
 | `sitemap.delayMs` | integer | `0` | Capture › Sitemap | A further pause before each screenshot, in milliseconds (0 to 30000). |
 | `sitemap.timeoutSec` | integer | `30` | Capture › Sitemap | The longest one page may take, from navigation to screenshot, in seconds (5 to 300). |
+| `sitemap.shotTimeoutSec` | integer | `15` | Capture › Sitemap | The longest one screenshot may take, in seconds (5 to 120); the reason of a shot that failed is in the log and in run.json. |
 | `sitemap.fullPage` | boolean | `true` | Capture › Sitemap | Capture the whole page, not only the viewport. |
 | `sitemap.autoScroll` | boolean | `true` | Capture › Sitemap | Scroll each page to its end and back first, so lazy-loaded content is there. |
 | `sitemap.include` | array of string | `[]` | Capture › Sitemap | Capture only the pages matching one of these patterns: a glob over the path (`/blog/**`) or a regular expression after `re:`; empty for every page. |
@@ -418,6 +427,13 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `envCompare.fullPage` | boolean | `true` | Capture › Environment compare | Capture the whole page, not only the viewport. |
 | `envCompare.waitMs` | integer | `0` | Capture › Environment compare | A further pause before each screenshot, in milliseconds (0 to 30000). |
 | `envCompare.parallel` | integer | `4` | Capture › Environment compare | Shots taken at once, each in its own hidden view (1 to 8). |
+| `report` | object |  |  | Capture > Bug report; written only when it differs from the defaults. |
+| `report.include` | array of `"screenshots"` or `"overview"` or `"console"` or `"network"` or `"environment"` or `"emulation"` or `"version"` | (see schema) | Capture › Bug report | The parts a bug report holds; every part by default. |
+| `report.annotate` | boolean | `false` | Capture › Bug report | Open the screenshot editor on the report's newest image once it is written. |
+| `engineCompare` | object |  |  | Capture > Engine compare; written only when it differs from the defaults. |
+| `engineCompare.threshold` | number |  | Capture › Engine compare | How different two pixels may be and still count as equal, 0 to 1; `visual.threshold` when absent. Anti-aliased pixels (font smoothing) never count. |
+| `engineCompare.maxDiffPercent` | number | `0.0` | Capture › Engine compare | The share of differing pixels, in percent, up to which two engines still count as the same (0 to 100). |
+| `engineCompare.waitMs` | integer | `1000` | Capture › Engine compare | The pause after the page loaded in each engine, before its screenshot, in milliseconds (0 to 30000). |
 | `capture` | object |  |  | Capture > Screenshots; the user settings may set the same keys. |
 | `capture.dir` | string |  | Capture › Screenshots (protected from MCP) | The folder screenshots are written to; empty for `.rbrowser/out/screenshots` in the project. A project may only name a folder inside the project, the user settings also an absolute one. |
 | `capture.pathPattern` | string | `"{date}/{breakpoint}"` | Capture › Screenshots | The file path below the folder, without `.png`: `{date}` (date and time of the run), `{day}`, `{time}`, `{env}`, `{breakpoint}`, `{view}`, `{mode}`, `{width}`, `{height}`, `{dpr}`; `/` separates folders. |
@@ -430,10 +446,12 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `capture.freezeAnimations` | boolean | `true` | Capture › Cookie-banner hiding | Freeze CSS animations, transitions, the caret and videos, with `prefers-reduced-motion: reduce`, during every capture. |
 | `capture.settleMs` | integer | `100` | Capture › Cookie-banner hiding | The wait after hiding and freezing, before the capture, in milliseconds (0 to 5000). |
 | `capture.video` | object |  |  | Capture > Video. |
-| `capture.video.format` | `"mp4"` or `"webm"` | `"mp4"` | Capture › Video | MP4 (H.264 through Windows Media Foundation) or WebM (VP9). |
 | `capture.video.fps` | integer | `30` | Capture › Video | Frames per second of the file; a frame that did not change is repeated. |
 | `capture.video.maxDurationSec` | integer | `300` | Capture › Video | A recording stops by itself after this many seconds and its files are written. |
 | `capture.video.quality` | integer | `80` | Capture › Video | Image quality from 1 to 100, of the captured frames and of the encoder. |
+| `capture.video.keepRecordings` | integer | `0` | Capture › Video | The Videos panel: after a recording, only the newest this many recordings rBrowser made are kept and older ones are deleted from `.rbrowser/out/video/`; 0 keeps all. Between the project's value and the user's the one that keeps more wins. |
+| `capture.video.keepDays` | integer | `0` | Capture › Video | After a recording, recordings rBrowser made older than this many days are deleted from `.rbrowser/out/video/`; 0 keeps all. Between the project's value and the user's the one that keeps longer wins. |
+| `capture.video.autoplay` | boolean | `false` | Capture › Video | The Videos panel starts a recording as soon as it is chosen. |
 | `checks` | object |  |  | The check plugins. |
 | `checks.lighthouse` | object |  | Checks › Lighthouse | Lighthouse. |
 | `checks.lighthouse.categories` | array of one of `"performance"`, `"accessibility"`, `"best-practices"`, `"seo"` | `[]` |  | Lighthouse categories; empty runs all four. The schema names them (the settings window offers them as a choice); the plugin skips what it does not know. |
@@ -444,6 +462,10 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `checks.ignore[].rule` | string |  |  | A glob of the qualified rule id. |
 | `checks.ignore[].url` | string |  |  | A glob of the page URL. |
 | `checks.ignore[].selector` | string |  |  | A glob of the element selector. |
+| `checks.export` | object |  |  | The findings export: `checks.export.*`. |
+| `checks.export.defaultFormat` | `"sarif"` or `"junit"` or `"html"` or `"json"` | `"sarif"` | Checks › Findings | The format of the findings panel's Export button, of the command `checks.export` and of `rbrowser check` without `--format`. |
+| `checks.export.failOn` | `"error"` or `"warning"` or `"info"` | `"error"` | Checks › Findings | From which severity on `rbrowser check` without `--fail-on` exits with 1. |
+| `checks.export.dir` | string |  | Checks › Findings (protected from MCP) | The folder exports are written to; empty for `.rbrowser/out/exports` in the project. A relative folder lies below `.rbrowser/out/`; only the user settings may name an absolute folder. MCP writes only there or below `.rbrowser/out/`. |
 | `seo` | object |  | Checks › SEO | The SEO plugin. |
 | `seo.locales` | array of string | `[]` |  | The locales the site is expected to have (hreflang parity). |
 | `seo.maxPages` | integer |  |  | Pages of the mini crawl. |
@@ -461,8 +483,17 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `extensions[].path` | string |  |  | An unpacked extension folder, relative to the project. |
 | `automation` | object |  |  | Automation: the recorder. |
 | `automation.recorder` | object |  |  | The recorder. |
-| `automation.recorder.recordScroll` | boolean | `false` | Automation › Recorder | Scrolls are steps, consecutive scrolls of one container as one. Off by default: the views scroll along with the clicks they follow. |
-| `automation.recorder.recordHover` | boolean | `true` | Automation › Recorder | A hover is kept as a step when it revealed what the next click hits (a menu trigger). |
+| `automation.recorder.recordScroll` | boolean | `true` | Automation › Recorder | Scrolls are steps, consecutive scrolls of one container as one. On by default, so a recording played back scrolls as the person did. |
+| `automation.recorder.recordHover` | `"menu"` or `"all"` or `"off"` | `"menu"` | Automation › Recorder | Which hovers are steps: `menu` every hover on a menu's entry - one whose hover opened a submenu, or one inside an open submenu - where the pointer rested `hoverDwellMs`, with or without a click after it; `all` also a hover the recorder guesses revealed what the next click hits; `off` none. |
+| `automation.recorder.hoverDwellMs` | integer | `250` | Automation › Recorder | How long, in milliseconds, the pointer rests on a menu's entry before its hover is a step; passing over it quicker is no step. |
+| `automation.recorder.recordPointer` | `"menu"` or `"all"` or `"off"` | `"menu"` | Automation › Recorder | Which of the pointer's way a recording keeps: `menu` the way to a menu's hover and to a click while a menu is open, `all` the way to every hover step and click, `off` none. Play and the export move the pointer along it before the step when the view has the size it was recorded in. |
+| `automation.recorder.recordAutofill` | boolean | `true` | Automation › Recorder | The form autofill's fills are steps: each field it set as a `fill`, `check`, `uncheck` or `select` with the value set, a password as its placeholder. |
+| `automation.recorder.playbackPace` | `"fast"` or `"recorded"` | `"fast"` | Automation › Recorder | How a recording plays back ("Play", `recorder.play`) and how its export waits: `fast` runs the steps back to back, each waiting only for its element; `recorded` keeps the pause before each step as it was recorded, each pause at most 10 seconds. |
+| `automation.recorder.followPlayback` | boolean | `true` | Automation › Recorder | While a recording plays, the Recorder panel marks the step each view runs, a failed step red with its reason, and scrolls the running step into sight. Off, it marks the steps but leaves the list where it is. |
+| `automation.recorder.showLiveSteps` | boolean | `true` | Automation › Recorder | While a recording runs, the Recorder panel lists its steps as they are recorded - the newest marked and scrolled into sight, hovers with their pause and pointer path. Off, the steps show once the recording is saved. |
+| `automation.recorder.minPauseMs` | integer | `0` | Automation › Recorder | The least pause, in milliseconds, before each step but the first when a recording plays or exports at the pace `recorded`, so a navigation's effect can be watched; 0 keeps the pauses as recorded. |
+| `automation.recorder.insertedStepPauseMs` | integer | `500` | Automation › Recorder | The pause, in milliseconds, before a step added in the Recorder panel's editor, waited at the pace `recorded`; each step's own can be changed there. |
+| `automation.recorder.confirmDelete` | boolean | `true` | Automation › Recorder | "Delete" in the Recorder panel asks in the panel before the recording's file is deleted. Off, a click deletes it at once. |
 | `automation.recorder.secretFields` | array of string | `[]` | Automation › Recorder (protected from MCP) | Further fields whose values are never recorded, besides password fields: a CSS path as the recorder shows it (`#otp`), `[data-testid="..."]` or a field's accessible name. An entry also names a URL query or fragment parameter whose value is recorded masked. |
 | `automation.recorder.dir` | string | `".rbrowser/out/recordings"` | Automation › Recorder (protected from MCP) | The recordings folder, relative to the project root; it must lie inside `.rbrowser/` and outside the folders workspace trust protects. |
 | `automation.recorderExport` | object |  |  | The recorder's export. |
@@ -494,20 +525,47 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `ui.viewFooter.analyze` | boolean | `true` | Layout › Grid | Read the media queries of the page a view shows from the loaded page itself, after every load - nothing is requested again - so the breakpoint bar names the page's own `min-width` / `max-width` queries. Off, the breakpoint bar names the ends of the breakpoint's range, or what Analyze Breakpoints found. |
 | `ui.viewFooter.wrap` | `"auto"` or `"never"` | `"auto"` | Layout › Grid | What the breakpoint bar does in a view too narrow for its text: `auto` breaks it into a second line between two fields, and the view gives the breakpoint bar 36 px while it has two lines; `never` keeps one line that ends in an ellipsis. What is cut is in the tooltip. |
 | `ui.viewFooter.align` | `"center"` or `"start"` | `"center"` | Layout › Grid | Where the breakpoint bar's text stands in the strip: `center` in the middle of every line, `start` at the left edge. |
-| `ui.pageContextMenuEmulation` | boolean | `true` | Layout › Grid | The page's context menu offers the toolbar's emulation switches for the clicked view - colour scheme, reduced motion, offline, location, time zone, reset - in an Emulation submenu, and "Analyze breakpoints" beside it. Off, the submenu is gone and "Analyze breakpoints" stays under Checks. Needs `ui.pageContextMenu`. |
+| `ui.viewFooter.vitals` | boolean | `true` | Layout › Grid | Show the vitals bar under every view, below the breakpoint bar, in every layout and in a view's own window: the view's Core Web Vitals (LCP, CLS, INP), each with the shape of its rating, and a warning when the view uses much CPU or memory; the tooltip has all five vitals with their ratings in words, and a click marks the element behind the worst rated one. Needs `vitals.enabled` (or `resources.enabled` for the warning); the view gives it 18 px of its height, off gives it back. MCP's `view_metrics` reads the vitals either way. |
+| `ui.viewFooter.lighthouse` | boolean | `true` | Layout › Grid | Show the Lighthouse bar under every view, below the vitals bar, in every layout and in a view's own window: the four category scores (Performance, Accessibility, Best Practices, SEO) of the newest Lighthouse run of the page the view shows at its breakpoint, each with Lighthouse's colour and the shape of its rating; the tooltip names the run's time, a click opens its report. A view without such a run has no Lighthouse bar; the view gives it 18 px of its height, off gives it back. MCP's `lighthouse_reports` reads the scores either way. |
+| `ui.pageContextMenuEmulation` | boolean | `true` | Layout › Grid | The page's context menu offers the toolbar's emulation switches for the clicked view - colour scheme, reduced motion, offline, location, time zone, reset - in an Emulation submenu. Off, the submenu is gone. Needs `ui.pageContextMenu`. |
 | `ui.newViewSize` | object |  |  | Layout > what the "New size..." picker lists. |
 | `ui.newViewSize.devices` | boolean | `true` | Layout › Grid | The "New size..." picker lists the device presets (the built-in ones and your own, with their pixel ratio) below the sizes. Off leaves the sizes and "Custom...". |
-| `ui.toolbar` | object |  |  | The toolbar in a narrow window and its breakpoint bar switch. |
+| `ui.toolbar` | object |  |  | The toolbar in a narrow window and its optional buttons. |
 | `ui.toolbar.overflow` | `"menu"` or `"wrap"` | `"menu"` | General › Appearance | What the toolbar does with the controls a narrow window has no room for: `menu` moves them into the "More" menu at its right end, `wrap` breaks the toolbar into a second row and the views move down. The address bar and back, forward and reload always stay. |
-| `ui.toolbar.footerToggle` | boolean | `true` | General › Appearance | Shows the switch of the breakpoint bar under every view (formerly the footer) in the toolbar. Off, the breakpoint bar is still switched in Settings, the view menus, the page's context menu and with `Leader O B`. |
-| `ui.toolbar.themeToggle` | boolean | `true` | General › Appearance | Shows the menu of rBrowser's own theme in the toolbar: a sun and a moon in one with a mark for the theme in effect, and the choice of system, light or dark - the shell, the panels and the windows, never the pages in the views. Off, the theme is still set in Settings, the command palette and with `Leader V 0`. |
 | `ui.toolbar.panelsToggle` | boolean | `false` | General › Appearance | Shows the switch of the plugin panels at the right end of the toolbar: it opens the docked panels and folds them to their icon rail again. Off by default: the panels open from their rail beside the views, the commands and `Leader P Z`. |
+| `ui.toolbar.portalButton` | boolean | `true` | General › Appearance | Shows the portal's button in the toolbar: off, a click starts the portal and shows a pairing QR code; on, a menu with the QR code, the devices, a device to disconnect and the stop, the number of paired devices on the button. Off, the portal still runs from the Portal panel, the command palette and `Leader S P`. |
 | `ui.syntaxHighlight` | boolean | `true` | General › Appearance | Code shows in syntax colours wherever rBrowser shows it - the plugin panels' values, stack traces, request and response bodies and headers, snippets and storage values, and the settings window's JSON view. Off, code is one colour; more than 200 KiB is always one colour. |
 | `ui.openLinksIn` | `"system"` or `"activeView"` or `"ask"` | `"system"` | General › Appearance | Where a link from rBrowser's own surfaces opens - a finding's help page, a plugin panel's report or help link: `system` the default browser, `activeView` the grid's active view, `ask` asks on every link. |
+| `ui.followWindowsTextSize` | boolean | `true` | General › Appearance | rBrowser's own windows - the toolbar, status bar, label strips, breakpoint bars, settings, palette and panels - grow with Windows' text size (Settings > Accessibility > Text size, 100 to 225 %) and follow a change at once. Off keeps them at 100 %. The pages in the views are never affected; their zoom is the page zoom. |
+| `ui.activityBar` | object |  |  | The activity bar while something runs, its place and its entries. |
+| `ui.activityBar.position` | `"top"` or `"bottom"` | `"top"` | General › Appearance | Where the bar stands while something runs: `top`, below the toolbar, or `bottom`, above the status bar. The views give it its height and take it back when the last activity ends. |
+| `ui.activityBar.mode` | `"always"` or `"bar"` or `"indicator"` | `"always"` | General › Appearance | `always` keeps the bar's room, empty while nothing runs, so the views never move; `bar` shows the bar only while something runs; `indicator` draws no bar and leaves each activity to its compact indicator in the toolbar. |
+| `ui.activityBar.show` | object |  |  | Which activities have an entry in the bar; one switched off shows only its compact indicator in the toolbar. |
+| `ui.activityBar.show.video` | boolean | `true` | General › Appearance | A video recording: its time, the views recorded and Stop. |
+| `ui.activityBar.show.recorder` | boolean | `true` | General › Appearance | A recording of steps: its steps, Pause or Resume, Stop, Add check and Play last. |
+| `ui.activityBar.show.flows` | boolean | `true` | General › Appearance | A flow run, a recording played back included: the views through, Cancel and Results. |
+| `ui.activityBar.show.checks` | boolean | `true` | General › Appearance | A check run, Lighthouse included: its progress and Cancel. |
+| `ui.activityBar.show.portal` | boolean | `true` | General › Appearance | The running portal: its devices, a new QR code and Disconnect. |
+| `ui.activityBar.show.desync` | boolean | `true` | General › Appearance | Views out of sync: how many, and Resync. |
+| `ui.activityBar.show.time` | boolean | `true` | General › Appearance | The page clock or the animations changed: the time and rate, Step, Real time and 100 %. |
+| `ui.activityBar.show.plugins` | boolean | `true` | General › Appearance | A plugin call that reports its progress: the plugin, how far it is and Cancel when the plugin has a cancel command. |
+| `ui.activityBar.show.forcedStates` | boolean | `true` | General › Appearance | Pseudo-class states forced on an element: the states, the views and Reset. |
+| `ui.cellLabel` | object |  |  | Layout > what each view's label strip shows beside its name. |
+| `ui.cellLabel.engineStatus` | boolean | `true` | Layout › Grid | The label strip of a Firefox or WebKit view says how its engine's window stands (starting, in its cell, engine stopped, ...), in the engine badge beside the engine's name (`Firefox · window closed`), the reason in the tooltip; the badge's menu then offers to restart a stopped engine or bring its window to the front. Off, the engine badge and MCP's `views_list` still name the engine. |
+| `ui.cellLabel.address` | `"off"` or `"differs"` or `"always"` | `"differs"` | Layout › Grid | When the label strip shows the view's address: `differs` while it is not the active view's address (a view with its own navigation, sync off, a view that could not follow), `always` for every view, `off` never. |
+| `ui.cellLabel.addressEditable` | boolean | `true` | Layout › Grid | A click on the address in the label strip of a view with its own navigation (decoupled with `Leader S U` or `syncNavigation: false`) opens an address field there, as does `view.edit_address` (`Leader S L`): Enter loads the address in that view only, Escape cancels. Off, the address only shows and its click makes the view active. |
+| `ui.fileNameTime` | `"local"` or `"utc"` | `"local"` | General › Language | Local time or UTC in the folder and file names a person reads. |
+| `ui.firstRunWizard` | boolean | `true` | General › Start behaviour | The setup wizard opens by itself at the very first start, and a project folder without a config says "Set up project" once in the status bar. Off: neither, and the command that opens the wizard refuses - for a team that rolls out its own setup. |
+| `ui.titleBar` | object |  |  | What the main window's title shows after the project and the product: the version and the credit line. |
+| `ui.titleBar.showVersion` | boolean | `true` | General › Appearance | The main window's title shows rBrowser's version after its name, as About shows it. |
+| `ui.titleBar.showCredit` | boolean | `true` | General › Appearance | The main window's title ends in the credit line "made with Love by Alexander Herling/DEGOYA.digital". |
+| `ui.notifications` | object |  |  | Layout > Status bar: an action's error at the top as well. |
+| `ui.notifications.errorToast` | boolean | `true` | Layout › Status bar | The error of an action you started - adding a device, starting a view, a menu row or a toolbar button that failed - shows at the top of the window as well, in the toolbar's strip, never over the views, with the message's buttons (Settings, Retry, Download). Off: the status bar alone. |
 | `recentProjects` | array of string | `[]` | General › Recent projects (protected from MCP) | General > recent projects, newest first (absolute paths). |
 | `startup` | object |  |  | General > start behaviour. |
 | `startup.openLastProject` | boolean | `false` | General › Start behaviour | Started without a project (and none found upwards): open the newest of `recentProjects`. |
 | `startup.focusOnOpen` | boolean | `true` | General › Start behaviour | The window takes the focus when a project opens or a second call hands it a URL; `--background` overrides it for one call. |
+| `startup.restore` | `"startUrl"` or `"last"` | `"startUrl"` | General › Start behaviour | What the views open when the project opens: `startUrl`, the project's start URL, or `last`, the page each view showed when rBrowser last closed (kept only in the project's browser profile). A URL on the command line always wins. |
 | `grid` | object |  |  | Layout > zoom of the grid area. |
 | `grid.fitToWindow` | boolean | `true` | Layout › Zoom | After a layout change (a layout preset, focus mode, the project opening or its config changing), views zoomed by hand go back to their cell's zoom; off, they keep it. An environment change leaves the zoom alone. |
 | `grid.defaultZoom` | one of `"fit"` or number | `"fit"` | Layout › Zoom | The zoom of the cells rBrowser lays out itself (no `layout.cells` in the config, the focus-mode view): `"fit"` or a factor `0.25`..=`1`; cells of the config keep their own. |
@@ -537,6 +595,7 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `performance.throttleHidden` | boolean | `true` | Layout › Grid | A view without area on screen is reported hidden to Chromium, which stops painting it and throttles its timers; navigation and scroll sync still reach it, and it catches up with the leader's URL and scroll position when it shows again. Off, such views keep rendering. |
 | `performance.inactiveFps` | integer | `0` | Layout › Grid | Visible views that are not the active one run with their main thread slowed to about this many frames per second of work (CDP CPU throttling, 60 / value); 0 (or 60) leaves them at full speed. Sync still reaches them, a little later. |
 | `performance.memoryWarningMb` | integer | `3072` | Advanced › Experimental | The shell warns once when rBrowser's processes together use more private memory than this many MiB; 0 turns the warning off. |
+| `performance.counters` | boolean | `true` | Advanced › Diagnostics | The timing counters of the sync hub, the plugin calls and the shell IPC record: the MCP tool `app_perf` and the diagnostics ZIP (`perf.json`) read them. Off, nothing is recorded; what was recorded stays readable. |
 | `cdp` | object |  |  | Automation > CDP proxy. |
 | `cdp.enabled` | boolean | `false` | Automation › CDP proxy (protected from MCP) | Off by default. |
 | `cdp.port` | integer |  | Automation › CDP proxy (protected from MCP) | A fixed port; random when absent. |
@@ -548,22 +607,40 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `mcp.consoleLogLimit` | integer | `500` | Automation › MCP (protected from MCP) | Console messages kept per view for `console_logs`. |
 | `mcp.networkRequestLimit` | integer | `500` | Automation › MCP (protected from MCP) | Network requests kept per view for `network_requests`. |
 | `mcp.errorLimit` | integer | `200` | Automation › MCP (protected from MCP) | Uncaught exceptions kept per view for `errors`. |
+| `mcp.collectNetwork` | boolean | `false` | Automation › MCP (protected from MCP) | Network requests are collected from the start; off, from the first time they are asked for (`network_requests`, a plugin's network list). |
 | `mcp.maxAnswerBytes` | integer | `262144` | Automation › MCP (protected from MCP) | The most bytes `evaluate` and `snapshot` answer; more is cut. |
 | `mcp.stdioAutoStart` | boolean | `false` | Automation › MCP (protected from MCP) | `rbrowser mcp` starts the project's rBrowser in the background when none runs. |
 | `mcp.notifyOnSettingChange` | boolean | `true` | Automation › MCP (protected from MCP) | A setting changed over MCP is shown in the shell. |
+| `mcp.prompts` | boolean | `true` | Automation › MCP (protected from MCP) | The server offers its prompts, the workflows `responsive_review`, `a11y_triage` and `bug_repro`. |
+| `mcp.resources` | boolean | `true` | Automation › MCP (protected from MCP) | The server offers its read-only resources: `rbrowser://views`, the latest findings and screenshots, the project config. |
+| `mcp.client` | `"claudeCode"` or `"vscode"` or `"claudeDesktop"` or `"cursor"` or `"codex"` or `"pi"` | `"claudeCode"` | Automation › MCP (protected from MCP) | The AI client the MCP setup shows first, in the setup wizard and in Settings > Automation > MCP. |
 | `portal` | object |  |  | Security & Privacy > Portal: devices in the LAN. |
 | `portal.enabled` | boolean | `false` | Security & Privacy › Portal and pairing (protected from MCP) | The portal may run. Off, `portal.toggle` refuses; on, the portal still listens only once a person starts it (MCP cannot). |
 | `portal.interface` | string | `""` | Security & Privacy › Portal and pairing (protected from MCP) | The IPv4 address of the LAN interface the portal listens on; empty: the interface of the default route, and only when its address is private (RFC 1918, 169.254/16, 100.64/10) - a public or VPN address refuses to start. Never every interface (`0.0.0.0`). |
 | `portal.port` | integer |  | Security & Privacy › Portal and pairing (protected from MCP) | A fixed port; a free one at every start when absent. |
 | `portal.pairingTtlSec` | integer | `300` | Security & Privacy › Portal and pairing (protected from MCP) | How long the pairing code in the QR code stays valid, in seconds. |
 | `portal.maxDevices` | integer | `5` | Security & Privacy › Portal and pairing (protected from MCP) | How many devices may be paired at once. |
+| `portal.offerAssetOrigins` | boolean | `true` | Security & Privacy › Portal and pairing (protected from MCP) | When a portal page names a local origin (`http://localhost:5173`) the shown environment does not list in `assetOrigins`, the status bar offers to add it; a person's click writes the project config. Off, the log names the origin only. |
+| `portal.presentation` | object |  |  | The portal shown over the internet through a Cloudflare Quick Tunnel. |
+| `portal.presentation.enabled` | boolean | `false` | Security & Privacy › Portal and pairing (protected from MCP) | A presentation over the internet may run. Off, `portal.present.start` refuses; on, it still starts only when a person runs it (MCP cannot). |
+| `portal.presentation.consented` | boolean | `false` | Security & Privacy › Portal and pairing (protected from MCP) | The person agreed that the presentation's traffic runs through Cloudflare (a Quick Tunnel, meant for tests and demonstrations). Set by the consent in the Portal panel. |
+| `portal.presentation.linkTtlSec` | integer | `600` | Security & Privacy › Portal and pairing (protected from MCP) | How long a viewer link stays valid, in seconds. Each link works once. |
+| `portal.presentation.maxViewers` | integer | `3` | Security & Privacy › Portal and pairing (protected from MCP) | How many viewers may watch at once. |
+| `portal.presentation.allowPaths` | array of string | `[]` | Security & Privacy › Portal and pairing (protected from MCP) | The paths a viewer may load (`/shop` allows `/shop` and everything below it). Empty: the shown environment's start page and everything below it. |
+| `portal.presentation.denyPaths` | array of string | (see schema) | Security & Privacy › Portal and pairing (protected from MCP) | Paths a viewer never loads, even below an allowed one: they answer 404 and never reach the dev server (`/admin` also covers `/admin/users` and `/administrator`). |
+| `portal.presentation.pointer` | boolean | `true` | Security & Privacy › Portal and pairing (protected from MCP) | A short flash on the viewer's page where the presenter clicks. |
 | `automation` | object |  |  | Automation > Playwright & flows. |
 | `automation.flows` | object |  |  | Flows: Playwright scripts of the project that run in every view. |
 | `automation.flows.dir` | string | `".rbrowser/flows"` | Automation › Playwright and flows (protected from MCP) | The folder of the flows, relative to the project; `.rbrowser/flows` or a folder inside it, which workspace trust covers. |
 | `automation.flows.parallel` | integer | `0` | Automation › Playwright and flows | How many views run a flow at once; 0 runs all at once. |
 | `automation.flows.timeoutMs` | integer | `30000` | Automation › Playwright and flows | How long a flow may run in one view, in milliseconds. |
+| `automation.flows.actionTimeoutMs` | integer | `10000` | Automation › Playwright and flows | How long one action of a flow (a click, a fill, a wait for an element) may wait, in milliseconds, before it fails with its locator; never longer than the flow may run. |
 | `automation.flows.syncDuringRun` | boolean | `false` | Automation › Playwright and flows | Keep syncing input between the views while a flow runs; off, the views of the run stop syncing until it ends (otherwise each action happens twice). |
 | `automation.flows.screenshotOnFailure` | boolean | `true` | Automation › Playwright and flows | Save a screenshot of a view whose flow failed or timed out. |
+| `automation.flows.hiddenViews` | `"skip"` or `"layout"` | `"skip"` | Automation › Playwright and flows | What a run does with views the layout hides: `skip` plays in the views shown and names the rest, `layout` shows `runLayout` for the run. |
+| `automation.flows.revealRecording` | boolean | `true` | Automation › Playwright and flows | With `hiddenViews: skip`, a played recording whose views the layout all hides brings the first into sight - the canvas centred on it, the strip scrolled to it, focus mode on its breakpoint - instead of failing. Off, it fails as any run with no view shown. |
+| `automation.flows.confirmDelete` | boolean | `true` | Automation › Playwright and flows | "Delete" in the Flows panel asks in the panel before the flow's file is deleted. Off, a click deletes it at once. |
+| `automation.flows.runLayout` | string | `"grid"` | Automation › Playwright and flows | The layout a run shows with `hiddenViews: layout`: `grid`, `horizontal`, `split` or `canvas` over the preset shown, or a preset's id. The settings window offers the modes and the project's presets (source `layouts`). |
 | `engines` | object |  |  | Engines: paths of external programs. |
 | `engines.chromium` | object |  |  | Chromium, the engine of the grid. |
 | `engines.chromium.sandbox` | boolean | `true` | Engines › Chromium/CEF (protected from MCP) | Run the Chromium processes in the sandbox (ADR 0001, Decision 6). Off only where the sandbox fails on a machine; read at start-up, and while it is off the log says so at every start. `--no-sandbox` on the command line switches it off for one start. |
@@ -593,11 +670,22 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `engines.webkit` | object |  |  | WebKit through Playwright. |
 | `engines.webkit.enabled` | boolean | `true` | Engines › WebKit/Playwright | Breakpoints on WebKit open in a WebKit window (Playwright's WebKit build, not Safari); off, they stay with Chromium. `engine.webkit.toggle` switches it for the session. |
 | `engines.webkit.syncSource` | boolean | `true` | Engines › WebKit/Playwright | Input in a WebKit window is synced to the other views while it is the active view; off, WebKit windows only follow. |
+| `engines.safari` | object |  |  | Safari over `safaridriver`, macOS only. |
+| `engines.safari.enabled` | boolean | `true` | Engines › Safari (macOS) | Breakpoints on Safari open in a Safari window on macOS (the installed Safari, driven by `safaridriver`); off, they stay with Chromium. Without macOS Safari is not available. |
+| `engines.safari.technologyPreview` | boolean | `false` | Engines › Safari (macOS) | Safari Technology Preview instead of Safari, when it is installed (its own `safaridriver`, which needs `--enable` once as well). |
+| `engines.ios` | object |  |  | iOS over `safaridriver`: the Simulator or a connected device, macOS only. |
+| `engines.ios.mode` | one of `"auto"`, `"simulator"`, `"device"` | `"auto"` | Engines › iOS (macOS) | Where an iOS view runs: the simulator when Xcode is installed, else a connected device (`auto`); only the iOS Simulator (`simulator`, needs Xcode); only a connected iPhone or iPad (`device`). |
+| `engines.ios.defaultSimulator` | string | `"iPhone 16"` | Engines › iOS (macOS) | The simulator model an iOS breakpoint without `iosDevice` runs on (`iPhone 16`). |
+| `engines.ios.bootTimeoutSec` | integer | `120` | Engines › iOS (macOS) | How long a simulator may take to boot, in seconds. |
 | `engines.cookies` | object |  |  | Copying Chromium's cookies into the Firefox and WebKit views. |
 | `engines.cookies.copy` | one of `"manual"`, `"onStart"`, `"onNavigate"` | `"manual"` | Project › Sessions | When the cookies are copied: by hand (`manual`, the command "Copy cookies"), into each Firefox or WebKit view as it starts (`onStart`), or after each page load of a Chromium view into the Firefox and WebKit views of its session (`onNavigate`). |
 | `engines.cookies.domainFilter` | one of `"environment"`, `"all"` | `"environment"` | Project › Sessions | Which cookies: those of the sites the views show and of the current environment (`environment`), or every cookie of the session (`all`). |
 | `engines.cookies.exclude` | array of string | `[]` | Project › Sessions | Cookies never copied: a cookie name (`*` matches any text, `_ga*`) or a domain, which covers its subdomains (`tracker.example`). |
 | `engines.cookies.reload` | boolean | `true` | Project › Sessions | The Firefox and WebKit views that got cookies load their page again, so it sees them. |
+| `engines.android` | object |  |  | Chrome on an Android device over ADB. |
+| `engines.android.enabled` | boolean | `false` | Engines › Android devices (protected from MCP) | An Android device on USB can be added as a view: Chrome on the device over ADB, its DevTools port forwarded to 127.0.0.1 only. The view has the device's own size. Off by default. |
+| `engines.android.adbPath` | string |  | Engines › Android devices (protected from MCP) | The adb executable; found automatically when empty (PATH, ANDROID_HOME, ANDROID_SDK_ROOT, the usual SDK folders, then the Platform Tools rBrowser downloaded after you agreed). |
+| `engines.android.reverseLocalhost` | boolean | `true` | Engines › Android devices (protected from MCP) | A view that loads localhost, 127.0.0.1 or ::1 reaches that port of this computer: rBrowser sets `adb reverse` for exactly that port while the view runs and removes it afterwards. While it stands, other apps on the device can reach that one port too. Off, the device reaches only itself at a loopback address. On by default. |
 | `devtools` | object |  |  | DevTools & Debugging. |
 | `devtools.mode` | `"docked-bottom"` or `"docked-right"` or `"window"` | `"docked-bottom"` | DevTools & Debugging › DevTools mode | Where DevTools open. |
 | `devtools.followActiveView` | boolean | `true` | DevTools & Debugging › DevTools mode | Docked DevTools follow the active view; off, they stay with the view they were opened for. |
@@ -635,11 +723,11 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `reload.pollIntervalMs` | integer | `1000` | Reload & Files › Polling fallback | How often polling looks for changes, in milliseconds. |
 | `reload.intervalPauseSec` | integer | `10` | Reload & Files › Interval reload | How long input in a view pauses the interval reload, in seconds. |
 | `updates` | object |  |  | General > updates (inactive until the move to GitHub). |
-| `updates.enabled` | boolean | `false` | General › Updates (protected from MCP) | Self-update at all: off, nothing is fetched and nothing installed. |
-| `updates.channel` | `"stable"` or `"beta"` | `"stable"` | General › Updates (protected from MCP) | The update channel. |
-| `updates.check` | `"off"` or `"onStart"` | `"off"` | General › Updates (protected from MCP) | When to look for an update. |
+| `updates.enabled` | boolean | `true` | General › Updates (protected from MCP) | Self-update at all: off, nothing is fetched and nothing installed. |
+| `updates.channel` | `"auto"` or `"stable"` or `"beta"` | `"auto"` | General › Updates (protected from MCP) | The update channel. |
+| `updates.check` | `"off"` or `"onStart"` | `"onStart"` | General › Updates (protected from MCP) | When to look for an update. |
 | `updates.autoInstall` | `"off"` or `"onQuit"` | `"off"` | General › Updates (protected from MCP) | When a downloaded update installs by itself. |
-| `updates.cefAgeWarning` | boolean | `true` | General › Updates | A notice when the bundled CEF is older than six weeks. |
+| `updates.cefAgeWarning` | boolean | `true` | General › Updates | A notice when the bundled CEF is older than six weeks; silent while updates are checked. |
 | `shortcuts` | object |  |  | Keyboard Shortcuts. |
 | `shortcuts.leaderTimeoutMs` | integer | `0` | Keyboard Shortcuts › Behaviour | How long the leader waits for the next key, in ms; `0` (the default): until `Escape` or the next key, the which-key bar staying up. |
 | `shortcuts.disableInDevtools` | boolean | `true` | Keyboard Shortcuts › Behaviour | rBrowser's shortcuts are off while DevTools have focus. |
@@ -680,6 +768,15 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `emulation.geolocationPresets[].accuracy` | number | `50.0` |  | Accuracy in metres; 50 when absent. |
 | `emulation.defaultTimezone` | string | `"America/New_York"` | Emulation › Geolocation, time zone and CPU | The IANA time zone the shortcut sets on a view without one. |
 | `emulation.defaultCpuThrottling` | number | `4.0` | Emulation › Geolocation, time zone and CPU | The CPU throttling factor the shortcut sets on a view without one. |
+| `emulation.pseudoLocale` | object |  |  | The pseudo-localisation of the page's texts. |
+| `emulation.pseudoLocale.factor` | number | `1.4` | Emulation › Text direction and pseudo-localisation | How much longer a text gets: 1.4 makes it 40 % longer, as German or Finnish often are. |
+| `emulation.pseudoLocale.accents` | boolean | `true` | Emulation › Text direction and pseudo-localisation | Letters are swapped for accented ones (an `a` gets an acute accent), so a font without them shows. |
+| `emulation.pseudoLocale.rtl` | boolean | `false` | Emulation › Text direction and pseudo-localisation | The texts also run right to left (Unicode bidi override), as an RTL language would. |
+| `emulation.clock` | object |  |  | The page clock the clock shortcut sets in every view. |
+| `emulation.clock.default` | string | `""` | Emulation › Clock and animations | The date and time the clock shortcut sets in every view: `2026-12-24T10:00` is each page's local time, `2026-12-24T10:00:00Z` or with an offset one moment for all; empty for the moment the shortcut is pressed. |
+| `emulation.clock.speed` | number | `0.0` | Emulation › Clock and animations | How fast that clock runs: 0 holds it fixed, 1 is real time, 60 a minute per second. |
+| `emulation.animationRates` | array of one of `0.0`, `0.05`, `0.1`, `0.25`, `0.5`, `1.0`, `2.0` | `[0.0, 0.1, 0.25, 1.0]` | Emulation › Clock and animations | The animation rates the animations shortcut steps through: 0 stops them, 1 is normal. |
+| `emulation.animationStepMs` | integer | `100` | Emulation › Clock and animations | How far one step moves stopped animations on, in milliseconds. |
 | `logs` | object |  |  | Logging and diagnostics (read as `rb_diag::LogSettings`). |
 | `logs.level` | one of `"error"`, `"warn"`, `"info"`, `"debug"`, `"trace"` | `"info"` | Advanced › Log level (protected from MCP) | The level of the log file: `error`, `warn`, `info`, `debug` or `trace` (`RUST_LOG`, when set, wins). |
 | `logs.maxFileSizeMb` | integer | `10` | Security & Privacy › Logs | The size in MiB at which the log file rotates. |
@@ -698,14 +795,28 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `plugins.panelsHidden` | array of string | `[]` | Plugins › Installed plugins | The ids of the plugins whose panels the shell does not offer; the window offers the plugins that have panels. |
 | `plugins.showBundled` | boolean | `true` | Plugins › Installed plugins | List the plugins that ship with rBrowser in Settings > Plugins. |
 | `plugins.lighthouseAnyUrl` | boolean | `false` | Plugins › Installed plugins (protected from MCP) | Let plugins run Lighthouse on any address. Off holds a run a plugin starts to the sites the views show, so it cannot read local or LAN pages through Lighthouse's report. |
+| `plugins.consentProbeAnyUrl` | boolean | `false` | Plugins › Installed plugins (protected from MCP) | Let the consent probe of a plugin granted `consent-probe` load any address. Off holds it to public addresses and the trusted project's own sites, so a plugin cannot run its script in a local or LAN page. |
+| `plugins.panelMessageMaxBytes` | integer | `4194304` | Plugins › Installed plugins | The largest message between a plugin panel and rBrowser, as JSON text in bytes, in either direction: a call's arguments, its answer, an event. A page script's messages keep their own 64 KiB. |
+| `plugins.catalog` | object |  |  | The plugin catalogue: Settings > Plugins > Catalog. |
+| `plugins.catalog.checkOnStart` | boolean | `false` | Plugins › Catalog (protected from MCP) | Look for updates of the plugins installed from the catalogue at every start, and say so in the status bar when there are some. |
+| `plugins.catalog.repositories` | array of object | `[]` | Plugins › Catalog (protected from MCP) | Plugin repositories besides the official catalogue: each an https address of its `rbrowser-plugin-index.json` and the public key its index is signed with. |
+| `plugins.catalog.repositories[].name` | string | `""` |  | What the catalogue calls it. |
+| `plugins.catalog.repositories[].url` | string, required |  |  | The https address of the repository's `rbrowser-plugin-index.json`. |
+| `plugins.catalog.repositories[].publicKey` | string, required |  |  | The repository's Ed25519 public key, base64 (as `rb-plugin-pack keygen` prints it). |
+| `plugins.catalog.autoUpdate` | boolean | `false` | Plugins › Catalog (protected from MCP) | Install an update of a plugin by itself when the update check finds one that is signed by the same key and asks for nothing more; one that asks for more waits for a click in the catalogue. |
+| `plugins.catalog.preferRepository` | boolean | `true` | Plugins › Catalog (protected from MCP) | Install a chosen first-party plugin from the official repository when it offers the bundled version or a newer one; off, every chosen plugin comes from the bundle beside rBrowser and nothing reaches the network. |
+| `plugins.catalog.missingNotice` | boolean | `true` | Plugins › Catalog | Say in the status bar when the project's config names a plugin that is not installed. |
+| `plugins.catalog.newNotice` | boolean | `true` | Plugins › Catalog | Name the plugins new in rBrowser's bundle once after the update that brought them, with a button that installs them. |
 | `sessions` | object |  |  | Security > Sessions: whether session cookies outlive the app. |
 | `sessions.persistSessionCookies` | boolean | `false` | Security & Privacy › Sessions (protected from MCP) | Session cookies (logins without an expiry) are written to disk and survive a restart, in every session. Off, they end with the app as in a browser. Read when rBrowser starts. |
+| `sessions.stateExportAllDomains` | boolean | `false` | Security & Privacy › Sessions (protected from MCP) | `session.state_export` writes the cookies and storage of every domain in the session's jar. Off, only those of the project's environments and start URL. A login state file is a secret; only a person widens it. |
 | `wsl` | object |  |  | Reload & Files > WSL watcher and the WSL networking mode (read as `rb_wsl::settings::WslSettings`). |
 | `wsl.helperPath` | string |  | Reload & Files › WSL watcher (protected from MCP) | Another rbrowser-wsl helper than the one in the package, as a Linux path or a Windows path; empty for the packaged one. |
 | `wsl.distro` | string |  | Reload & Files › WSL watcher | The WSL distribution the helper runs in; empty for the project's distribution, else WSL's default. |
 | `wsl.networkingModeOverride` | `"auto"` or `"mirrored"` or `"nat"` | `"auto"` | Automation › CDP proxy | The WSL networking mode: detected (auto), or mirrored or NAT set by hand. |
 | `tools` | object |  |  | Capture > Video: an ffmpeg of the user's own, never a project's. |
 | `tools.ffmpegPath` | string |  | Capture › Video (protected from MCP) | An ffmpeg of your own: the absolute path of the program. Empty uses the LGPL build rBrowser downloads when you run "Video: download ffmpeg". |
+| `tools.cloudflaredPath` | string |  | Security & Privacy › Portal and pairing (protected from MCP) | A cloudflared of your own for the portal's presentation over the internet: the absolute path of the program. Empty uses the build rBrowser downloads after you agreed. |
 | `bookmarks` | object |  |  | Project > bookmarks: whether a new bookmark follows the environment. |
 | `bookmarks.followEnvironment` | boolean | `true` | Project › Bookmarks | A page that lies under an environment of the project is bookmarked as its path (`/shop/cart?x=1#top`), so the bookmark opens on whichever environment is in effect; a page of a foreign host stays an absolute URL. Off, every new bookmark is an absolute URL. |
 | `panels` | object |  |  | Plugins > Installed: the plugin panels floating or docked in the window. |
@@ -718,9 +829,15 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `panels.sidebar` | `"expanded"` or `"icons"` | `"expanded"` | Plugins › Installed plugins | The panels' side bar: `expanded` shows icons with titles, `icons` only the icons, with the title as a tooltip. A narrow dock shows only icons either way. |
 | `panels.dockAtStart` | `"rail"` or `"hidden"` or `"last"` | `"rail"` | Plugins › Installed plugins | How the docked panels start: `rail` folded to the icon rail (the default), `hidden`, or `last` as they were left. Panels in their own window start at the rail. |
 | `panels.closeTo` | `"rail"` or `"hidden"` | `"rail"` | Plugins › Installed plugins | What Close does to the panels (the X in their header, `panels.close`, closing their own window): `rail` folds them to the icon rail (the default), `hidden` hides them. |
+| `panels.keepFrames` | integer | `3` | Plugins › Installed plugins | How many of the panels shown last stay loaded, hidden, beside the shown one, so switching back to one does not load it again; `0` loads each panel anew. |
 | `views` | object |  |  | Layout > zoom: the page zoom inside a view. |
 | `views.pageZoom` | object |  |  | The page zoom inside a view. |
 | `views.pageZoom.keys` | boolean | `true` | Layout › Zoom | With the focus in a page, Ctrl+0 sets the view's page zoom back to 100 % and Ctrl+Plus and Ctrl+Minus zoom it in Chromium's steps, as in Chrome. Off, the keys reach the page; the commands and the badge in the label strip stay. |
 | `views.pageZoom.wheel` | boolean | `true` | Layout › Zoom | Ctrl and the mouse wheel over a page zoom it, as in Chromium. Off, rBrowser puts a zoom the wheel made back at once; only the keys, the commands and MCP zoom. |
 | `views.pageZoom.sync` | boolean | `false` | Layout › Zoom | A page zoom applies to every view at once, wherever it was made. Off, it is the view's own - except that Chromium keeps the zoom per site: views of one session showing the same host zoom together, and each one's badge says so. |
 | `views.pageZoom.keepOnReload` | boolean | `true` | Layout › Zoom | A zoomed page keeps its zoom when it reloads or navigates, as Chromium keeps it per site. Off, every load starts at 100 %. |
+| `sitemap` | object |  |  | Capture > Sitemap: where a capture's gallery opens. |
+| `sitemap.galleryOpensIn` | `"window"` or `"system"` | `"window"` | Capture › Sitemap (protected from MCP) | Where the gallery of a capture opens: a window of rBrowser's own or the system browser. |
+| `report` | object |  |  | Capture > Bug report: the report's folder and the preview. |
+| `report.folder` | string | `""` | Capture › Bug report (protected from MCP) | The folder a bug report is written into, each in a folder of its own named by the time; empty: the project's `.rbrowser/out/reports/`. An absolute path of an existing folder. |
+| `report.preview` | boolean | `true` | Capture › Bug report (protected from MCP) | Show the report's texts after masking before it is saved, with Save and Cancel; a cancelled report leaves nothing behind. |

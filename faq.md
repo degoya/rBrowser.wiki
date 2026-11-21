@@ -18,8 +18,8 @@ Your installed Firefox, with a profile of its own in `.rbrowser/out/ff-profile`.
 profile is never touched.
 
 **Linux or macOS?**
-Planned for after the Windows release. A first macOS test build exists for trying it out; see
-[Installation](installation#macos-test-build).
+macOS 13 or later (Apple Silicon and Intel) is in every release; see
+[Installation](installation#macos). Linux comes later.
 
 ## Installation
 
@@ -79,9 +79,9 @@ Lighthouse, WebKit) end with it; a Lighthouse run leaves no browser or profile b
 helper process could not be tied to rBrowser this way, the status bar says once that processes it
 starts may keep running after it; the log names the cause.
 
-**rBrowser says its Chromium is older than six weeks.** Until rBrowser updates itself, an old
-build may miss security fixes; install the newest package. The hint can be switched off under
-**Settings › General › Updates**.
+**rBrowser says its Chromium is older than six weeks.** An old build may miss security fixes;
+update rBrowser ([Updates](updates)). The hint shows only while updates are not checked at
+the start, and can be switched off under **Settings › General › Updates**.
 
 ## Sync
 

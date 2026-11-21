@@ -30,7 +30,7 @@ it, so a change to a `.vue` file does not cause an extra full reload.
 | --- | --- | --- |
 | `⌘ R R` | `reload.all` | Reload all views (also the toolbar's reload button; Shift+click bypasses the cache) |
 | `⌘ R C` | `reload.css_only` | Swap every stylesheet now, without a reload: JS state and form values stay |
-| `⌘ R P` | `reload.toggle_pause` | Pause hot reload, or resume it |
+| `⌘ R P` | `reload.toggle_pause` | Pause hot reload, or resume it; the status bar says *Hot reload paused* or *Hot reload resumed* (with the watch state when it is not plain watching) |
 
 rBrowser takes neither `F5` nor `Ctrl+R`: both are reserved for the page. From the command line,
 `rbrowser --reload` reloads the views of the running project. An AI agent uses `reload`, with

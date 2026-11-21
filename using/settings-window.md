@@ -10,7 +10,7 @@ exactly once. The full list, with defaults and allowed values, is
 
 ## Categories
 
-The categories sit on the left, always in this order:
+The categories sit in a navigation list on the left, always in this order:
 
 General, Project, Breakpoints & Devices, Layout, Sync, Emulation, Engines, DevTools & Debugging,
 Reload & Files, Network, Capture, Checks, Automation, Security & Privacy, Plugins, Keyboard
@@ -26,6 +26,9 @@ Every category with more than one section shows **one section at a time**, in ta
 cards, so you do not scroll through fields that belong elsewhere - Layout, for example, has the
 tabs Layout presets · Grid · Zoom · Focus mode · Further modes · Pop-out. A category of one
 section stays one page.
+
+Below 640 px the settings window shows its categories as a select above the content, with the
+search and **Only changed** beside it, so the tab row keeps the full width.
 
 The tabs stay **one row** at every window width. Where they do not fit, the row scrolls sideways
 with a back and a forward button at its ends, and the tab you are on is always scrolled into
@@ -59,14 +62,15 @@ Every setting gets a control for its type:
 | Type | Control |
 | --- | --- |
 | On or off | A switch |
-| Number | A number field, held to its minimum and maximum |
+| Number | A number field, held to its minimum and maximum, with its unit beside it (*ms*, *s*, *px*, *%*, *MiB*, *fps* ...); a small count without a unit (up to 1000 steps) also has minus and plus buttons |
 | Text | A text field |
 | A fixed choice | A drop-down |
-| Text with known values (`navigator.platform`, a locale, a time zone, axe tags) | A text field that suggests the known values while you type; the value stays free text |
+| Text with known values (`navigator.platform`, a locale, a time zone, axe tags) | A text field that proposes the known values in a list as you type; choose one or keep typing - the value stays free text |
 | Something the project or rBrowser names (a plugin, a plugin's panels or page scripts, a check rule, an environment, a breakpoint) | A pick list ([below](#pick-lists)) |
 | A list with a fixed set of entries (the Lighthouse categories) | One checkbox per entry, in the schema's order; a value the schema does not know stays, with **Remove invalid value** |
 | List | Entries with **Add**, **Remove** and move up / move down |
 | List of objects (breakpoints, device presets, grid cells, environments, layout presets) | One line per entry that opens to edit ([below](#lists-of-breakpoints-presets-and-cells)) |
+| A colour (the overlays' colours, the rulers' and guides' colours) | A swatch button and a hex field. The button opens a colour picker in a popover, with an opacity slider where the setting takes `#rrggbbaa`; the picked colour is saved when the popover closes. The hex field takes a value typed and saves it on Enter or when you leave it |
 | File path (Node, Firefox, ffmpeg, the WSL helper) | A text field and **Browse...**, which opens the Windows **file** dialog |
 | Folder path (capture, flows, recorder, Playwright browsers, Firefox profile, mocks, an extension's folder) | A text field and **Browse...**, which opens the Windows **folder** dialog |
 
@@ -80,7 +84,8 @@ it was. A folder you pick inside the open project is stored relative to it for a
 (`.rbrowser/out/shots`), as the project file wants it.
 
 A change applies **at once**, without a restart (for example `layout.gap` in the grid or
-`logs.level` in the log). rBrowser writes only the key you changed; the rest of the file, its
+`logs.level` in the log). A typed value is saved when you press **Enter** or leave the field,
+never per keystroke. rBrowser writes only the key you changed; the rest of the file, its
 order and its formatting stay as they were.
 
 A value that is not valid - a negative width, a number above the maximum, a choice that does
@@ -127,16 +132,29 @@ explanation finds the setting. AI agents get the same text as `help` in `setting
 
 ## Lists of breakpoints, presets and cells
 
-Breakpoints, device presets, the grid's cells, environments and layout presets are lists of
-objects. Each entry is **one line** with a summary of what sets it apart - a breakpoint reads
+Breakpoints, device presets, the grid's cells, environments, layout presets and bookmarks are
+lists of objects. Each entry is **one line** with a summary of what sets it apart - a breakpoint reads
 `mobile · 375 × 667 · DPR 2 · Chromium · Touch`, a cell `mobile · column 1, row 2` - and opens
 with a click, **Enter** or **Space** to show its fields.
 
-- **Add** appends a new entry, **Duplicate** copies one below itself.
-- **Delete** asks for confirmation inside the entry (**Delete this entry?**) before it removes
-  anything; there is no browser dialog.
+- **Add** appends a new entry that can be saved at once, **Duplicate** copies one below itself.
+  A new device preset is `device` (`device-2`, ... when taken), mobile, 390 × 844, pixel ratio 3,
+  touch on; a breakpoint `breakpoint`, 1280 × 800; an environment `environment`,
+  `http://localhost:3000`; a bookmark `home`, *Home*, path `/`. Other lists start with every
+  required field at its default or first allowed value.
+- Every line has a **trash icon** beside its move buttons, and the open entry a **Delete**
+  button. Both ask in place under the entry - **Delete this entry?** with **Delete** and **Keep**;
+  **Escape** or **Keep** keeps it and returns the focus to the trash icon. There is no browser
+  dialog.
 - Move an entry with its move up / move down buttons, or **drag** it by its handle.
 - An empty list says so.
+
+**Deleting a breakpoint** also removes every place that names it, in `config.json` and
+`config.local.json`: the grid cells (in layout presets too), the hidden views (`layout.hidden`, a
+preset's `hidden`), the split sides and canvas positions, a focus preset's `focus` and
+`envCompare.breakpoints`. The confirmation says what goes along, for example *Also removed from
+2 layout cells and 1 list of hidden views.* The MCP tool `breakpoint_remove` (`id`, `scope`) does
+the same and answers `{ "removed": id, "references": { "cells", "hidden", "other" } }`.
 
 Every change is written to the file the list belongs to, like any other field (below).
 
@@ -156,8 +174,8 @@ Each field carries a badge that names the origin of the value in effect:
 
 Local wins over Project, Project over User, User over the default.
 
-Below a project setting, **Save to:** lets you choose where a change goes: **Project
-(config.json)** or **This machine only (config.local.json)**. It starts where the value is
+Below a project setting, the **Save to:** radio buttons choose where a change goes: **Project
+(config.json)** or **This machine only (config.local.json)**. They start where the value is
 stored now. User settings always go to your user settings.
 
 Some settings are **local only**, for example `network.ignoreCertificateErrors` and
@@ -199,7 +217,14 @@ of each one. A link opens the settings window at that setting's category and tab
 highlights it and puts the focus on it. `rbrowser://settings/<category>` opens a category.
 
 The command `settings.open` takes the key as an argument (`settings.open { key }`) and opens the
-window the same way.
+window the same way. `key` can also name an area: a category (`capture`) opens the category, a
+section id (`sitemap`) opens that section on its tab and rings it, and a key prefix (`visual` for
+`visual.*`) the one section all its keys sit in, else the category they share - as a status bar
+message's **Setting** button does.
+
+Wherever rBrowser names a setting in a text - a panel's hint, the setup wizard, the Portal
+panel's off hint, a plugin's notice - **Open the setting** beside the text opens the window at
+that key the same way.
 
 ## Theme, links and the plugin panels
 
@@ -209,10 +234,10 @@ Under **Settings › General › Appearance** (user settings):
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Theme** (`ui.theme`) | `system` | `light`, `dark`, or `system` to follow Windows - for all of rBrowser's own surfaces: the toolbar, the status bar, the settings, the plugin panels, every window and also the native parts (the canvas board, the label strips, the menus, the frame and the title bar). It changes without a restart. The pages in the views keep their own colour scheme; [emulation](emulation) sets that |
-| **Theme switch in the toolbar** (`ui.toolbar.themeToggle`) | on | The [toolbar](toolbar)'s theme menu (System, Light, Dark); off, the theme is still set here, in the command palette and with `⌘ V 0` |
+| **Theme** (`ui.theme`) | `system` | `light`, `dark`, or `system` to follow Windows - for all of rBrowser's own surfaces: the toolbar, the status bar, the settings, the plugin panels, every window and also the native parts (the canvas board, the label strips, the menus, the frame and the title bar). It changes without a restart; also in the main menu (≡ › App › rBrowser theme) and with `⌘ V 0`. The pages in the views keep their own colour scheme; [emulation](emulation) sets that |
 | **Plugin panels switch in the toolbar** (`ui.toolbar.panelsToggle`) | off | The switch at the right end of the toolbar that opens the [plugin panels](devtools-panels#dock-the-panels-in-the-window) and folds them to their icon rail again; off by default, since the icon rail beside the views opens them. A file that never set the key follows the default; a saved *on* stays |
 | **Open links in** (`ui.openLinksIn`) | `system` | Where a link from rBrowser's own surfaces opens - a finding's help page, a plugin panel's link: `system` your default browser, `activeView` the grid's active view (with navigation sync on, every view), `ask` asks each time. Only `http` and `https` links open |
+| **Follow the Windows text size** (`ui.followWindowsTextSize`) | on | rBrowser's own windows grow with the Windows text size (see [Text size](#text-size) below); off keeps them at 100 %. The pages in the views are not affected |
 
 Under **Settings › Plugins › Installed plugins**, how the docked plugin panels behave
 ([Dock the panels](devtools-panels#dock-the-panels-in-the-window)):
@@ -224,8 +249,38 @@ Under **Settings › Plugins › Installed plugins**, how the docked plugin pane
 | **Plugin panels at the start** (`panels.dockAtStart`) | `rail` | `rail`, `hidden`, or `last` as they were left |
 | **Closing the panels** (`panels.closeTo`) | `rail` | What Close does: `rail` folds them to the icon rail, `hidden` hides them |
 
-`panels.dockState` replaces the older `panels.dockCollapsed`; a settings file that still has it
-is read as `rail` (folded) or `open`.
+### Text size
+
+rBrowser follows the Windows setting **Settings > Accessibility > Text size** (100 to 225 %).
+At a larger size these grow by the same factor:
+
+- the toolbar, the status bar and the message history,
+- the label strip above and the breakpoint bar below every view (its text and its line),
+- the settings window, the command palette and the docked panel area, including the folded
+  icon rail,
+- the content of the plugin panels (Console, Network, Lighthouse, Todo and the others), docked
+  or floating,
+- the canvas board's labels.
+
+The views move to make room. A toolbar that no longer has room for every control puts the ones
+that do not fit into its [main menu ≡](toolbar#the-main-menu), the same way a narrow window does (or a second row with
+`ui.toolbar.overflow = wrap`). Nothing is cut off.
+
+A change in Windows applies at once, without a restart.
+
+**The pages in the views keep their size**: rBrowser shows what the page shows at its breakpoint.
+To read a page larger, use the [page zoom](grid-and-views) (Ctrl+Plus inside a view).
+
+To keep rBrowser at 100 % while Windows is larger, switch off **Follow the Windows text size**
+(`ui.followWindowsTextSize`) here.
+
+Not yet:
+
+- The React and Vue DevTools panels keep their size.
+- On Linux and macOS rBrowser stays at 100 %.
+
+Tip: Ctrl+Plus and Ctrl+wheel never zoom rBrowser's own toolbar or panels; the text size is the
+one way to make them larger.
 
 ## Settings › Keyboard Shortcuts
 
@@ -250,7 +305,10 @@ Before a binding is saved, rBrowser checks it:
 - A **reserved** combination is refused with the reason: shortcuts of the browser, DevTools,
   text editing or Windows, `Alt+<letter>` (pages use it for `accesskey`) and `Ctrl+Alt+<key>`
   (AltGr on German, French and Spanish keyboards).
-- A combination that is **bound to another command** already is refused and names that command.
+- A combination that is **bound to another command** already opens a prompt in the command's
+  row that names that command: **Replace** takes the keys from it, **Swap** (when this command
+  had keys) hands it this command's old ones, **Cancel** (or **Escape**) keeps both as they
+  were. The focus starts on **Replace**.
 
 Remove a single binding with its remove button, reset a command to its default with **Reset**,
 or everything with **Reset all**. Your bindings are saved in your user settings

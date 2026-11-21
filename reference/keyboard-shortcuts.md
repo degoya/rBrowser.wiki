@@ -30,6 +30,13 @@ enabled.
 | Detected CSS breakpoint 7 | `breakpoints.detected.7` | `⌘ B 7` | `view_set_breakpoint` |
 | Detected CSS breakpoint 8 | `breakpoints.detected.8` | `⌘ B 8` | `view_set_breakpoint` |
 | Detected CSS breakpoint 9 | `breakpoints.detected.9` | `⌘ B 9` | `view_set_breakpoint` |
+| Choose the iOS simulator or device of the active view… | `ios.devices` | `⌘ B I` | `ios_devices` |
+| Analyze the container queries *(plugin: Container queries)* | `plugin.container_queries.analyze` | `⌘ B C` | `containers_analyze` |
+| Show the outline's differences between the breakpoints *(plugin: Outline)* | `plugin.outline.breakpoint_diff` | `⌘ B D` | `outline_breakpoint_diff` |
+| Show the reading order of every view *(plugin: Outline)* | `plugin.outline.reading_order` | `⌘ B R` | `outline_reading_order` |
+| Cancel the width sweep *(plugin: Width sweep)* | `plugin.width_sweep.cancel` | `⌘ B Q` | `sweep_cancel` |
+| Sweep the view through its widths *(plugin: Width sweep)* | `plugin.width_sweep.run` | `⌘ B W` | `sweep_run` |
+| Show the view at a finding's width *(plugin: Width sweep)* | `plugin.width_sweep.show` | `⌘ B V` | `sweep_show` |
 | Next breakpoint by width | `view.next_breakpoint` | `⌘ ]` | `view_set_breakpoint` |
 | Active view 1 px narrower | `view.nudge_width.minus` | `⌘ -` | `view_set_breakpoint` |
 | Active view 1 px wider | `view.nudge_width.plus` | `⌘ .` | `view_set_breakpoint` |
@@ -41,7 +48,6 @@ enabled.
 
 | Command | Id | Default keys | MCP |
 | --- | --- | --- | --- |
-| Canvas: zoom to fit every view | `canvas.zoom.fit` | `⌘ L A` | `canvas_zoom` |
 | Canvas: zoom in | `canvas.zoom.in` | `⌘ L Plus` | none (ui-only: one step of the canvas zoom; canvas_zoom sets any level) |
 | Canvas: zoom out | `canvas.zoom.out` | `⌘ L -` | none (ui-only: one step of the canvas zoom; canvas_zoom sets any level) |
 | Canvas: zoom to 100 % | `canvas.zoom.reset` | `⌘ L 0` | `canvas_zoom` |
@@ -69,16 +75,21 @@ enabled.
 | Split: move the divider forward | `layout.split.grow` | `⌘ L Right` | `layout_set` |
 | Split: move the divider back | `layout.split.shrink` | `⌘ L Left` | `layout_set` |
 | Split: swap the sides | `layout.split.swap` | `⌘ L W` | `layout_set` |
-| Zoom the grid to fit the window | `layout.zoom_to_fit` | `⌘ L Z` | none (ui-only: grid zoom) |
+| Zoom to fit: every view in sight | `layout.zoom_to_fit` | `⌘ L Z` | none (ui-only: fits every view into the window; on the canvas MCP canvas_zoom "fit" runs it, the other modes have no hand zoom an agent sets) |
 
 ## Sync (`⌘ S`)
 
 | Command | Id | Default keys | MCP |
 | --- | --- | --- | --- |
 | Message bus on/off | `bus.toggle` | `⌘ S B` | none (settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools) |
+| Clock: set the time the pages read in every view, or the real time again | `emulation.clock` | `⌘ S T` | `clock_set` |
 | Page API on/off | `page_api.toggle` | `⌘ S A` | none (settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools) |
 | rBrowser user-agent suffix on/off | `page_api.toggle_ua_suffix` | `⌘ S I` | none (settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools) |
+| Add the asset origin the portal offered first to the shown environment | `portal.add_asset_origin` | `⌘ S O` | none (a person's decision: it writes the project config) |
 | Disconnect the portal's devices | `portal.disconnect` | `⌘ S D` | `portal_disconnect` |
+| Create a new one-time link for the presentation over the internet | `portal.present.new_link` | `⌘ S K` | none (protected: a viewer link is a person's to hand out; it never reaches MCP) |
+| Present the page over the internet with a one-time link (Cloudflare Quick Tunnel) | `portal.present.start` | `⌘ S W` | none (human-only: shares the site on the internet) |
+| End the presentation over the internet and disconnect every viewer | `portal.present.stop` | `⌘ S E` | `portal_present_stop` |
 | Show a new pairing QR code for the portal | `portal.show_qr` | `⌘ S Q` | none (protected: shows the one-time pairing code to a person; portal_devices answers the address) |
 | Start or stop the portal for devices in the LAN | `portal.toggle` | `⌘ S P` | none (protected: a LAN listener is a human's decision; MCP cannot start the portal, portal_stop stops it) |
 | Resync the desynced views | `sync.resync` | `⌘ S R` | `sync_set` |
@@ -88,6 +99,7 @@ enabled.
 | Scroll sync on/off | `sync.toggle_scroll` | `⌘ S C` | `sync_set` |
 | Sync on/off for the active view | `sync.toggle_view` | `⌘ S X` | `sync_set` |
 | Navigation sync on/off for the active view | `sync.toggle_view_navigation` | `⌘ S U` | `sync_set` |
+| Edit the address of a decoupled view | `view.edit_address` | `⌘ S L` | `navigate` |
 
 ## Environments (`⌘ E`)
 
@@ -98,6 +110,7 @@ enabled.
 | Compare the environments side by side | `env.compare.live` | `⌘ E C` | `env_compare_live` |
 | Open the environment comparison report | `env.compare.report` | `⌘ E O` | `env_compare_result` |
 | Compare the environments pixel by pixel | `env.compare.run` | `⌘ E R` | `env_compare` |
+| Set the Basic auth credentials of an environment… | `environment.auth` | `⌘ E A` | none (secrets: Basic auth credentials and login state are a person's, never read or set over MCP) |
 | Choose environment | `environments.select` | `⌘ E E` | `environment_set` |
 | Environment 1 | `environments.switch.1` | `⌘ E 1` | `environment_set` |
 | Environment 2 | `environments.switch.2` | `⌘ E 2` | `environment_set` |
@@ -108,38 +121,52 @@ enabled.
 | Environment 7 | `environments.switch.7` | `⌘ E 7` | `environment_set` |
 | Environment 8 | `environments.switch.8` | `⌘ E 8` | `environment_set` |
 | Environment 9 | `environments.switch.9` | `⌘ E 9` | `environment_set` |
+| Compare the security headers across the environments *(plugin: Security headers)* | `plugin.security_headers.compare_environments` | `⌘ E H` | `headers_compare` |
 | Choose the session of the active view… | `session.assign` | `⌘ E S` | `session_assign` |
 | Clear a session's data… | `session.clear` | `⌘ E K` | `session_clear` |
+| Export the login state of the active view's session | `session.state_export` | `⌘ E W` | none (secrets: Basic auth credentials and login state are a person's, never read or set over MCP) |
+| Import a login state into the active view's session | `session.state_import` | `⌘ E I` | none (secrets: Basic auth credentials and login state are a person's, never read or set over MCP) |
 
 ## DevTools & Debug (`⌘ D`)
 
 | Command | Id | Default keys | MCP |
 | --- | --- | --- | --- |
+| Show the timing counters | `debug.perf_counters` | `⌘ D B` | `app_perf` |
 | Show or hide CPU and memory per view | `debug.resources` | `⌘ D R` | none (display switch; the data are view_metrics) |
-| Show or hide the Web Vitals badges | `debug.vitals` | `⌘ D C` | none (display switch; the data are view_metrics) |
+| Measure the Web Vitals or stop measuring | `debug.vitals` | `⌘ D C` | none (display switch; the data are view_metrics) |
 | Change where DevTools are docked | `devtools.dock_cycle` | `⌘ D W` | none (ui-only: dock layout) |
 | Inspect an element: DevTools with the element under the cursor selected | `devtools.inspect_at` | `⌘ D S` | `devtools_inspect_at` |
 | Open DevTools for a view | `devtools.open` | `⌘ D V` | `devtools_open` |
 | DevTools for the active view | `devtools.toggle` | `⌘ D D` | `devtools_open` |
+| Send the API client's request *(plugin: API client)* | `plugin.api_client.send` | `⌘ D Y` | none (ui-only: sends the request open in the API client panel; MCP runs saved requests with api_run) |
 | Measure characters per line *(plugin: Colour picker)* | `plugin.color_picker.measure_text` | `⌘ D M` | `color_measure_text` |
 | Pick a colour from the page *(plugin: Colour picker)* | `plugin.color_picker.pick` | `⌘ D I` | `color_sample` |
 | Clear the shared console *(plugin: Console)* | `plugin.console.clear` | `⌘ D X` | `sharedconsole_grouped` |
 | Run a console command in the views *(plugin: Console)* | `plugin.console.exec` | `⌘ D E` | `sharedconsole_exec` |
+| Take form as preset *(plugin: Form autofill)* | `plugin.form_autofill.capture` | `⌘ D T` | `autofill_capture` |
 | Fill forms with invalid values *(plugin: Form autofill)* | `plugin.form_autofill.fill_invalid` | `⌘ D N` | `autofill_fill` |
 | Fill forms with valid values *(plugin: Form autofill)* | `plugin.form_autofill.fill_valid` | `⌘ D F` | `autofill_fill` |
 | React DevTools: open the panel for the active view *(plugin: Framework DevTools)* | `plugin.framework_devtools.react` | `⌘ D A` | none (ui-only: opens the React DevTools panel; agents read the page with snapshot and evaluate) |
 | Vue DevTools: open the panel for the active view *(plugin: Framework DevTools)* | `plugin.framework_devtools.vue` | `⌘ D U` | none (ui-only: opens the Vue DevTools panel; agents read the page with snapshot and evaluate) |
+| Switch Live CSS on or off *(plugin: Live CSS)* | `plugin.live_css.toggle` | `⌘ D L` | `livecss_set` |
+| Open the network panel's request in the API client *(plugin: Network)* | `plugin.network_panel.api_open` | `⌘ D G` | none (ui-only: opens the network panel's selected request in the API client; MCP uses networkpanel_api_open) |
+| Save the network panel's shown requests as API requests *(plugin: Network)* | `plugin.network_panel.api_save` | `⌘ D K` | none (ui-only: saves the requests the network panel's filters show; MCP uses networkpanel_api_save) |
 | Toggle CSS off *(plugin: Overlays)* | `plugin.overlays.css_off` | `⌘ D 1` | `overlay_set` |
 | Toggle images off *(plugin: Overlays)* | `plugin.overlays.images_off` | `⌘ D 3` | `overlay_set` |
 | Toggle JavaScript off *(plugin: Overlays)* | `plugin.overlays.js_off` | `⌘ D 2` | `overlay_set` |
 | Toggle layout outlines *(plugin: Overlays)* | `plugin.overlays.outlines` | `⌘ D O` | `overlay_set` |
 | Peek: switch the hover inspector on or off *(plugin: Peek)* | `plugin.peek.toggle` | `⌘ D P` | none (ui-only: switches the hover inspector; its data come through peek_inspect) |
 | Run the last snippet again *(plugin: Snippets)* | `plugin.snippets.run_last` | `⌘ D J` | `snippets_run` |
+| Force state: take back every forced pseudo-class state | `view.force_state.reset` | `⌘ D Q` | `views_force_state` |
+| Force state: keep :hover on the element you click next | `view.force_state.set` | `⌘ D H` | `views_force_state` |
 
 ## Overlays (`⌘ O`)
 
 | Command | Id | Default keys | MCP |
 | --- | --- | --- | --- |
+| Animations: stopped, slower or normal in every view | `overlays.animations` | `⌘ O J` | `animations_set` |
+| Switch the pseudo-localisation of the page | `overlays.pseudo_locale` | `⌘ O Y` | `pseudo_locale` |
+| Toggle the container query overlay *(plugin: Container queries)* | `plugin.container_queries.overlay` | `⌘ O U` | `containers_overlay` |
 | Image Overlay: Add Design… *(plugin: Image overlay)* | `plugin.image_overlay.add_design` | `⌘ O N` | none (ui-only: opens the native file dialog; a design already in .rbrowser/designs/ is listed with imageoverlay_designs and chosen with imageoverlay_set) |
 | Image Overlay: Show or Hide *(plugin: Image overlay)* | `plugin.image_overlay.toggle` | `⌘ O D` | `imageoverlay_set` |
 | Toggle content chaos *(plugin: Overlays)* | `plugin.overlays.content_chaos` | `⌘ O L` | `overlay_set` |
@@ -159,7 +186,9 @@ enabled.
 | Rulers: Show or Hide the Baseline Grid *(plugin: Rulers and guides)* | `plugin.rulers_guides.grid` | `⌘ O G` | `rulers_set` |
 | Rulers: Show or Hide *(plugin: Rulers and guides)* | `plugin.rulers_guides.toggle` | `⌘ O R` | `rulers_set` |
 | Simulators: Choose a Simulation for the Active View *(plugin: Simulators)* | `plugin.simulators.pick` | `⌘ O I` | `simulator_set` |
+| Show or hide the Lighthouse bar under every view | `ui.lighthouse_bar.toggle` | `⌘ O Q` | none (display switch; settings_set writes ui.viewFooter.lighthouse, lighthouse_reports reads the scores) |
 | Show or hide the breakpoint bar under every view | `ui.view_footer.toggle` | `⌘ O B` | none (display switch; settings_set writes ui.viewFooter.visible) |
+| Show or hide the vitals bar under every view | `ui.vitals_bar.toggle` | `⌘ O W` | none (display switch; settings_set writes ui.viewFooter.vitals, view_metrics reads the vitals) |
 
 ## Capture (`⌘ C`)
 
@@ -173,13 +202,19 @@ enabled.
 | Preview clean capture in the active view | `capture.preview_clean` | `⌘ C P` | none (ui-only: a preview in the active view) |
 | Toggle frozen animations in screenshots | `capture.toggle_freeze` | `⌘ C N` | none (ui-only: session toggle; per MCP as hideBanners/freezeAnimations on each capture tool) |
 | Toggle hidden cookie banners in screenshots | `capture.toggle_hide_banners` | `⌘ C H` | none (ui-only: session toggle; per MCP as hideBanners/freezeAnimations on each capture tool) |
+| Video: show the recorded videos | `capture.video.panel` | `⌘ C T` | none (ui-only: shows the Videos panel; video_list lists the recordings) |
+| Video: pause the recording (or resume it) | `capture.video.pause` | `⌘ C Z` | `record_video` |
 | Video: record the active view (or stop) | `capture.video.toggle` | `⌘ C V` | `record_video` |
 | Video: record all views (or stop) | `capture.video.toggle_all` | `⌘ C W` | `record_video` |
 | Screenshot: active view | `capture.views` | `⌘ C S` | `screenshot` |
+| Compare the engines at this breakpoint | `compare.engines` | `⌘ C Q` | `compare_engines` |
 | Copy edited screenshot to the clipboard *(plugin: Screenshot editor)* | `plugin.screenshot_editor.copy` | `⌘ C K` | none (ui-only: puts the open editor's image on the system clipboard; the file is shot_annotate's) |
 | Edit last screenshot *(plugin: Screenshot editor)* | `plugin.screenshot_editor.open_last` | `⌘ C E` | none (ui-only: opens the screenshot editor panel; editing without UI is shot_annotate) |
+| Create a bug report | `report.create` | `⌘ C U` | `bug_report` |
+| Open the last bug report's folder | `report.open_folder` | `⌘ C Y` | none (opens the file manager; bug_report answers the report's path) |
 | Cancel the sitemap capture | `sitemap.cancel` | `⌘ C X` | `sitemap_cancel` |
 | Capture the sitemap in every breakpoint | `sitemap.capture` | `⌘ C M` | `sitemap_capture` |
+| Open the sitemap gallery | `sitemap.gallery` | `⌘ C I` | `sitemap_gallery` |
 | Visual regression: save the views as baselines | `visual.baseline_update` | `⌘ C B` | `visual_baseline_update` |
 | Visual regression: compare the views with their baselines | `visual.compare` | `⌘ C R` | `visual_compare` |
 | Visual regression: set up Git LFS for the baselines | `visual.lfs_setup` | `⌘ C G` | none (protected: changes the Git configuration; only the user) |
@@ -189,8 +224,11 @@ enabled.
 | Command | Id | Default keys | MCP |
 | --- | --- | --- | --- |
 | Cancel the check run | `checks.cancel` | `⌘ K Q` | `checks_cancel` |
+| Export the findings | `checks.export` | `⌘ K B` | `checks_export` |
 | Run all checks | `checks.run_all` | `⌘ K K` | `checks_run` |
 | Check accessibility (axe) in every view *(plugin: Accessibility (axe))* | `plugin.a11y_axe.check` | `⌘ K A` | `a11y_check` |
+| Run the API client's saved requests with their checks *(plugin: API client)* | `plugin.api_client.run_collection` | `⌘ K 1` | none (ui-only: runs the collections in the API client panel; MCP runs them with api_run_collection) |
+| Check what the page loads before consent *(plugin: Consent check)* | `plugin.consent_check.check` | `⌘ K Y` | `consent_check` |
 | Export the coverage *(plugin: Coverage)* | `plugin.coverage.export` | `⌘ K J` | none (file export; the data comes from coverage_get) |
 | Measure CSS and JS coverage on page load *(plugin: Coverage)* | `plugin.coverage.run_load` | `⌘ K C` | `coverage_get` |
 | Start measuring CSS and JS coverage *(plugin: Coverage)* | `plugin.coverage.start` | `⌘ K I` | `coverage_start` |
@@ -198,14 +236,22 @@ enabled.
 | Clear the error report *(plugin: Error Report)* | `plugin.error_report.clear` | `⌘ K Z` | `errorreport_clear` |
 | Report the views' errors now *(plugin: Error Report)* | `plugin.error_report.run` | `⌘ K E` | `errorreport_get` |
 | Check the fonts of every view *(plugin: Fonts)* | `plugin.fonts.check` | `⌘ K F` | `fonts_check` |
+| Validate the HTML of every view *(plugin: HTML validation)* | `plugin.html_validate.validate` | `⌘ K V` | `html_validate` |
+| Delete a Lighthouse run *(plugin: Lighthouse)* | `plugin.lighthouse.delete_run` | `⌘ K D` | none (protected: deletes report runs; a person's choice in the Lighthouse panel's history) |
+| Open the Lighthouse report *(plugin: Lighthouse)* | `plugin.lighthouse.open_report` | `⌘ K R` | `lighthouse_reports` |
 | Run Lighthouse in every breakpoint *(plugin: Lighthouse)* | `plugin.lighthouse.run` | `⌘ K L` | `lighthouse_run` |
+| Stop the running load test *(plugin: Load test)* | `plugin.load_test.cancel` | `⌘ K 2` | none (ui-only: a load test is started and stopped by a person only; MCP reads its reports with load_reports, load_report and load_compare) |
+| Check the endpoints of the page *(plugin: Network)* | `plugin.network_panel.endpoints_check` | `⌘ K 7` | `networkpanel_endpoints_check` |
 | Check the outline of every view *(plugin: Outline)* | `plugin.outline.check` | `⌘ K O` | `outline_get` |
 | Check the PWA of every view *(plugin: PWA check)* | `plugin.pwa_check.check` | `⌘ K M` | `pwa_check` |
+| Check the images of every view against its pixel density *(plugin: Responsive images)* | `plugin.responsive_images.check` | `⌘ K N` | `images_check` |
+| Check the security headers of the active view *(plugin: Security headers)* | `plugin.security_headers.check` | `⌘ K U` | `headers_check` |
 | SEO check of the page *(plugin: SEO)* | `plugin.seo.check` | `⌘ K S` | `seo_check` |
 | SEO check of the site's llms.txt and security.txt *(plugin: SEO)* | `plugin.seo.check_wellknown` | `⌘ K W` | `seo_check` |
 | SEO check of the page's hreflang set *(plugin: SEO)* | `plugin.seo.hreflang` | `⌘ K H` | `seo_check` |
 | SEO parity of the views *(plugin: SEO)* | `plugin.seo.parity` | `⌘ K P` | `seo_check` |
 | Social previews of the page *(plugin: SEO)* | `plugin.seo.social_preview` | `⌘ K G` | `seo_social_preview` |
+| Check the structured data of the active view *(plugin: Structured data)* | `plugin.structured_data.check` | `⌘ K T` | `structureddata_inspect` |
 
 ## Reload (`⌘ R`)
 
@@ -219,6 +265,7 @@ enabled.
 | Reload CSS only | `reload.css_only` | `⌘ R C` | `reload` |
 | Pause or resume hot reload | `reload.toggle_pause` | `⌘ R P` | none (session toggle: MCP sets reload.mode with settings_set) |
 | Restart the Node sidecar | `sidecar.restart` | `⌘ R S` | none (internal process; it restarts by itself) |
+| Open the pages of the last session | `views.restore_last` | `⌘ R L` | `views_restore_last` |
 | Restart the WSL helper | `wsl.restart_helper` | `⌘ R W` | `wsl_info` |
 
 ## Panels (`⌘ P`)
@@ -236,22 +283,28 @@ enabled.
 | Show the findings | `panels.findings` | `⌘ P F` | none (ui-only: findings panel; checks_run answers the findings) |
 | Show the sitemap capture | `panels.sitemap` | `⌘ P G` | `sitemap_status` |
 | Plugin panels in their own window | `panels.undock` | `⌘ P Up` | `panels_dock` |
+| Show the API client *(plugin: API client)* | `plugin.api_client.panel` | `⌘ P 4` | none (ui-only: opens the API client panel) |
 | Show the colour picker panel *(plugin: Colour picker)* | `plugin.color_picker.panel` | `⌘ P I` | none (ui-only: the colour picker panel; its data are color_sample, color_contrast, color_palette and color_measure_text) |
 | Show the shared console *(plugin: Console)* | `plugin.console.panel` | `⌘ P C` | none (ui-only: opens the console panel) |
 | Show the error report *(plugin: Error Report)* | `plugin.error_report.panel` | `⌘ P E` | none (ui-only: opens the error report panel) |
 | Show the fonts *(plugin: Fonts)* | `plugin.fonts.panel` | `⌘ P Y` | none (ui-only: opens the Fonts panel (panel visibility)) |
+| Show Live CSS *(plugin: Live CSS)* | `plugin.live_css.panel` | `⌘ P Q` | none (ui-only: opens the Live CSS panel; livecss_set reads and writes the draft) |
+| Show the load test *(plugin: Load test)* | `plugin.load_test.panel` | `⌘ P 5` | none (ui-only: opens the load test panel) |
 | Switch the request breakpoints on or off *(plugin: Network)* | `plugin.network_panel.breakpoints_toggle` | `⌘ P R` | `networkpanel_breakpoints_toggle` |
+| Show the endpoints of the page *(plugin: Network)* | `plugin.network_panel.endpoints` | `⌘ P 7` | none (ui-only: shows the network panel's Endpoints tab; MCP reads them with networkpanel_endpoints) |
 | Export the requests as HAR *(plugin: Network)* | `plugin.network_panel.har_export` | `⌘ P H` | `networkpanel_har_export` |
 | Switch the mocks on or off *(plugin: Network)* | `plugin.network_panel.mocks_toggle` | `⌘ P M` | `networkpanel_mocks_toggle` |
 | Show the network panel *(plugin: Network)* | `plugin.network_panel.panel` | `⌘ P N` | none (ui-only: shows the network panel) |
 | Show the outline *(plugin: Outline)* | `plugin.outline.panel` | `⌘ P O` | none (ui-only: opens the outline panel) |
 | Show the PWA panel *(plugin: PWA check)* | `plugin.pwa_check.panel` | `⌘ P W` | none (ui-only: opens the PWA panel) |
+| Show the responsive images panel *(plugin: Responsive images)* | `plugin.responsive_images.panel` | `⌘ P V` | none (ui-only: opens the responsive images panel) |
 | Show the snippets *(plugin: Snippets)* | `plugin.snippets.panel` | `⌘ P J` | none (ui-only: opens the snippets panel) |
 | Show the storage panel *(plugin: Storage)* | `plugin.storage_panel.panel` | `⌘ P A` | none (ui-only: the storage panel; its reads and writes are storage_get and storage_set) |
+| Show the structured data panel *(plugin: Structured data)* | `plugin.structured_data.panel` | `⌘ P U` | none (ui-only: opens the structured data panel) |
 | Show the portal and its paired devices | `portal.devices` | `⌘ P D` | `portal_devices` |
 | Show the message history | `status.history` | `⌘ P L` | none (display only; status_messages reads the messages) |
 | Show or hide the status bar | `status.toggle_bar` | `⌘ P S` | none (display switch; settings_set writes ui.statusBar.visible) |
-| Open the toolbar's overflow menu | `ui.toolbar.overflow.open` | `⌘ P T` | none (display only; every entry of the menu is a command with its tool) |
+| Open the main menu (≡) | `ui.toolbar.overflow.open` | `⌘ P T` | none (display only; every entry of the menu is a command with its tool) |
 
 ## Flows & Recorder (`⌘ F`)
 
@@ -259,14 +312,26 @@ enabled.
 | --- | --- | --- | --- |
 | Show the Playwright connect script | `cdp.copy_snippet` | `⌘ F C` | `cdp_endpoint` |
 | Cancel the running flow | `flows.cancel` | `⌘ F X` | none (cancelling a running flow is the person's; agents wait for the result) |
+| Delete a flow | `flows.delete` | `⌘ F D` | none (protected: deleting project files is the person's; an agent never deletes a flow) |
 | Show the last flow results | `flows.open_results` | `⌘ F O` | none (opens the file manager; flow_run and flow_list answer the results) |
 | Run the last flow again | `flows.rerun_last` | `⌘ F L` | `flow_run` |
 | Run a flow in every view | `flows.run` | `⌘ F R` | `flow_run` |
 | Run all flows | `flows.run_all` | `⌘ F A` | `flow_run` |
+| Flows: show the flows and their results | `panels.flows` | `⌘ F F` | `flow_list` |
+| Recorder: show the recordings and their steps | `panels.recorder` | `⌘ F V` | none (ui-only: the Recorder panel; recorder_export and the recording files serve agents) |
+| Add a check step for an element | `recorder.check` | `⌘ F K` | none (ui-only: the element under the person's pointer; an agent writes its checks into the flow) |
+| Continue recording from the step | `recorder.continue_from` | `⌘ F U` | `recorder_start` |
+| Delete a recording | `recorder.delete` | `⌘ F M` | none (protected: deleting project files is the person's; an agent never deletes a recording) |
 | Export the recording as a flow | `recorder.export_flow` | `⌘ F W` | `recorder_export` |
 | Export the recording as a Playwright test | `recorder.export_spec` | `⌘ F E` | `recorder_export` |
 | Pause or resume recording | `recorder.pause` | `⌘ F P` | `recorder_stop` |
+| Pick the step's element in the view | `recorder.pick_element` | `⌘ F I` | none (ui-only: the person clicks the element; recorder_step_add takes a point (x, y) and names the element there) |
+| Play the recording in every view | `recorder.play` | `⌘ F Y` | `recorder_play` |
+| Play the recording from the step | `recorder.play_from` | `⌘ F H` | `recorder_play` |
 | Start recording | `recorder.start` | `⌘ F S` | `recorder_start` |
+| Add a step to the recording | `recorder.step_add` | `⌘ F N` | `recorder_step_add` |
+| Skip or include the step | `recorder.step_toggle` | `⌘ F B` | `recorder_step_toggle` |
+| Try the step in the active view | `recorder.step_try` | `⌘ F J` | `recorder_step_try` |
 | Stop recording and save | `recorder.stop` | `⌘ F T` | `recorder_stop` |
 
 ## View (`⌘ V`)
@@ -277,6 +342,7 @@ enabled.
 | Reset the view's emulation to its breakpoint | `emulation.reset_view` | `⌘ V R` | `emulation_set` |
 | Set emulation | `emulation.set` | `⌘ V E` | `emulation_set` |
 | Switch the colour scheme (light/dark) | `emulation.toggle_color_scheme` | `⌘ V C` | `emulation_set` |
+| Switch the page's text direction (right to left) | `emulation.toggle_dir` | `⌘ V .` | `emulation_set` |
 | Switch reduced motion | `emulation.toggle_reduced_motion` | `⌘ V M` | `emulation_set` |
 | Switch WebKit windows on or off | `engine.webkit.toggle` | `⌘ V K` | `engine_restart` |
 | Update engines (download WebKit) | `engines.update` | `⌘ V U` | none (downloads browser binaries from the network; only by the user) |
@@ -285,6 +351,7 @@ enabled.
 | Switch rBrowser's theme (system, light, dark) | `ui.theme.cycle` | `⌘ V 0` | none (app display setting; settings_set writes ui.theme) |
 | Set rBrowser's theme (without a choice: follow Windows) | `ui.theme.set` | `⌘ V =` | none (app display setting; settings_set writes ui.theme) |
 | Add a view… | `view.add` | `⌘ V Plus` | `view_add` |
+| Add an Android device as a view… | `view.add_android` | `⌘ V ;` | `view_add_android` |
 | Add a print view (A4 or Letter) | `view.add_print` | `⌘ V Y` | `breakpoint_add` |
 | Add a view of a new size… | `view.add_size` | `⌘ V *` | `view_add_size` |
 | Back | `view.back` | `⌘ V B`, `⌘ V Left` | `back` |
@@ -315,9 +382,9 @@ enabled.
 | Breakpoint 8 (config order) | `view.set_breakpoint.8` | `Ctrl+Shift+8`, `⌘ V 8` | `view_set_breakpoint` |
 | Breakpoint 9 (config order) | `view.set_breakpoint.9` | `Ctrl+Shift+9`, `⌘ V 9` | `view_set_breakpoint` |
 | Set the active view to a size… | `view.set_size` | `⌘ V S` | `view_set_breakpoint` |
-| Fit every view to its cell | `view.zoom_fit_all` | `⌘ V Z` | none (ui-only: grid zoom) |
-| Zoom the active view in | `view.zoom_in` | `⌘ V I` | none (ui-only: grid zoom) |
-| Zoom the active view out | `view.zoom_out` | `⌘ V O` | none (ui-only: grid zoom) |
+| View scale: fit every view to its cell again | `view.zoom_fit_all` | `⌘ V Z` | none (ui-only: grid zoom) |
+| View scale: draw the active view larger in its cell | `view.zoom_in` | `⌘ V I` | none (ui-only: grid zoom) |
+| View scale: draw the active view smaller in its cell | `view.zoom_out` | `⌘ V O` | none (ui-only: grid zoom) |
 
 ## Plugins (`⌘ X`)
 
@@ -329,6 +396,11 @@ enabled.
 | Extensions: load an unpacked extension | `extensions.load_unpacked` | `⌘ X O` | none (protected: loads an extension's code into every view; only the person adds one) |
 | Extensions: manage | `extensions.manage` | `⌘ X M` | none (opens the settings window only; extension_list reads the extensions) |
 | Extensions: remove a Chrome Web Store extension | `extensions.remove` | `⌘ X X` | `extension_remove` |
+| Archive the finished todos *(plugin: Todo)* | `plugin.todo.archive` | `⌘ X V` | `todo_archive` |
+| Add a todo *(plugin: Todo)* | `plugin.todo.new` | `⌘ X N` | none (ui-only: opens the todo panel at a new task; todo_add adds one) |
+| Show the todos *(plugin: Todo)* | `plugin.todo.panel` | `⌘ X T` | none (ui-only: opens the todo panel; todo_list reads the files) |
+| Open the plugin catalog | `plugins.catalog` | `⌘ X B` | `plugins_catalog_list` |
+| Check the plugin catalog for updates | `plugins.check_updates` | `⌘ X Q` | `plugins_catalog_list` |
 | Disable a plugin | `plugins.disable` | `⌘ X D` | none (protected: plugin install/trust) |
 | Enable a plugin | `plugins.enable` | `⌘ X E` | none (protected: plugin install/trust) |
 | Install a plugin | `plugins.install` | `⌘ X I` | none (protected: plugin install/trust) |
@@ -337,6 +409,7 @@ enabled.
 | Remove a plugin | `plugins.remove` | `⌘ X R` | none (protected: plugin install/trust) |
 | Resume a paused plugin | `plugins.resume` | `⌘ X U` | none (protected: plugin install/trust) |
 | Trust a plugin signing key | `plugins.trust_key` | `⌘ X K` | none (protected: plugin install/trust) |
+| Tools: download adb (Android Platform Tools) | `tools.adb.install` | `⌘ X S` | none (protected: downloads a program; only the person, after the consent notice) |
 | Video: download ffmpeg | `tools.ffmpeg.install` | `⌘ X F` | none (protected: downloads a program; only the person, after the consent notice) |
 | Video: remove the downloaded ffmpeg | `tools.ffmpeg.remove` | `⌘ X G` | none (protected: deletes a program the person downloaded) |
 
@@ -347,10 +420,12 @@ enabled.
 | About rBrowser | `app.about` | `⌘ , A` | `app_info` |
 | Open a link (the handbook when none is given) | `app.open_link` | `⌘ , H` | none (protected: an agent opens no browser of the person's; navigate loads a page in the views) |
 | Reload the project config | `app.reload_config` | `⌘ , R` | none (ui-only: the watcher reloads the config; config_get reads it) |
+| Set up rBrowser... | `app.setup_wizard` | `⌘ , W` | none (a person's dialog: MCP can neither open nor answer the setup wizard) |
 | Show the CDP endpoint for Playwright | `cdp.copy_endpoint` | `⌘ , E` | `cdp_endpoint` |
 | Give the CDP proxy a new token | `cdp.rotate_token` | `⌘ , O` | none (protected: token management via UI) |
 | Create diagnostics ZIP | `diagnostics.create` | `⌘ , D` | `diagnostics` |
 | Show the Claude Code line for MCP | `mcp.copy_config` | `⌘ , C` | none (ui-only: a line for the person's agent configuration) |
+| Connect an AI agent over MCP... | `mcp.setup` | `⌘ , N` | none (ui-only: a person connects an AI client and confirms every file it writes) |
 | Switch the MCP server on or off | `mcp.toggle` | `⌘ , M` | none (protected: MCP cannot switch itself) |
 | Open a recent project | `project.open_recent` | `⌘ , P` | `project_open` |
 | Open settings | `settings.open` | `⌘ , ,` | none (ui-only) |
@@ -359,6 +434,8 @@ enabled.
 | Trust this project | `trust.grant` | `⌘ , G` | none (protected: trust only via UI) |
 | Revoke workspace trust | `trust.revoke` | `⌘ , V` | none (protected: trust only via UI) |
 | Show workspace trust | `trust.show` | `⌘ , T` | none (protected: trust only via UI) |
+| Check for rBrowser updates | `update.check` | `⌘ , U` | `update_check` |
+| Install the rBrowser update and restart | `update.install` | `⌘ , I` | `update_install` |
 
 ## Reserved combinations
 

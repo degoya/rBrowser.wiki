@@ -1,7 +1,10 @@
 # Keyboard shortcuts
 
 Every function in rBrowser is a command, and every command has a keyboard shortcut. The
-toolbar, the command palette, MCP and the keys all run the same commands.
+toolbar, the command palette, MCP and the keys all run the same commands. Every command also has
+a menu way - the [main menu ≡](toolbar#the-main-menu), a toolbar button, the
+[page's context menu](grid-and-views#the-pages-context-menu), a panel or Settings - so
+nothing is reachable only by a shortcut.
 
 ## The leader key
 
@@ -47,7 +50,7 @@ group its manifest names, `⌘ X` by default. A few of the later ones:
 
 | Keys | Command | What it does |
 | --- | --- | --- |
-| `⌘ L A` / `⌘ L 0` | `canvas.zoom.fit` / `canvas.zoom.reset` | Canvas: every view in sight / the active view's page at 100 % ([Canvas](layouts#canvas)) |
+| `⌘ L 0` | `canvas.zoom.reset` | Canvas: the active view's page at 100 %; every view in sight is `⌘ L Z` ([Canvas](layouts#canvas)) |
 | `⌘ L Plus` / `⌘ L -` | `canvas.zoom.in` / `canvas.zoom.out` | Canvas: one zoom step in or out |
 | `⌘ K Q` | `checks.cancel` | Cancel the check run in progress ([Checks](checks#while-the-checks-run)) |
 | `⌘ P Z` | `panels.dock.toggle` | Open the plugin panels, or fold them to their icon rail |

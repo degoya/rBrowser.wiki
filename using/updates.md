@@ -1,43 +1,85 @@
 # Updates
 
-> **Prepared, not active.** Self-update and code signing are built into the code base but switched
-> off in every build the team gets. They are switched on with the public release *(planned, 1.1)*.
+rBrowser keeps itself up to date from its signed
+[releases](https://github.com/degoya/rBrowser/releases).
 
-## How you update today
+## How it works
 
-rBrowser does not update itself yet. A new version comes as a new ZIP from the
-[releases](https://github.com/degoya/rBrowser/releases):
-
-1. Close rBrowser.
-2. Unpack the new ZIP over the old folder, or into a new one.
-3. Start it. Your settings, projects, logs and browser profiles live in `%LOCALAPPDATA%\rBrowser`
-   and `%APPDATA%\rBrowser` (or in `data\` beside `rbrowser.exe` in
-   [portable mode](installation#portable-mode)), so they stay.
+- At every start rBrowser looks for a newer version. A newer version appears in the status bar
+  with its version, its download size and the start of its release notes.
+- **Install and restart** - the button in the status bar, under the **Self-update** switch in
+  **Settings › General › Updates**, or `⌘ , I` (`update.install`) - downloads the release, checks
+  that it is signed by rBrowser's release key and that its SHA-256 matches, replaces the program
+  folder and starts the new version. **Check for rBrowser updates** (`⌘ , U`, `update.check`,
+  also under the switch) looks right away.
+- If the new version does not start properly, the previous version comes back by itself at the
+  next start. Your own files in the program folder, the `portable` marker and the `data` folder
+  are never touched.
+- `rbrowser-updater.exe` beside `rbrowser.exe` does the switch; keep it in the folder.
+- With other rBrowser windows open (other projects), Install and restart waits: the status bar
+  says to close them, and its **Install and restart** button tries again. With **Install updates
+  automatically** at *When rBrowser closes*, the last window to close installs the update.
+- When the published update information has expired, rBrowser reports itself up to date. A
+  download that a newer version replaced is removed.
 
 **Settings › About** (`⌘ , A`) shows the version you run.
 
+## Settings
+
+Under **Settings › General › Updates**:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Self-update** (`updates.enabled`) | on | Let rBrowser update itself from signed releases. Off: nothing is fetched and nothing installed; update by unpacking the new ZIP |
+| **Update channel** (`updates.channel`) | Automatic | Which releases are offered (below) |
+| **Check for updates** (`updates.check`) | At every start | Off checks only when you ask (`⌘ , U`) |
+| **Install updates automatically** (`updates.autoInstall`) | Off | *When rBrowser closes*: an offered update is downloaded in the background and installed when you quit; the next start is the new version. Quitting never waits for a download that has not finished |
+
+None of these settings can be changed by an AI agent over MCP.
+
+### Channels
+
+- **Stable**: releases only (`0.9.0`, `1.0.0`).
+- **Beta (pre-releases)**: pre-releases (`0.9.0-beta.3`) and releases.
+- **Automatic** (the default): beta for a pre-release build, so a beta is offered the next beta
+  and the release; stable for a release build. Stable or Beta, once chosen, applies whatever the
+  build.
+
+## Package managers and other installations
+
+| Installed with | What rBrowser shows |
+| --- | --- |
+| The ZIP (a folder) | Install and restart |
+| Scoop | `scoop update rbrowser` |
+| winget | `winget upgrade degoya.rBrowser` |
+| Homebrew (the cask, running from Homebrew's own folder) | `brew upgrade rbrowser` |
+| The macOS app (DMG or ZIP) | **Open the download page**: the release page, to install the new DMG or ZIP over the app; it never installs and restarts by itself |
+| Anything else (a build from source, a folder rBrowser may not write) | The release page, to download by hand |
+
 ## The old-engine notice
 
-The built-in Chromium does not update by itself either. When it is **older than six weeks**,
-rBrowser shows a notice at start-up, so you know to get a newer package; **Warn about an old
-browser engine** (`updates.cefAgeWarning`, on) switches the notice off.
+While updates are not checked at the start, rBrowser shows a notice when its built-in Chromium
+is **older than six weeks**, so you know to get a newer version; **Warn about an old browser
+engine** (`updates.cefAgeWarning`, on) switches the notice off.
 
-## Self-update (prepared)
+## For AI clients (MCP)
 
-The settings under **Settings › General › Updates** are there, but **locked** with a note while
-the build carries no self-update - which is every build today:
+- `update_status`: channel, installed and offered version, size, notes, how this installation
+  updates, the state and the last problem.
+- `update_check`: checks now and answers the status.
+- `update_install`: asks you - rBrowser shows the offer with its button; nothing installs without
+  your click.
 
-| Setting | Default | What it will do |
-| --- | --- | --- |
-| **Self-update** (`updates.enabled`) | off | Let rBrowser update itself from signed releases |
-| **Update channel** (`updates.channel`) | `stable` | Stable releases or pre-releases |
-| **Check for updates** (`updates.check`) | off | Look for a newer version at every start |
-| **Install updates automatically** (`updates.autoInstall`) | off | Install a downloaded update when rBrowser quits |
+## When an update fails
 
-A build without the feature contains no update code and makes no request to any update address.
-When it is switched on, an update is only installed when its signature checks out against the key
-built into rBrowser, and the old version is kept until the new one has started. None of these
-settings can be changed by an AI agent over MCP.
+The status bar names the reason (no connection, a refused release, a failed download, no space,
+a folder that cannot be written). A refused release is never installed. If a switch could not be
+taken back, recover by hand: close rBrowser, move each entry of `.failed-<version>` aside and each
+entry of `.previous` back into the program folder (or unpack the previous ZIP over it), then
+delete `%LOCALAPPDATA%\rBrowser\update\journal.json` (`data\local\update\journal.json` in
+[portable mode](installation#portable-mode)).
+
+0.9.0-beta.1 does not update itself; update it once by unpacking the 0.9.0-beta.2 ZIP.
 
 ## Code signing (prepared)
 

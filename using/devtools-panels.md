@@ -15,6 +15,10 @@ panel; `⌘ X P` (`plugins.panels`) opens them with every panel as a tab of the 
 [Keyboard shortcuts](keyboard-shortcuts)). Every command is also in the
 [command palette](command-palette).
 
+The plugin panels shown last stay loaded, hidden, so switching back to one is instant: three
+besides the shown one by default, set in **Settings › Plugins › Installed plugins › Panels kept loaded**
+(`panels.keepFrames`, 0-10).
+
 | Keys | Opens |
 | --- | --- |
 | `⌘ P C` | Console |
@@ -71,6 +75,12 @@ the system's light or dark mode, and stay usable at 400 px. The one exception is
 [Vue and React DevTools](#vue-and-react-devtools): they are the frameworks' own DevTools and look
 like them.
 
+**Tabs in a panel.** A panel's tabs (PWA check, Outline, Network, Fonts, Storage, Coverage,
+Console) stay in one row. When the panel is too narrow for all of them, or Windows' text size is
+large, the row scrolls sideways - with Shift and the mouse wheel, a swipe, the arrow keys on a
+focused tab, or the back and forward buttons that appear at its ends - and the chosen tab is
+always scrolled into sight. No scroll bar shows beside the tabs.
+
 **Links in a panel** (a finding's help page, Lighthouse's **Open the page**) open where **Open
 links in** says (`ui.openLinksIn`, Settings › General › Appearance): your default browser, the
 active view, or a question each time. A panel can open a link only when you click it.
@@ -103,9 +113,11 @@ choice of its own: **Hide the panels** in the Dock menu, or **Closing the panels
 (`panels.closeTo`) set to `hidden`. Hidden panels come back as the rail when a command opens a
 panel, or with `⌘ P Z` (and the toolbar switch, when it is on).
 
-Only you unfold them: a panel a command or a check opens while they are folded stays folded, and a
-dot marks its icon in the rail (and the toolbar switch, when it is on). Moving the dock to another side keeps the
-fold.
+Only you unfold them. Asking for a panel - its menu entry, its shortcut or the command palette
+(Videos, Findings, Recorder, Flows, any plugin panel) - opens folded or hidden docked panels at
+their size, at that panel. A panel opened by something else while they are folded - a check's
+findings, a plugin command - stays folded, and a dot marks its icon in the rail (and the toolbar
+switch, when it is on). Moving the dock to another side keeps the fold.
 
 **Their own window** stays a choice (**Own window**, `⌘ P ↑`, or `panels.dock` set to
 `floating`); it never opens by itself at the start - panels left in their window start as the rail
@@ -214,6 +226,8 @@ are marked.
   **Pins apply only in a [trusted workspace](workspace-trust):** a repository could commit
   that file, so in an untrusted project no pin is read or applied, pinning is refused, and the
   panel says why.
+- The list shows up to 1 MiB of rows, and a value's full text up to the 256 K characters a write
+  may set.
 
 **Settings** under **DevTools & Debugging › Storage** ([reference](settings#storage)):
 refresh interval (2 s), show HttpOnly cookies, apply pinned values, and **Values over MCP**
@@ -231,40 +245,103 @@ refresh interval (2 s), show HttpOnly cookies, apply pinned values, and **Values
 
 The structure of the page in every view side by side, in tabs: **Headings, Landmarks, Links,
 Images, Forms, Focus** (the tab order), **A11y tree** (the accessibility tree) and **Custom**
-(your own selectors). An entry that shows only in some views is marked "only mobile, tablet";
+(your own selectors), and two tabs over the breakpoints, **Breakpoints** and **Reading order**
+(see [below](#breakpoints-and-reading-order)). An entry that shows only in some views is marked "only mobile, tablet";
 one hidden everywhere says so. **Click** an entry and it is scrolled into view and highlighted in
 every view; **Clear marks** removes the highlight.
 
 Each tab has its icon and, where the outline's rules found something, the number of findings as a
-badge; in a narrow panel the tabs scroll. A tab's entries are a tree you walk with the arrow keys,
-each with a dot per view (named in words for a screen reader), "only ..." and its findings as
-badges, and a link's state as a badge. The panel's header holds its two actions, set apart from the
-tabs: **Refresh** (a plain icon button) reads the views again, and **Clear marks** (a red icon
-button) is active only while something is marked. **Check links** sits in the Links tab. One
-status line with an icon says the most urgent thing - an error, reading the views, the link check,
-"Marked in 2 of 4 views.", views without an outline, findings or a cut list; an empty tab says
-"Nothing in this section."
+badge in the colour of the worst of them (red for an error, amber for a warning, blue for a note);
+the counts are there as soon as the panel opens, before you read the tab. A finding found in
+several views counts once, as in the Findings panel. In a narrow panel the tabs scroll. A tab's
+entries are a tree you walk with the arrow keys, each with a dot per view (named in words for a
+screen reader), "only ..." and its findings as badges with their severity's colour and icon, and a
+link's state as a badge.
+
+Findings about the whole page - no `h1`, no `main` landmark - and content that no entry of the tab
+lists (text outside every landmark) stand above the tree; **click** one to highlight it in the
+views. **Only problems** (a switch in every tab with rules) keeps the entries with a finding;
+"No problems in this section." says when there are none.
+
+The panel's header holds its two actions, set apart from the tabs: **Refresh** (a plain icon
+button) reads the views again, and **Clear marks** (a red icon button) is active only while
+something is marked. **Check links** sits in the Links tab. One status line with an icon says the
+most urgent thing - an error, reading the views, the link check, "Marked in 2 of 4 views.", views
+without an outline, the number of findings in the tab or a cut list; an empty tab says "Nothing
+in this section."
 
 | Keys | Command | What it does |
 | --- | --- | --- |
 | `⌘ P O` | Show the outline | Opens the panel |
 | `⌘ K O` | Check the outline of every view | Runs the outline's rules and the link check; the results go to the Findings panel |
+| `⌘ B D` | Show the outline's differences between the breakpoints | Opens the panel at the **Breakpoints** tab |
+| `⌘ B R` | Show the reading order of every view | Opens the panel at the **Reading order** tab |
 
 **Check links** in the Links tab requests each link of the current page once (`HEAD`, then `GET`
 if the server refuses `HEAD`; redirects followed), at most `outline.linkCheck.rps` requests a
 second, and stops starting new ones after `outline.linkCheck.timeoutMs`. Links to this machine or
 the local network from a public site are not requested.
 
-**Checks:** a heading level skipped, more than one `h1`, no `main` landmark, an image without
-`alt`, a link without text, a form field without a label, and broken links. Where the
-accessibility or SEO check finds the same problem at the same element, the Findings panel
-shows it once.
+**Checks:**
+
+| Tab | Rule | Severity |
+| --- | --- | --- |
+| Headings | A heading level skipped (`h2` to `h4`) | Warning |
+| Headings | More than one `h1` | Warning |
+| Headings | No `h1` | Warning |
+| Headings | The first heading is no `h1` while an `h1` follows | Note |
+| Headings | An empty heading | Warning |
+| Headings | A heading of only an image without `alt` | Error |
+| Headings | A heading longer than `outline.headingMaxLength` characters | Note |
+| Headings | A heading another view shows is missing or hidden in this view | Note |
+| Landmarks | No `main`; more than one `main`, `banner` or `contentinfo` | Warning |
+| Landmarks | A `banner` or `contentinfo` inside another landmark | Warning |
+| Landmarks | Several `nav`, `aside`, `region`, `search` or `form` landmarks not told apart by their names | Warning |
+| Landmarks | Visible content outside every landmark | Note |
+| Landmarks | A landmark another view shows is missing or hidden in this view | Note |
+| Links | A link without text; a broken link | Error |
+| Images | An image without `alt` | Error |
+| Forms | A form field without a label | Error |
+| Focus | Moving to the next element jumps back against the visible order (up the page, or left on the same line) - where CSS reorders the page or a positive `tabindex` pulls an element forward (WCAG 2.4.3) | Warning |
+| Breakpoints | An interactive element another view shows is missing or hidden in this view | Note |
+| Reading order | A heading or interactive element comes first on the screen but after another one in the source, which screen readers and the keyboard follow - CSS `order`, grid placement, a reversed flex direction, absolute positioning (WCAG 1.3.2) | Warning |
+
+The two rules over the breakpoints compare each view with the other views showing the same page:
+"The heading "Promotion" shows in Desktop but not in Mobile." The focus rule leaves out elements
+fixed or sticky on the screen and reads the page left to right. Where the accessibility or SEO
+check finds the same problem at the same element (an `h1` missing, a skipped level, an empty
+heading, the landmark rules, content outside the landmarks, images, link names, labels), the
+Findings panel shows it once. Each rule is switched off, or its severity changed, under **Checks ›
+Findings › Rule overrides** (`checks.rules`, `outline.<rule>`, such as
+`"outline.heading-skip": "error"`); the Outline panel and `outline_get` show each finding at the
+severity set for its rule, as the Findings panel does, and nothing of a rule set to `off`.
+
+### Breakpoints and reading order
+
+**Breakpoints** is the table element × breakpoint: every heading, landmark and interactive element
+that some views show and others lack or hide, grouped by kind, with a dot per view and "missing in
+Mobile, Tablet"; "Every view shows the same elements." when there is nothing. **Click** a row and
+the element is highlighted in the views that have it. Which kinds are compared is
+`outline.diff.elements` (interactive elements, headings, landmarks - all three by default).
+
+**Reading order** lists per view the headings and interactive elements shown out of their source
+order - "The *button "Buy"* comes first on the screen but after the *link "Details"* in the
+source" - and the focus jumps of the Focus rule. **Click** a finding and both elements are
+highlighted. A right-to-left page is read from the right. Boxes overlapping by up to
+`outline.readingOrder.tolerancePx` CSS px (4) still count as one before the other. The
+[tab order overlay](overlays#tab-order) draws the same reading order as arrows on the page.
 
 **Settings** under **DevTools & Debugging › Outline** ([reference](settings#outline)):
-custom selectors (such as `[data-cms-block]`), the link check on or off, its pace and time limit.
+custom selectors (such as `[data-cms-block]`), the longest heading before it is reported
+(`outline.headingMaxLength`, 120 characters), the link check on or off, its pace and time limit,
+the elements compared across the breakpoints and the reading order tolerance.
 
-**MCP:** `outline_get` (the outline merged per entry with the views it shows in, or per view;
-pick `sections`), `outline_check_links`, `outline_mark` (highlight an entry in the views).
+**MCP:** `outline_breakpoint_diff` (the table element × breakpoint, with `shown` and `missing` per
+row) and `outline_reading_order` (per view the reading order and focus findings, the other
+element's selector in `data.other`); both rules also run in `checks_run`. `outline_get` (the outline merged per entry with the views it shows in, or per view;
+pick `sections`; the findings with severity, element and view, those over the breakpoints among
+them; `findingsOnly` for the findings without the lists), `outline_check_links`, `outline_mark`
+(highlight an entry in the views).
 
 **Limits today:** the accessibility tree and the marking need Chromium; Firefox and WebKit views
 give no outline, and in a check run (`⌘ K O`, `⌘ K K`) they are

@@ -31,18 +31,25 @@ views and the font fallback have not been checked live yet.
 
 ## Web Vitals and resources
 
-Each view measures its **Web Vitals** - LCP, CLS, INP, FCP and TTFB - and shows them as badges in
-its label, each with a shape and a rating word (good, needs improvement, poor), not only a colour.
-A layout shift or a late LCP element that happens in one breakpoint only shows up there. Hover a
-badge for the details; **click** it to mark the element in the view (the LCP element, the layout
-shift sources). A navigation inside a single-page app starts a new measurement.
+Each view measures its **Web Vitals** - LCP, CLS, INP, FCP and TTFB - and shows the Core Web
+Vitals LCP, CLS and INP in its [vitals bar](grid-and-views#the-vitals-bar) under the view,
+each with the shape of its rating (circle good, square needs improvement, triangle poor), not
+only a colour: `● LCP 1.84 s`. A layout shift or a late LCP element that happens in one
+breakpoint only shows up there. Hover for all five vitals with their ratings in words; **click**
+to mark the element behind the worst-rated vital in the view (the LCP element, the layout shift
+sources). A navigation inside a single-page app starts a new measurement. **Vitals bar under
+every view** (`ui.viewFooter.vitals`, Layout › Grid, on, `⌘ O W`) shows or hides the bar;
+switching the bar on with `⌘ O W`, ≡ › View or a menu's check entry also switches measuring on
+when it was off.
 
 Beside them, each Chromium view shows its **CPU share and JS memory**, read every two seconds; a
-view above the warning limits is marked in its label and logged.
+view above the warning limits says so in its vitals bar (`▲ CPU high`, `▲ Memory high`) and is
+logged.
 
 | Keys | Command |
 | --- | --- |
-| `⌘ D C` | Show or hide the Web Vitals badges |
+| `⌘ D C` | Measure the Web Vitals or stop measuring |
+| `⌘ O W` | Show or hide the vitals bar under every view |
 | `⌘ D R` | Show or hide CPU and memory per view |
 
 **Settings** under **DevTools & Debugging › Web Vitals & resources**
@@ -55,7 +62,8 @@ missing value says why (not measured yet, not supported by the engine, switched 
 ([MCP tools](mcp-tools#view_metrics)).
 
 **Limits today:** Firefox and WebKit views give the vitals their engine supports and no
-resources. Views that share one renderer process are not shown as such.
+resources; a vital the engine never measures (CLS in Firefox) is left out of the vitals bar, and a
+WebKit view, which measures none, shows no vitals bar. Views that share one renderer process are not shown as such.
 
 ## JSON/XML viewer
 

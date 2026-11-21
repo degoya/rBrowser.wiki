@@ -23,7 +23,8 @@ Define them in `.rbrowser/config.json` (**Settings › Project › Environments*
 
 ### Switching
 
-Pick the environment in the toolbar's **Environment** select, or use the keys:
+Pick the environment in the toolbar's **Environment** pulldown
+([Toolbar](toolbar#the-pulldowns)), or use the keys:
 
 | Keys | Command | What it does |
 | --- | --- | --- |
@@ -42,12 +43,38 @@ environment's part of the address changes, the **path, query and hash stay**. On
 ### The colour frame
 
 With a `color`, a thin frame in that colour runs around the grid, and the toolbar shows a swatch
-of it beside the select. Give live a warning colour and you always see where you are.
+of it beside the environment pulldown. Give live a warning colour and you always see where you
+are.
 
 ### At start
 
 rBrowser starts in the environment the start URL belongs to, else in the first one of the
 config. Editing the environments while rBrowser runs keeps the current one when it still exists.
+
+### Basic auth
+
+A staging behind HTTP Basic auth asks for a user and password in every view and every session.
+Store them once per environment and rBrowser answers the prompt itself:
+
+1. **Set the Basic auth credentials of an environment…** (`⌘ E A`, main menu **Environments**)
+   opens a bar over the toolbar: choose the **Environment**, enter **User** and **Password**,
+   **Save**. **Remove** deletes stored credentials; **Environments behind Basic auth…** opens the
+   setting below.
+2. List the environment under **Settings › Project › Environments › Basic auth**
+   (`basicAuth.environments`). The project config names only the environment ids - never a user
+   or password - so the team shares which environments need it, and each person stores their own
+   credentials.
+
+The credentials stay in the **Windows Credential Manager**, bound to this project and the
+environment's exact address (scheme, host and port); they are never written to a project file.
+rBrowser answers only a `Basic` prompt of that address, over https - http only on this machine -,
+never one of another host, a subdomain, another port or a proxy, and once per view, address and
+realm: if the server refuses them, the browser asks you. A password shorter than 4 characters is
+refused, since it could not be masked in the log; the values are masked in the log, error
+messages and the diagnostics ZIP. MCP can neither read nor set them, and `config_set` refuses
+`basicAuth`.
+
+**Limits today:** Windows only; on Linux and macOS (later) nothing is stored.
 
 ## Comparing environments
 
@@ -81,9 +108,13 @@ selectors and banner selectors of **Settings › Capture › Sitemap**), plus **
 Chromium breakpoints are captured. One run at a time.
 
 The results go to `.rbrowser/out/env-compare/<run>/`: the screenshots, a difference image per
-pair, `report.json` and `report.html`. The report works offline: a matrix of environment pairs ×
-breakpoints with the share of differing pixels, and per cell the two images side by side, a
-slider between them, the difference image and a link to the page. `⌘ E O` opens it.
+pair, `report.json` and `report.html`. The run folder is named by the local time the run started
+(UTC with **Time in file names**, `ui.fileNameTime`, Settings › General › Language). The report
+works offline: a matrix of environment pairs × breakpoints with the share of differing pixels,
+and per cell the two images side by side, a slider between them, the difference image, the
+**Differing areas** (position and size in pixels) and a link to the page. `⌘ E O` opens it. The
+same report compares one page across the browser engines:
+[Compare the engines](engines#compare-the-engines).
 
 ### Settings
 
@@ -108,7 +139,8 @@ Under **Settings › Capture › Environment compare**, for the project or local
   answers at once with a `runId` and the folder.
 - `env_compare_result` (`runId`, the latest when absent) answers the state and, per path,
   environment pair and breakpoint, `same`, `differs`, `sizeMismatch`, `failed` or `pending` with
-  the share of differing pixels and the difference image.
+  the share of differing pixels and the difference image; `report.json` also lists the differing
+  areas.
 
 See [MCP tools](mcp-tools).
 
@@ -138,10 +170,32 @@ A view in a named session shows a small **badge in the session's colour** beside
 
 ### Changing a view's session
 
-- `⌘ E S` (**Choose the session of the active view…**) picks the session; rBrowser recreates the
-  view in it and loads the page again. MCP: `session_assign`.
-- `⌘ E K` (**Clear a session's data…**) deletes one session's cookies, cache and storage, after
-  you confirm; only the views of that session are logged out. MCP: `session_clear`.
+- `⌘ E S` (**Choose the session of the active view…**) opens a bar over the toolbar with a
+  button per session, the current one marked; rBrowser recreates the view in the session you
+  click and loads the page again. MCP: `session_assign`.
+- `⌘ E K` (**Clear a session's data…**) picks the session the same way, with a button each, and
+  asks before **Clear data** deletes its cookies, cache and storage; only the views of that
+  session are logged out. MCP: `session_clear`.
+
+### Login state
+
+A login state - a session's cookies and the `localStorage` of the pages its views show - moves
+between sessions and into [flows](playwright-flows#log-in-first) as a Playwright
+`storageState` file:
+
+| Keys | Command | What it does |
+| --- | --- | --- |
+| `⌘ E W` | `session.state_export` | Writes the login state of the active view's session to `.rbrowser/out/state/<session>.json` |
+| `⌘ E I` | `session.state_import` | Loads `.rbrowser/out/state/<session>.json` into the active view's session |
+
+The file holds session cookies: the status bar says so - keep it out of version control,
+tickets and chat. It lives only under `.rbrowser/out/` (git-ignored by `rbrowser init`), readable
+by you alone; a name that leaves that folder, a `.rbrowser` or `out` folder that is a link, or a
+file reached through a link outside it is refused. The export takes the cookies and storage of
+the project's sites only - the environments' and the start URL's - unless **Export every domain**
+(`sessions.stateExportAllDomains`, a protected user setting under **Settings › Security &
+Privacy › Sessions**, off) is on. An import leaves out the sites no view of the session shows.
+Only a person exports or imports: MCP is refused both commands. Chromium views only.
 
 ### Sessions and sync
 

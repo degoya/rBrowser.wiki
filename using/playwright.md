@@ -20,6 +20,12 @@ The proxy is off by default. Only a person switches it on, never an MCP client:
 Every start gets a new **token**. Without it the proxy answers nothing: no target list, no
 socket.
 
+Under the **CDP proxy** switch in **Settings › Automation** three icon buttons run the commands
+below: show the endpoint, show the connect script, give the proxy a new token. Each tooltip names
+the command's shortcut, the answer appears in the status bar, and while the proxy is off the
+buttons are disabled and say to switch it on. The same commands are in the main menu
+(≡ › App › CDP endpoint, ≡ › Flows).
+
 ## Get the endpoint and the token
 
 - **MCP:** the tool `cdp_endpoint` answers with everything a script needs - only while a person

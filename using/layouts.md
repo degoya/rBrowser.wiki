@@ -59,10 +59,10 @@ a click into the toolbar, `⌘ L ]` and `⌘ L [` step from anywhere.
 
 ## Toolbar and keys
 
-The toolbar's layout group holds the **Layout preset** select, the **Focus mode** button (a
-single window), the quick switcher in focus mode and **Zoom the grid to fit** (four corners
-pointing out). The
-preset select appears only when the project has presets; without any, the toolbar leaves it out.
+The toolbar's layout group holds the **Layout preset** pulldown (a native menu below its button,
+[Toolbar](toolbar#the-pulldowns)), the **Focus mode** button (a single window), the quick
+switcher in focus mode and **Zoom the grid to fit** (four corners pointing out). The preset
+pulldown appears only when the project has presets; without any, the toolbar leaves it out.
 
 | Keys | Command | What it does |
 | --- | --- | --- |
@@ -70,13 +70,25 @@ preset select appears only when the project has presets; without any, the toolba
 | `⌘ L L` | `layout.select_preset` | The next preset in config order |
 | `⌘ L F` | `layout.focus_mode` | Focus mode on or off |
 | `⌘ L ]` / `⌘ L [` | `layout.focus_next` / `layout.focus_prev` | Next or previous breakpoint in focus mode |
-| `⌘ L Z` | `layout.zoom_to_fit` | Every cell zoomed to fit, zoom set by hand undone |
+| `⌘ L Z` | `layout.zoom_to_fit` | Zoom to fit: every view in sight - every cell zoomed to fit, zoom set by hand undone; on the canvas the camera fits every view |
 
 `⌘` is the leader `Ctrl+Shift+Space` (see [Keyboard shortcuts](keyboard-shortcuts)).
-The preset and focus commands are covered by the MCP tool `layout_set`; zoom to fit stays a
-toolbar and keyboard action.
+The preset and focus commands are covered by the MCP tool `layout_set`. Zoom to fit is also in
+the main menu (≡ › Layout › Zoom to fit); on the canvas the MCP tool `canvas_zoom` with
+`level: "fit"` runs it.
 
 ## Zoom
+
+Three zooms, each for its own job:
+
+- **Zoom to fit** (`⌘ L Z`, ≡ › Layout › Zoom to fit, **Fit every view** in the canvas zoom's
+  presets): every view in sight - in the grid every cell zoomed to fit the window, on the canvas
+  the camera fits every view.
+- **View scale** (≡ › View › View scale ›, `⌘ V I` / `⌘ V O` / `⌘ V Z`): draws the active view
+  larger or smaller in its cell, or every view back to its cell; the page's width - and so its
+  breakpoint - stays ([Grid and views](grid-and-views#zoom)).
+- **Page zoom** (≡ › View › Page zoom ›): the page's own zoom, which changes its CSS width
+  ([Page zoom in a view](grid-and-views#page-zoom-in-a-view)).
 
 Under **Settings › Layout › Zoom**:
 
@@ -129,8 +141,10 @@ between the views cannot take the mouse. From anywhere:
 | `⌘ L W` | `layout.split.swap` | Swaps the sides |
 
 Moving the divider moves the views; nothing is rebuilt or reloaded. The ratio is saved when you
-let go (see [Where the modes keep their fields](#where-the-modes-keep-their-fields)). Without `primary` the active view's breakpoint is the large
-side; without `secondary` every other breakpoint is on the other.
+let go of the slider and with each arrow key step on it (see
+[Where the modes keep their fields](#where-the-modes-keep-their-fields)). Without `primary` the
+active view's breakpoint is the large side; without `secondary` every other breakpoint is on the
+other.
 
 ### Canvas
 
@@ -173,6 +187,14 @@ mouse:
   an inactive view's label makes it active, the next one opens the pick; a drag moves the view
   and opens nothing.
 
+**Views and frames move together.** While you drag a label or pan the canvas, each view, its
+label, frame and footer frame move as one: the board draws the frames the core sends for each
+move, and the core moves the views once the board has painted them, as for a zoom - one move at a
+time, the newest one. To look into a drag that lags on your machine, set **Log level**
+(`logs.level`, Settings › Advanced) to `debug`, drag, and save the
+[diagnostics ZIP](about#save-diagnostics): the log target `rbrowser::canvas_pace` records each step with its
+time.
+
 **Zoom up to 200 %.** The canvas zoom is counted as the zoom of the **active view's page**: 100 %
 shows its page at its real size, whatever zoom the view has on the canvas. It goes up to the point
 where the largest view shows its page at 200 %. Zooming to a level keeps the
@@ -196,8 +218,7 @@ The **minimap** in the toolbar shows every view and the part of the canvas you s
 | `⌘ L P` | `layout.canvas.place` | Brings the active view into the middle of what you see |
 | `⌘ L .` | `layout.center` | Centres the canvas on the active view |
 | `⌘ L M` | `layout.minimap.toggle` | Minimap on or off |
-| `⌘ L Z` | `layout.zoom_to_fit` | The whole canvas into the window |
-| `⌘ L A` | `canvas.zoom.fit` | Zoom so that every view is in sight |
+| `⌘ L Z` | `layout.zoom_to_fit` | Zoom so that every view is in sight |
 | `⌘ L 0` (on the board also `Ctrl+0`) | `canvas.zoom.reset` | The active view's page at 100 % |
 | `⌘ L Plus` / `⌘ L -` | `canvas.zoom.in` / `canvas.zoom.out` | One step in or out: 1, 2.5, 5, 10, 25, 50, 75, 100, 125, 150, 200 % |
 
@@ -258,7 +279,7 @@ them into the project file. The current preset stays current. `modes` in a prese
 is ignored.
 
 Earlier builds created presets named **`split`** and **`canvas`** for this, which then showed up in
-the preset select beside the mode buttons. rBrowser leaves them alone; if you did not make them
+the preset pulldown beside the mode buttons. rBrowser leaves them alone; if you did not make them
 yourself, delete them from `layouts.presets` - usually in `.rbrowser/config.local.json`.
 
 ### Save the arrangement as a preset
@@ -267,9 +288,10 @@ Once the views sit where you want them - placed on the canvas, the split's divid
 you like - **save the layout as a preset**: the save button beside the layout mode buttons, `⌘ L N`
 (`layout.save_preset`) or the command palette. A bar over the toolbar asks for the **name**
 (prefilled with the selected preset, else the mode; 1 to 40 letters, digits, spaces, `.`, `-` or
-`_`) and whether to **share it with the team**: on, it goes into `.rbrowser/config.json`; off, into
-your own `.rbrowser/config.local.json`. **Enter** saves, **Escape** closes. The new preset is
-selected at once and appears in the preset select and under `⌘ L 1…9`.
+`_`) and, with a switch, whether to **share it with the team**: on, it goes into
+`.rbrowser/config.json`; off, into your own `.rbrowser/config.local.json` - it starts as **Save
+layout presets to** says. **Enter** saves, **Escape** closes. The new preset is selected at once
+and appears in the layout preset pulldown and under `⌘ L 1…9`.
 
 The preset keeps the mode with what it needs: on the canvas every view's place and zoom (the ones
 you never moved too - not the part of the canvas you are looking at), the split's ratio and sides,

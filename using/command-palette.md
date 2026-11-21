@@ -16,11 +16,19 @@ come first (**Recent entries**, `palette.recentCount`, 8).
 
 | Key | What it does |
 | --- | --- |
-| `Up`, `Down` | Choose an entry |
+| `Up`, `Down` | Choose an entry; `Up` on the first goes to the last match |
 | `Page Up`, `Page Down` | Move ten entries |
 | `Enter` | Run it |
 | `Ctrl+Enter` | Open the entry's command in the shortcut editor, to change its key |
+| `Backspace` | In an empty field, go back from a second step |
 | `Escape` | Close, or go back from a second step |
+
+`Home` and `End` move in the search field. With the mouse, the entry under the pointer is the
+chosen one, and a click runs it.
+
+Some entries ask for a second step, such as **Set view to ...**: the step's name stands above the
+search field with a back button (arrow left) that returns to all commands, like `Backspace` in an
+empty field.
 
 A first character narrows the search (**Search prefixes**, `palette.prefixes`, on):
 

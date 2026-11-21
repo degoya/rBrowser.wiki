@@ -28,6 +28,10 @@ labelled "Save"), else by a stable id, its text or its place in the page. Class 
 build tools generate (`css-1x2y3z`, CSS-module hashes, styled-components) are never used, so a
 rebuild of your CSS does not break sync. Open shadow DOM is followed.
 
+A click into a dropdown that opens only on hover - in a `nav`, a `header`, a `navigation`,
+`menubar` or `menu` role, or under an entry with `aria-haspopup` - first hovers its menu entry in
+the other views, so the dropdown opens there too. This needs **Sync clicks** and **Sync hover**.
+
 Text is replayed as text, not as key codes, so what you type with AltGr on a German keyboard
 (`@`, `€`) arrives as typed. Enter, Tab, arrows and shortcuts arrive as keys.
 
@@ -63,9 +67,22 @@ still ends with every view on the active view's page.
 ### A view on its own page
 
 `⌘ S U` (**Navigation sync on/off for the active view**) decouples the active view's navigation:
-it stays on its page while the others move on, and its label strip turns into an address field of
-its own. In the config, `"syncNavigation": false` on a breakpoint does the same from the start.
+it stays on its page while the others move on, and its label strip shows its address while it
+differs from the active view's (**Address in the label strip**, `ui.cellLabel.address`, Layout ›
+Grid). In the config, `"syncNavigation": false` on a breakpoint does the same from the start.
 Clicks, typing and scrolling still sync where the element exists. `⌘ S U` again couples it back.
+
+**An address of its own.** A click on the address in a decoupled view's label strip - or
+`⌘ S L` (`view.edit_address`), the palette, or the page menu's **Sync › Edit this view's
+address** - opens an address field in the strip, never over a view (on the canvas, in the
+board's label). **Enter** opens the address in that view only; the other views keep their pages.
+**Escape**, or a click elsewhere, closes it. It takes what the toolbar's address bar takes:
+`http`, `https` and `file` addresses, and a path, opened under the environment in effect. Any
+other address - `javascript:`, `data:`, `chrome:` and the like - is refused, and the status bar
+names the reason. A view that follows the active view has no field: the menu entry is disabled
+and says so. **Address field for a decoupled view** (`ui.cellLabel.addressEditable`, Layout ›
+Grid, on) switches it off. AI agents open a page in one view with MCP
+`navigate { target: <view id>, url }`.
 
 ### Browsersync
 
@@ -88,6 +105,8 @@ falls back to the same percentage of its height and is **not** marked as desynce
 - Pages that take over scrolling themselves (scroll-jacking, smooth-scroll libraries) follow
   better with **Scroll sync mode** `wheel` (`sync.scrollMode`), which replays the mouse wheel
   instead.
+- A view that falls behind during fast scrolling jumps to the last position waiting for it, and
+  only the `wheel` mode listens for the wheel at all.
 - `⌘ S C` switches scroll sync on and off.
 
 ## Forms
@@ -126,6 +145,8 @@ While any view is desynced, the toolbar's sync group shows a **Desynced (n)** bu
 number of such views; its tooltip names them. Click it, or press `⌘ S R` (**Resync the desynced
 views**), and every desynced view loads the active view's address; the button goes with the
 last one, and the keyboard focus moves to the sync switch.
+The [activity bar](toolbar#activity-bar) has an entry for them as well, with the views
+by name and **Resync**.
 
 ## Switching sync off
 
@@ -164,7 +185,7 @@ Under **Settings › Sync**, per project (also in `config.json` or `config.local
 | **Sync keyboard** (`sync.keyboard`) | on | Key presses |
 | **Sync hover** (`sync.hover`) | on | Moving the pointer onto another element (not for touch) |
 | **Hover throttle** (`sync.hoverThrottleMs`) | 100 ms | The least time between two hover moves; raise it if hover menus flicker |
-| **Desync timeout** (`sync.desyncTimeoutMs`) | 750 ms | When a view that has not replayed an event shows the badge |
+| **Desync timeout** (`sync.desyncTimeoutMs`) | 750 ms | When a view that has not replayed an event counts as desynced |
 | **Sync right clicks** (`sync.contextMenu`) | off | Replays right clicks |
 | **Sync form controls** (`sync.forms`) | on | Selects, radios, checkboxes and other controls |
 | **Sync focus** (`sync.focus`) | off | The focused field in every view |

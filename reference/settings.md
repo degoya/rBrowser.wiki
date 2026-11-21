@@ -22,6 +22,8 @@ window's order. The key is the name in the config files and the name the MCP too
 | --- | --- | --- | --- | --- | --- | --- |
 | `startup.openLastProject` | **Open the last project** - Started without a project, open the most recent one. | On or off | `false` | User | - | `rbrowser://settings/startup.openLastProject` |
 | `startup.focusOnOpen` | **Take the focus when opening** - The window comes to the front when a project opens or another call hands it a URL. | On or off | `true` | User | - | `rbrowser://settings/startup.focusOnOpen` |
+| `ui.firstRunWizard` | **Setup wizard** - The setup wizard opens by itself at the very first start, and a project folder without a config says "Set up project" once in the status bar. | On or off | `true` | User | - | `rbrowser://settings/ui.firstRunWizard` |
+| `startup.restore` | **When the project opens** - What the views open when the project opens: the start URL, or the page each view showed when rBrowser last closed. | See the schema | `"startUrl"` | User | - | `rbrowser://settings/startup.restore` |
 
 ### Recent projects
 
@@ -34,6 +36,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ui.language` | **Language** - The language of rBrowser's interface. | `"en"` | `"en"` | User | - | `rbrowser://settings/ui.language` |
+| `ui.fileNameTime` | **Time in file names** - The time in the names of new screenshot and video folders, recordings and sitemap and compare runs: your local time or UTC. | See the schema | `"local"` | User | - | `rbrowser://settings/ui.fileNameTime` |
 
 ### Appearance
 
@@ -41,12 +44,25 @@ window's order. The key is the name in the config files and the name the MCP too
 | --- | --- | --- | --- | --- | --- | --- |
 | `ui.theme` | **Theme** - Light, dark, or follow the system. | See the schema | `"system"` | User | - | `rbrowser://settings/ui.theme` |
 | `settings.jsonHighlight` | **JSON view syntax colours** - The JSON view of the settings window colours keys, strings, numbers, booleans, null and punctuation. | On or off | `true` | User | - | `rbrowser://settings/settings.jsonHighlight` |
-| `ui.toolbar.overflow` | **Toolbar in a narrow window** - What the toolbar does with what does not fit into a narrow window: menu moves it into the "More" menu at the right end, wrap breaks the toolbar into a second row and the views move down. The address bar and back, forward and reload always stay. | See the schema | `"menu"` | User | - | `rbrowser://settings/ui.toolbar.overflow` |
+| `ui.toolbar.overflow` | **Toolbar in a narrow window** - What the toolbar does with what does not fit into a narrow window: Main menu moves it into the main menu ≡ at the right end, Wrap breaks the toolbar into a second row and the views move down. The address bar and back, forward and reload always stay. | See the schema | `"menu"` | User | - | `rbrowser://settings/ui.toolbar.overflow` |
 | `ui.syntaxHighlight` | **Syntax colours** - Code shows in syntax colours: values, stack traces, request and response bodies and headers, snippets and storage values in the plugin panels, and the JSON view of the settings window. | On or off | `true` | User | - | `rbrowser://settings/ui.syntaxHighlight` |
-| `ui.toolbar.footerToggle` | **Breakpoint bar switch in the toolbar** - A switch in the toolbar that shows or hides the breakpoint bar under every view, lit while the breakpoint bar is shown. Off, the switch is gone; Settings, the view menu, the page's context menu and the shortcut still switch the breakpoint bar. | On or off | `true` | User | - | `rbrowser://settings/ui.toolbar.footerToggle` |
-| `ui.toolbar.themeToggle` | **Theme menu in the toolbar** - A sun-and-moon button in the toolbar whose menu sets rBrowser's own theme: System, Light or Dark. Off, the button is gone; Settings, the command palette and the shortcut still set the theme. | On or off | `true` | User | - | `rbrowser://settings/ui.toolbar.themeToggle` |
 | `ui.openLinksIn` | **Open links in** - Where a link from rBrowser opens - a finding's help page, a plugin panel's report or help link: your browser, the active view, or ask each time. | See the schema | `"system"` | User | - | `rbrowser://settings/ui.openLinksIn` |
 | `ui.toolbar.panelsToggle` | **Plugin panels switch in the toolbar** - A switch at the right end of the toolbar that opens the plugin panels and folds them to their icon rail again, lit while they are open. Off by default: the icon rail beside the views opens them, as do the commands and the shortcut. | On or off | `false` | User | - | `rbrowser://settings/ui.toolbar.panelsToggle` |
+| `ui.toolbar.portalButton` | **Portal button in the toolbar** - A button in the toolbar that starts the portal and pairs a phone or tablet in the LAN, with the number of paired devices on it. Off, the button is gone; the Portal panel, the command palette and the shortcuts still run the portal. | On or off | `true` | User | - | `rbrowser://settings/ui.toolbar.portalButton` |
+| `ui.followWindowsTextSize` | **Follow the Windows text size** - rBrowser's own windows grow with the Windows text size (Accessibility > Text size, 100 to 225 %) and follow a change at once. Off keeps them at 100 %. The pages in the views are not affected. | On or off | `true` | User | - | `rbrowser://settings/ui.followWindowsTextSize` |
+| `ui.activityBar.position` | **Activity bar position** - Where the activity bar stands while something runs: top, below the toolbar, or bottom, above the status bar. | See the schema | `"top"` | User | - | `rbrowser://settings/ui.activityBar.position` |
+| `ui.activityBar.mode` | **Activity bar** - "Activity bar, always there" keeps the activity bar's room, empty while nothing runs; "Activity bar while something runs" shows it only then; "Toolbar indicators only" draws no bar and leaves each activity to its indicator in the toolbar. | See the schema | `"always"` | User | - | `rbrowser://settings/ui.activityBar.mode` |
+| `ui.activityBar.show.video` | **Video recording in the activity bar** - A running video recording has an entry in the activity bar: its time, the views recorded and Stop. Off, it shows only as its indicator in the toolbar. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.video` |
+| `ui.activityBar.show.recorder` | **Recorder in the activity bar** - A running recording has an entry in the activity bar: its steps, Pause or Resume, Add check and Stop; once stopped, Play last. Off, it shows only as its indicator in the toolbar. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.recorder` |
+| `ui.activityBar.show.flows` | **Flow runs in the activity bar** - A running flow, a played-back recording included, has an entry in the activity bar: the views through, Results and Cancel. Off, it shows only as its indicator in the toolbar. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.flows` |
+| `ui.activityBar.show.checks` | **Check runs in the activity bar** - A running check run, Lighthouse included, has an entry in the activity bar: the jobs through and Cancel. Off, it shows only as its indicator in the toolbar. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.checks` |
+| `ui.activityBar.show.portal` | **Portal in the activity bar** - The running portal has an entry in the activity bar: its devices, a new QR code and Disconnect. Off, the portal button in the toolbar alone shows it. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.portal` |
+| `ui.activityBar.show.desync` | **Views out of sync in the activity bar** - Views that could not follow the active view have an entry in the activity bar: how many, and Resync. Off, the desync indicator in the toolbar alone shows them. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.desync` |
+| `ui.activityBar.show.time` | **Clock and animations in the activity bar** - A changed clock or animation rate has an entry in the activity bar: the time and the rates, Step, 100 % and Real time. Off, its compact form in the toolbar alone shows it. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.time` |
+| `ui.activityBar.show.plugins` | **Plugin progress in the activity bar** - A plugin call that reports its progress has an entry in the activity bar: the plugin, how far it is and Cancel. Off, it shows only as its indicator in the toolbar. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.plugins` |
+| `ui.activityBar.show.forcedStates` | **Forced states in the activity bar** - Pseudo-class states forced on an element have an entry in the activity bar: the states, the views and Reset. Off, its compact form in the toolbar alone shows them. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.forcedStates` |
+| `ui.titleBar.showVersion` | **Version in the title bar** - The main window's title shows rBrowser's version after its name, as About shows it. | On or off | `true` | User | - | `rbrowser://settings/ui.titleBar.showVersion` |
+| `ui.titleBar.showCredit` | **Credit in the title bar** - The main window's title ends in the credit line "made with Love by Alexander Herling/DEGOYA.digital". Off, the title ends with the product and its version. | On or off | `true` | User | - | `rbrowser://settings/ui.titleBar.showCredit` |
 
 ### Settings window
 
@@ -59,11 +75,11 @@ window's order. The key is the name in the config files and the name the MCP too
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `updates.enabled` | **Self-update** - Let rBrowser update itself from signed releases. Off: nothing is fetched and nothing installed. | On or off | `false` | User | protected | `rbrowser://settings/updates.enabled` |
-| `updates.channel` | **Update channel** - Stable releases or pre-releases. | See the schema | `"stable"` | User | protected | `rbrowser://settings/updates.channel` |
-| `updates.check` | **Check for updates** - When rBrowser looks for a newer version: off, or once at every start. | See the schema | `"off"` | User | protected | `rbrowser://settings/updates.check` |
+| `updates.enabled` | **Self-update** - Let rBrowser update itself from signed releases. Off: nothing is fetched and nothing installed. | On or off | `true` | User | protected | `rbrowser://settings/updates.enabled` |
+| `updates.channel` | **Update channel** - Automatic, stable releases only, or pre-releases too. | See the schema | `"auto"` | User | protected | `rbrowser://settings/updates.channel` |
+| `updates.check` | **Check for updates** - When rBrowser looks for a newer version: off, or once at every start. | See the schema | `"onStart"` | User | protected | `rbrowser://settings/updates.check` |
 | `updates.autoInstall` | **Install updates automatically** - When a downloaded update installs by itself: off (only when you ask) or when rBrowser quits. | See the schema | `"off"` | User | protected | `rbrowser://settings/updates.autoInstall` |
-| `updates.cefAgeWarning` | **Warn about an old browser engine** - Show a notice when the built-in Chromium (CEF) is older than six weeks and self-update is not active. | On or off | `true` | User | - | `rbrowser://settings/updates.cefAgeWarning` |
+| `updates.cefAgeWarning` | **Warn about an old browser engine** - Show a notice when the built-in Chromium (CEF) is older than six weeks and updates are not checked by themselves. | On or off | `true` | User | - | `rbrowser://settings/updates.cefAgeWarning` |
 
 ## Project
 
@@ -78,6 +94,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
 | `environments` | **Environments** - The environments (local, staging, ...) the toolbar switches between; each has an id, an origin and a border colour. | A list | `[]` | Project, Local | - | `rbrowser://settings/environments` |
+| `basicAuth.environments` | **Basic auth** - The environments whose HTTP Basic auth prompt rBrowser answers with the credentials stored for them. | A list | `[]` | Project, Local | protected | `rbrowser://settings/basicAuth.environments` |
 
 ### Sessions
 
@@ -96,6 +113,17 @@ window's order. The key is the name in the config files and the name the MCP too
 | --- | --- | --- | --- | --- | --- | --- |
 | `bookmarks` | **Bookmarks** - Pages the team checks often. A path is put after the URL of the current environment; a URL stays the same. config.local.json adds your own by id. Each may have a group and a shortcut. | A list | - | Project, Local | - | `rbrowser://settings/bookmarks` |
 | `bookmarks.followEnvironment` | **New bookmarks follow the environment** - A new bookmark of a page that lies under one of the project's environments stores only the path (/shop/cart?x=1#top), so it opens on whichever environment is in effect. A page of a foreign host stays a whole URL. Off, every new bookmark is a whole URL. | On or off | `true` | User | - | `rbrowser://settings/bookmarks.followEnvironment` |
+
+### Todo
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `todo.files` | **Todo files** - Which .todo files of the project are shown, as globs. | A list | `["**/*.todo"]` | User, Project | plugin `todo` | `rbrowser://settings/todo.files` |
+| `todo.exclude` | **Folders left out** - Folders never searched for todo files, by name. | A list | `["node_modules", ".git", "target", "dist", "build", "out", ".next", ".nuxt", ".output", ".svelte-kit", "vendor", ".venv", "__pycache__"]` | User, Project | plugin `todo` | `rbrowser://settings/todo.exclude` |
+| `todo.timestampFormat` | **Time stamp** - The time a checked or cancelled todo gets, as Todo+ writes it. | `"todoPlus"`, `"fullYear"`, `"date"`, `"fullDate"` | `"todoPlus"` | User, Project | plugin `todo` | `rbrowser://settings/todo.timestampFormat` |
+| `todo.hideDone` | **Hide finished todos** - Hides done and cancelled todos outside the archive. | On or off | `false` | User | plugin `todo` | `rbrowser://settings/todo.hideDone` |
+| `todo.hideArchive` | **Hide the archive** - Hides the Archive project of every file. | On or off | `false` | User | plugin `todo` | `rbrowser://settings/todo.hideArchive` |
+| `todo.refreshSeconds` | **Read again every** - How often the panel reads the files again, in seconds; 0 only on request. | A whole number from 0 to 300 | `5` | User | plugin `todo` | `rbrowser://settings/todo.refreshSeconds` |
 
 ## Breakpoints & Devices
 
@@ -122,7 +150,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `analyzer.mergeTolerancePx` | **Merge tolerance** - Boundaries closer than this many px count as one. | A whole number, at least 0 | `8` | Project, Local | - | `rbrowser://settings/analyzer.mergeTolerancePx` |
 | `analyzer.static` | **Scan project files** - Also read breakpoints from Tailwind, Bootstrap and SCSS sources. | On or off | `true` | Project, Local | - | `rbrowser://settings/analyzer.static` |
 | `analyzer.checkOnOpen` | **Check when opening** - Look for new breakpoints when the project opens; nothing is written without you. | On or off | `false` | Project, Local | - | `rbrowser://settings/analyzer.checkOnOpen` |
-| `analyzer.staticGlobs` | **Project files to scan** - The project files read for Tailwind, Bootstrap, SCSS and Less breakpoints, as globs relative to the project (node_modules and dot folders are never read). | A list | `["**/tailwind.config.{js,cjs,mjs,ts}", "**/*.{css,scss,less}"]` | Project, Local | - | `rbrowser://settings/analyzer.staticGlobs` |
+| `analyzer.staticGlobs` | **Project files to scan** - The project files read for Tailwind, Bootstrap, SCSS and Less breakpoints, as globs relative to the project (node_modules and dot folders are never read). | A list | `["**/tailwind.config.{js,cjs,mjs,ts}", "**/{uno,unocss}.config.{js,cjs,mjs,ts}", "**/*.{css,scss,less}"]` | Project, Local | - | `rbrowser://settings/analyzer.staticGlobs` |
 
 ## Layout
 
@@ -142,14 +170,19 @@ window's order. The key is the name in the config files and the name the MCP too
 | `performance.throttleHidden` | **Throttle hidden views** - A view with no area on screen stops painting and runs its timers slowly. It still follows navigation and scrolling, and shows the leader's current page and scroll position when it is visible again. Off, hidden views keep rendering. | On or off | `true` | User | - | `rbrowser://settings/performance.throttleHidden` |
 | `performance.inactiveFps` | **Frame budget of inactive views** - Visible views that are not the active one run their pages slowed to about this many frames per second of work (CPU throttling, 60 divided by the value). 0 or 60 leaves them at full speed. Sync still reaches them, a little later. | A whole number from 0 to 60 | `0` | User | - | `rbrowser://settings/performance.inactiveFps` |
 | `ui.pageContextMenu` | **rBrowser entries in the page's context menu** - The page's context menu offers rBrowser's entries below Chromium's: Inspect element, DevTools, Screenshot, Video, Checks and Panels for the clicked view. Off leaves Chromium's menu and "Do not sync the next click"; the commands and their shortcuts stay. | On or off | `true` | User | - | `rbrowser://settings/ui.pageContextMenu` |
-| `ui.pageContextMenuEmulation` | **Emulation in the page's context menu** - Offer the toolbar's emulation switches for the clicked view in the page's context menu - colour scheme, reduced motion, offline, location, time zone, reset - and Analyze breakpoints beside them. | On or off | `true` | User | - | `rbrowser://settings/ui.pageContextMenuEmulation` |
+| `ui.pageContextMenuEmulation` | **Emulation in the page's context menu** - Offer the toolbar's emulation switches for the clicked view in the page's context menu - colour scheme, reduced motion, offline, location, time zone, reset. | On or off | `true` | User | - | `rbrowser://settings/ui.pageContextMenuEmulation` |
 | `ui.viewContextMenu` | **View menus** - The menus of the views: on a view's label strip (a click on the active view's, a right-click on any view's, in every layout) Remove view, Set as active, Size, Engine and Pop out; on the free canvas, an empty cell or the toolbar's + the hidden breakpoints to add. Off leaves the strips and the canvas as before; the + button, the shortcuts, the palette and MCP stay. | On or off | `true` | User | - | `rbrowser://settings/ui.viewContextMenu` |
 | `ui.viewFooter.visible` | **Breakpoint bar under every view** - A strip in the breakpoint's colour under every view, in every layout and in a view's own window: by default the widths the page's step holds for and the page's class for them. The view gives it 18 px of its height, never more than half of it. | On or off | `true` | User | - | `rbrowser://settings/ui.viewFooter.visible` |
-| `ui.viewFooter.fields` | **Breakpoint bar fields** - What the breakpoint bar names, always in this order: breakpoint (its id), range (from which width to which the page's step holds; the breakpoint's range until the page was read), size (width, height and pixel ratio of the view), queries (the step's ends as min-width and max-width) and framework (the page's class for the width, when the analysis recognised one). Range and framework by default. | A list | `["range", "framework"]` | User | - | `rbrowser://settings/ui.viewFooter.fields` |
+| `ui.viewFooter.fields` | **Breakpoint bar fields** - What the breakpoint bar names, always in this order: Breakpoint (its id), Width range (from which width to which the page's step holds; the breakpoint's range until the page was read), Size (width, height and pixel ratio of the view), Media queries (the step's ends as min-width and max-width) and Framework name (the page's class for the width, when the analysis recognised one). Width range and Framework name by default. | A list | `["range", "framework"]` | User | - | `rbrowser://settings/ui.viewFooter.fields` |
 | `ui.viewFooter.analyze` | **Read the page's media queries for the breakpoint bar** - Reads the media queries of the page a view shows from the loaded page itself, after every load, so the breakpoint bar names the page's own min-width and max-width queries. Nothing is requested a second time. Off, the breakpoint bar names the ends of the breakpoint's range, or what Analyze Breakpoints found. | On or off | `true` | User | - | `rbrowser://settings/ui.viewFooter.analyze` |
 | `ui.newViewSize.devices` | **Devices in the New size list** - The New size list (Ctrl+Shift+Space, V, *; New size… in the add menus) offers the device presets below the sizes: the built-in ones and your own, each with its size and pixel ratio. Off leaves the sizes and Custom…. | On or off | `true` | User | - | `rbrowser://settings/ui.newViewSize.devices` |
-| `ui.viewFooter.wrap` | **Breakpoint bar in a narrow view** - What the breakpoint bar does in a view too narrow for its text: auto breaks it into a second line between two fields, and the view gives the breakpoint bar the height of two lines; never keeps one line that ends in an ellipsis. What still does not fit is in the tooltip. | See the schema | `"auto"` | User | - | `rbrowser://settings/ui.viewFooter.wrap` |
-| `ui.viewFooter.align` | **Breakpoint bar text alignment** - Where the breakpoint bar's text stands: center puts it in the middle of the strip, every line; start at the strip's left edge. | See the schema | `"center"` | User | - | `rbrowser://settings/ui.viewFooter.align` |
+| `ui.viewFooter.wrap` | **Breakpoint bar in a narrow view** - What the breakpoint bar does in a view too narrow for its text: Auto breaks it into a second line between two fields, and the view gives the breakpoint bar the height of two lines; Never keeps one line that ends in an ellipsis. What still does not fit is in the tooltip. | See the schema | `"auto"` | User | - | `rbrowser://settings/ui.viewFooter.wrap` |
+| `ui.viewFooter.align` | **Breakpoint bar text alignment** - Where the breakpoint bar's text stands: Centre puts it in the middle of the strip, every line; Start at the strip's left edge. | See the schema | `"center"` | User | - | `rbrowser://settings/ui.viewFooter.align` |
+| `ui.viewFooter.vitals` | **Vitals bar under every view** - A bar under every view, below the breakpoint bar, in every layout and in a view's own window: the view's Core Web Vitals - LCP, CLS and INP - each with the shape of its rating (circle good, square needs improvement, triangle poor), and a warning when the view uses much CPU or memory. The view gives it 18 px of its height. | On or off | `true` | User | - | `rbrowser://settings/ui.viewFooter.vitals` |
+| `ui.viewFooter.lighthouse` | **Lighthouse bar under every view** - A bar under every view, below the vitals bar, in every layout and in a view's own window: the four Lighthouse scores - Performance, Accessibility, Best Practices and SEO - of the newest Lighthouse run of the page the view shows at its breakpoint, each in Lighthouse's colour with the shape of its rating (circle 90-100, square 50-89, triangle 0-49). A view without such a run has no bar. The view gives it 18 px of its height. | On or off | `true` | User | - | `rbrowser://settings/ui.viewFooter.lighthouse` |
+| `ui.cellLabel.engineStatus` | **Engine window state in the engine badge** - The engine badge of a Firefox or WebKit view says how its engine's window stands - starting, in its cell, engine stopped, window closed - with the reason in the tooltip. The badge's menu restarts a stopped engine, opens a closed window again or brings a window of its own to the front. | On or off | `true` | User | - | `rbrowser://settings/ui.cellLabel.engineStatus` |
+| `ui.cellLabel.address` | **Address in the label strip** - When a view's label strip shows its address: "When it differs from the active view", "Always" for every view, or "Off" for none. The toolbar's address bar shows the active view's. | See the schema | `"differs"` | User | - | `rbrowser://settings/ui.cellLabel.address` |
+| `ui.cellLabel.addressEditable` | **Address field for a decoupled view** - A click on the address in the label strip of a view with its own navigation opens an address field there; Enter opens the address in that view only, Escape cancels. | On or off | `true` | User | - | `rbrowser://settings/ui.cellLabel.addressEditable` |
 
 ### Zoom
 
@@ -192,6 +225,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `ui.statusBar.infoTimeoutSec` | **Info stays for** - Seconds an info or success message stays in the status bar (0 to 600); 0 keeps it until the next message. Warnings and errors stay until you close them. | A whole number from 0 to 600 | `6` | User | - | `rbrowser://settings/ui.statusBar.infoTimeoutSec` |
 | `ui.statusBar.historySize` | **Messages kept** - How many messages the history keeps (10 to 1000); the oldest go first. | A whole number from 10 to 1000 | `200` | User | - | `rbrowser://settings/ui.statusBar.historySize` |
 | `ui.statusBar.canvasZoom` | **Canvas zoom in the status bar** - While the canvas layout is shown, the right of the status bar shows the canvas zoom: the active view's page zoom, a slider, minus and plus buttons and the presets. | On or off | `true` | User | - | `rbrowser://settings/ui.statusBar.canvasZoom` |
+| `ui.notifications.errorToast` | **Show errors at the top** - An error of an action you started shows at the top of the window as well, with its buttons. | On or off | `true` | User | - | `rbrowser://settings/ui.notifications.errorToast` |
 
 ### Pop-out
 
@@ -229,7 +263,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `sync.keyboard` | **Sync keyboard** - Key presses are replayed in the other views. | On or off | `true` | Project, Local | - | `rbrowser://settings/sync.keyboard` |
 | `sync.hover` | **Sync hover** - Hovering is replayed in the other views. | On or off | `true` | Project, Local | - | `rbrowser://settings/sync.hover` |
 | `sync.hoverThrottleMs` | **Hover throttle** - The least time between two hover events the active view reports, in milliseconds. Higher values send fewer hover moves to the other views. | A whole number from 0 to 2000 | `100` | Project, Local | - | `rbrowser://settings/sync.hoverThrottleMs` |
-| `sync.desyncTimeoutMs` | **Desync timeout** - How long a view may take to replay a click, input or key press before it shows the desync badge, in milliseconds. | A whole number from 100 to 5000 | `750` | Project, Local | - | `rbrowser://settings/sync.desyncTimeoutMs` |
+| `sync.desyncTimeoutMs` | **Desync timeout** - How long a view may take to replay a click, input or key press before the toolbar's Desynced (n) button counts it, in milliseconds. | A whole number from 100 to 5000 | `750` | Project, Local | - | `rbrowser://settings/sync.desyncTimeoutMs` |
 | `sync.contextMenu` | **Sync right clicks** - Right clicks are replayed in the other views, so a page's own context menu opens there too. Off by default, because the browser's menu would open in every view at once. | On or off | `false` | Project, Local | - | `rbrowser://settings/sync.contextMenu` |
 | `sync.forms` | **Sync form controls** - A choice in a select, radio button, checkbox, slider, colour or date field reaches the other views as the same state, so the page's handlers see the change there too. File inputs are never synced; password values are synced but never logged. | On or off | `true` | Project, Local | - | `rbrowser://settings/sync.forms` |
 | `sync.focus` | **Sync focus** - The field focused in the active view gets the focus in the other views too, without scrolling them. Off by default. | On or off | `false` | Project, Local | - | `rbrowser://settings/sync.focus` |
@@ -280,7 +314,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `emulation.colorScheme` | **Colour scheme** - prefers-color-scheme: light or dark. | See the schema | - | Project, Local | - | `rbrowser://settings/emulation.colorScheme` |
 | `emulation.reducedMotion` | **Reduced motion** - prefers-reduced-motion: reduce. | On or off | - | Project, Local | - | `rbrowser://settings/emulation.reducedMotion` |
 | `emulation.media` | **Further media features** - Reduced data and transparency, forced colours, contrast, colour gamut and the print media type. | An object | - | Project, Local | - | `rbrowser://settings/emulation.media` |
-| `emulation.paper` | **Paper** - The paper of a print view: A4 is 794 px wide, Letter 816 px (at 96 dpi). It sizes a breakpoint that leaves its width or height out. | See the schema | - | Project, Local | - | `rbrowser://settings/emulation.paper` |
+| `emulation.paper` | **Paper** - The paper of a print view: A4 is 794 px wide, US Letter 816 px (at 96 dpi). It sizes a breakpoint that leaves its width or height out. | See the schema | - | Project, Local | - | `rbrowser://settings/emulation.paper` |
 
 ### Network throttling
 
@@ -300,6 +334,25 @@ window's order. The key is the name in the config files and the name the MCP too
 | `emulation.geolocationPresets` | **Location presets** - Your own locations (id, label, latitude, longitude, accuracy), offered beside Berlin, New York, Tokyo and Sydney. One with a built-in id replaces it. | A list | `[]` | User | - | `rbrowser://settings/emulation.geolocationPresets` |
 | `emulation.defaultTimezone` | **Time zone of the shortcut** - The IANA time zone the time zone shortcut sets on a view that has none. | Text | `"America/New_York"` | User | - | `rbrowser://settings/emulation.defaultTimezone` |
 | `emulation.defaultCpuThrottling` | **CPU throttling of the shortcut** - The factor the CPU shortcut sets on a view that has no throttling. | A number from 1.0 to 100.0 | `4.0` | User | - | `rbrowser://settings/emulation.defaultCpuThrottling` |
+
+### Text direction and pseudo-localisation
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `emulation.dir` | **Text direction** - The dir every page gets on <html>: ltr, rtl or auto. Empty keeps the page's. | See the schema | - | Project, Local | - | `rbrowser://settings/emulation.dir` |
+| `emulation.lang` | **Page language** - The lang every page gets on <html> (BCP 47), such as ar or de-DE. Empty keeps the page's. | Text | - | Project, Local | - | `rbrowser://settings/emulation.lang` |
+| `emulation.pseudoLocale.factor` | **Length factor** - How much longer a pseudo-localised text gets: 1.4 is 40 % longer. | A number from 1.0 to 3.0 | `1.4` | User | - | `rbrowser://settings/emulation.pseudoLocale.factor` |
+| `emulation.pseudoLocale.accents` | **Accented letters** - Pseudo-localised texts swap their letters for accented ones. | On or off | `true` | User | - | `rbrowser://settings/emulation.pseudoLocale.accents` |
+| `emulation.pseudoLocale.rtl` | **Right to left** - Pseudo-localised texts also run right to left. | On or off | `false` | User | - | `rbrowser://settings/emulation.pseudoLocale.rtl` |
+
+### Clock and animations
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `emulation.clock.default` | **Clock of the shortcut** - The date and time the clock shortcut sets in every view; empty for the moment it is pressed. | Text | `""` | User | - | `rbrowser://settings/emulation.clock.default` |
+| `emulation.clock.speed` | **Clock speed** - How fast the shortcut's clock runs: 0 holds it fixed, 1 is real time. | A number from 0.0 to 100.0 | `0.0` | User | - | `rbrowser://settings/emulation.clock.speed` |
+| `emulation.animationRates` | **Animation rates of the shortcut** - The animation rates the animations shortcut steps through in every view: 0 stops them, 1 is normal. | A list | `[0.0, 0.1, 0.25, 1.0]` | User | - | `rbrowser://settings/emulation.animationRates` |
+| `emulation.animationStepMs` | **Animation step** - How far one step moves stopped animations on, in milliseconds. | A whole number from 1 to 10000 | `100` | User | - | `rbrowser://settings/emulation.animationStepMs` |
 
 ## Engines
 
@@ -331,6 +384,29 @@ window's order. The key is the name in the config files and the name the MCP too
 | `engines.playwrightBrowsersPath` | **Playwright browsers folder** - The folder WebKit is downloaded to. Empty: %LOCALAPPDATA%\rBrowser\ms-playwright. | Text | - | User | protected | `rbrowser://settings/engines.playwrightBrowsersPath` |
 | `engines.webkit.enabled` | **WebKit windows** - Breakpoints on WebKit open in a WebKit window - Playwright's WebKit build, not Safari. Off, Chromium shows them. | On or off | `true` | User | - | `rbrowser://settings/engines.webkit.enabled` |
 | `engines.webkit.syncSource` | **Sync from WebKit windows** - Clicks, keys and scrolling in a WebKit window are synced to the other views while it is the active view. Off, WebKit windows only follow. | On or off | `true` | User | - | `rbrowser://settings/engines.webkit.syncSource` |
+
+### Android devices
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `engines.android.enabled` | **Android devices** - An Android device on USB can be added as a view: Chrome on the device over ADB, its DevTools port forwarded to 127.0.0.1 only. Off by default. | On or off | `false` | User | protected | `rbrowser://settings/engines.android.enabled` |
+| `engines.android.adbPath` | **adb path** - The adb executable. Empty: rBrowser finds it on PATH, in ANDROID_HOME, ANDROID_SDK_ROOT or the usual SDK folders, then uses the Platform Tools it downloaded after you agreed. | Text | - | User | protected | `rbrowser://settings/engines.android.adbPath` |
+| `engines.android.reverseLocalhost` | **Reach localhost from the device** - An Android view that loads localhost, 127.0.0.1 or [::1] reaches that port of this computer while the view runs. Other apps on the device can reach that one port too while it stands. | On or off | `true` | User | protected | `rbrowser://settings/engines.android.reverseLocalhost` |
+
+### Safari (macOS)
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `engines.safari.enabled` | **Safari windows** - Breakpoints on Safari open in a Safari window on macOS - the installed Safari, driven by safaridriver. Off, Chromium shows them. | On or off | `true` | User | - | `rbrowser://settings/engines.safari.enabled` |
+| `engines.safari.technologyPreview` | **Safari Technology Preview** - Safari Technology Preview instead of Safari, when it is installed. | On or off | `false` | User | - | `rbrowser://settings/engines.safari.technologyPreview` |
+
+### iOS (macOS)
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `engines.ios.mode` | **Run iOS views on** - Where iOS views run: the iOS Simulator when Xcode is installed, else a connected iPhone or iPad; or only one of the two. | `"auto"`, `"simulator"`, `"device"` | `"auto"` | User | - | `rbrowser://settings/engines.ios.mode` |
+| `engines.ios.defaultSimulator` | **Default simulator** - The simulator model an iOS breakpoint without its own device runs on, as Xcode names it. | Text | `"iPhone 16"` | User | - | `rbrowser://settings/engines.ios.defaultSimulator` |
+| `engines.ios.bootTimeoutSec` | **Simulator boot timeout** - How long a simulator may take to boot, in seconds. | A whole number from 10 to 600 | `120` | User | - | `rbrowser://settings/engines.ios.bootTimeoutSec` |
 
 ### Node runtime
 
@@ -375,7 +451,7 @@ window's order. The key is the name in the config files and the name the MCP too
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `console.levels` | **Levels shown** - The levels the console panel shows when it opens: error, warning, info, log, debug and network. | A list | `["error", "warning", "info", "log", "network"]` | User | plugin `console` | `rbrowser://settings/console.levels` |
+| `console.levels` | **Levels shown** - The levels the console panel shows when it opens: Errors, Warnings, Info, Logs, Debug and Network. | A list | `["error", "warning", "info", "log", "network"]` | User | plugin `console` | `rbrowser://settings/console.levels` |
 | `console.bufferSize` | **Messages kept per view** - How many messages the console keeps per view; older ones drop out. | A whole number from 100 to 10000 | `1000` | User | plugin `console` | `rbrowser://settings/console.bufferSize` |
 | `console.clearOnNavigate` | **Clear on navigation** - A view's messages from before its last navigation leave the console. | On or off | `true` | User | plugin `console` | `rbrowser://settings/console.clearOnNavigate` |
 | `console.networkLevel` | **Network requests** - Which fetch and XHR requests appear at the level Network: none, the failed ones (an error status or no answer) or all of them. | `"off"`, `"errors"`, `"all"` | `"errors"` | User | plugin `console` | `rbrowser://settings/console.networkLevel` |
@@ -404,6 +480,15 @@ window's order. The key is the name in the config files and the name the MCP too
 | `overlays.tabOrder.showLines` | **Tab order lines** - Joins the numbered tab stops with lines in their order; a jump against the reading order is orange. | On or off | `true` | User, Project | plugin `overlays` | `rbrowser://settings/overlays.tabOrder.showLines` |
 | `overlays.tabOrder.live` | **Tab order live mode** - Pressing Tab in one view rings the same element in every view, without moving the focus there. | On or off | `true` | User, Project | plugin `overlays` | `rbrowser://settings/overlays.tabOrder.live` |
 | `overlays.tabOrder.includeIframes` | **Tab order includes iframes** - Walks into same-origin iframes; off, every iframe is one stop (a cross-origin iframe always is). | On or off | `true` | User, Project | plugin `overlays` | `rbrowser://settings/overlays.tabOrder.includeIframes` |
+| `overlays.tabOrder.readingOrder` | **Tab order reading arrows** - Draws the reading order (the source order) as dashed arrows beside or instead of the tab order lines, and frames each element shown out of its place. | `"off"`, `"beside"`, `"instead"` | `"off"` | User, Project | plugin `overlays` | `rbrowser://settings/overlays.tabOrder.readingOrder` |
+| `overlays.tabOrder.readingTolerancePx` | **Reading order tolerance (px)** - Neighbouring elements overlapping by up to this many CSS px still count as one before the other (0 to 50). | A whole number from 0 to 50 | `4` | User, Project | plugin `overlays` | `rbrowser://settings/overlays.tabOrder.readingTolerancePx` |
+
+### Container queries
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `container-queries.overlay.labels` | **Container labels** - Shows each container's name, size and matching conditions beside its frame. | On or off | `true` | User, Project | plugin `container-queries` | `rbrowser://settings/container-queries.overlay.labels` |
+| `container-queries.overlay.color` | **Container frame colour** - The colour of the container frames, labels and drag handles. | Text | `"#0d9488"` | User | plugin `container-queries` | `rbrowser://settings/container-queries.overlay.color` |
 
 ### Simulators
 
@@ -434,16 +519,22 @@ window's order. The key is the name in the config files and the name the MCP too
 | `rulers-guides.columns` | **Column overlay per breakpoint** - A setup per breakpoint id - columns, gutter, margin, maxWidth, align, or a template (bootstrap, tailwind) - and * for every other breakpoint. | An object | `{"*": {"preset": "bootstrap"}}` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.columns` |
 | `rulers-guides.baseline.lineHeight` | **Baseline grid: line height (px)** - The distance of the baseline grid's lines in CSS px (2 to 1000). | A number from 2 to 1000 | `8` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.baseline.lineHeight` |
 | `rulers-guides.baseline.offset` | **Baseline grid: offset (px)** - Where the baseline grid's first line lies, in CSS px from the top of the page. | A number from 0 to 100000 | `0` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.baseline.offset` |
+| `rulers-guides.colors.ruler` | **Colour: ruler bar** - The background of the rulers at the top and left edge, with its opacity (#rrggbb or #rrggbbaa). | Text | `"#f6f7f9f0"` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.colors.ruler` |
+| `rulers-guides.colors.ticks` | **Colour: ruler ticks and numbers** - The ruler's ticks and numbers, with their opacity. | Text | `"#4a4f5c"` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.colors.ticks` |
+| `rulers-guides.colors.guide` | **Colour: guides** - The guides and their handles in the rulers, with their opacity. | Text | `"#00a2ff"` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.colors.guide` |
+| `rulers-guides.colors.columnFill` | **Colour: columns** - The fill of the column overlay's columns, with its opacity; keep it see-through. | Text | `"#ff40811f"` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.colors.columnFill` |
+| `rulers-guides.colors.columnEdge` | **Colour: column edges** - A line at the left and right edge of every column, with its opacity; fully transparent draws none. | Text | `"#ff408100"` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.colors.columnEdge` |
+| `rulers-guides.colors.baseline` | **Colour: baseline grid** - The lines of the baseline grid, with their opacity. | Text | `"#00a2ff59"` | User, Project, Local | plugin `rulers-guides` | `rbrowser://settings/rulers-guides.colors.baseline` |
 
 ### Web Vitals & resources
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `vitals.enabled` | **Show Web Vitals** - Measure LCP, CLS, INP, FCP and TTFB in every view and show them as badges in its label. | On or off | `true` | User | - | `rbrowser://settings/vitals.enabled` |
+| `vitals.enabled` | **Show Web Vitals** - Measure LCP, CLS, INP, FCP and TTFB in every view and show them in its vitals bar. | On or off | `true` | User | - | `rbrowser://settings/vitals.enabled` |
 | `vitals.thresholds` | **Rating thresholds** - The good and poor limit per metric (ms; CLS without unit). Up to good is good, above poor is poor. Default: the thresholds of web.dev. | An object | `{"lcp": {"good": 2500.0, "poor": 4000.0}, "cls": {"good": 0.1, "poor": 0.25}, "inp": {"good": 200.0, "poor": 500.0}, "fcp": {"good": 1800.0, "poor": 3000.0}, "ttfb": {"good": 800.0, "poor": 1800.0}}` | User | - | `rbrowser://settings/vitals.thresholds` |
 | `resources.enabled` | **Show resources** - Read each Chromium view's CPU share and JS memory every two seconds and show them in its label. | On or off | `true` | User | - | `rbrowser://settings/resources.enabled` |
-| `resources.ramWarnMb` | **Memory warning (MB)** - A view whose JS memory is above this many MB is marked in its label and logged. | A whole number from 16 to 65536 | `500` | User | - | `rbrowser://settings/resources.ramWarnMb` |
-| `resources.cpuWarnPercent` | **CPU warning (%)** - A view whose main thread is busier than this share for five seconds is marked in its label and logged. | A whole number from 1 to 100 | `50` | User | - | `rbrowser://settings/resources.cpuWarnPercent` |
+| `resources.ramWarnMb` | **Memory warning** - A view whose JS memory is above this many MB is marked in its label and logged. | A whole number from 16 to 65536 | `500` | User | - | `rbrowser://settings/resources.ramWarnMb` |
+| `resources.cpuWarnPercent` | **CPU warning** - A view whose main thread is busier than this share for five seconds is marked in its label and logged. | A whole number from 1 to 100 | `50` | User | - | `rbrowser://settings/resources.cpuWarnPercent` |
 
 ### Outline
 
@@ -453,6 +544,9 @@ window's order. The key is the name in the config files and the name the MCP too
 | `outline.linkCheck.enabled` | **Check links** - Request the links of the current page to find broken ones. | On or off | `true` | Project, Local, User | plugin `outline` | `rbrowser://settings/outline.linkCheck.enabled` |
 | `outline.linkCheck.rps` | **Link requests a second** - At most this many link requests a second (1 to 4). | A whole number from 1 to 4 | `2` | Project, Local, User | plugin `outline` | `rbrowser://settings/outline.linkCheck.rps` |
 | `outline.linkCheck.timeoutMs` | **Link check time limit** - No further link is requested once one check has run this long, in milliseconds. | A whole number from 1000 to 120000 | `30000` | Project, Local, User | plugin `outline` | `rbrowser://settings/outline.linkCheck.timeoutMs` |
+| `outline.headingMaxLength` | **Longest heading** - A heading longer than this many characters is a finding (20 to 1000). | A whole number from 20 to 1000 | `120` | Project, Local, User | plugin `outline` | `rbrowser://settings/outline.headingMaxLength` |
+| `outline.diff.elements` | **Compare across breakpoints** - The elements compared across the breakpoints: shown in one view but missing or hidden in another. | A list | `["interactive", "headings", "landmarks"]` | Project, Local, User | plugin `outline` | `rbrowser://settings/outline.diff.elements` |
+| `outline.readingOrder.tolerancePx` | **Reading order tolerance** - Boxes overlapping by up to this many CSS px still count as one before the other in the reading order (0 to 50). | A whole number from 0 to 50 | `4` | Project, Local, User | plugin `outline` | `rbrowser://settings/outline.readingOrder.tolerancePx` |
 
 ### Snippets
 
@@ -490,7 +584,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `image-overlay.opacity` | **Opacity (%)** - How opaque the design is over the page, 0 to 100. | A whole number from 0 to 100 | `50` | User, Project, Local | plugin `image-overlay` | `rbrowser://settings/image-overlay.opacity` |
 | `image-overlay.blend` | **Blend mode** - How the design mixes with the page: normal, or difference (identical pixels turn black), multiply, screen, overlay, exclusion. | `"normal"`, `"difference"`, `"multiply"`, `"screen"`, `"overlay"`, `"exclusion"` | `"normal"` | User, Project, Local | plugin `image-overlay` | `rbrowser://settings/image-overlay.blend` |
 | `image-overlay.invert` | **Invert the design** - Shows the design's colours inverted. | On or off | `false` | User, Project, Local | plugin `image-overlay` | `rbrowser://settings/image-overlay.invert` |
-| `image-overlay.anchor` | **Position** - document: the design is pinned to the page and scrolls with it. viewport: it stays fixed in the view. | `"document"`, `"viewport"` | `"document"` | User, Project, Local | plugin `image-overlay` | `rbrowser://settings/image-overlay.anchor` |
+| `image-overlay.anchor` | **Position** - Pinned to the page: the design scrolls with the page. Fixed in the view: it stays in place in the view. | `"document"`, `"viewport"` | `"document"` | User, Project, Local | plugin `image-overlay` | `rbrowser://settings/image-overlay.anchor` |
 | `image-overlay.autoScaleDpr` | **Scale @2x and @3x exports** - Shows an export named name@2x.png or name@3x.png at its CSS size (the image's pixels over the scale), and prefers the export matching a view's pixel ratio. Off: every design shows at one image pixel per CSS px. | On or off | `true` | User, Project, Local | plugin `image-overlay` | `rbrowser://settings/image-overlay.autoScaleDpr` |
 
 ### Colour picker & measuring
@@ -510,10 +604,21 @@ window's order. The key is the name in the config files and the name the MCP too
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
 | `form-autofill.profiles` | **Profiles** - Test users with fixed values, each a name and its values by field kind (email, givenName, familyName, name, username, street, postalCode, city, region, country, phone, organization, url, birthday, ...), field name or field id. A profile replaces the generated value of the fields it names in a valid fill; password fields always get a generated password. | A list | `[]` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.profiles` |
-| `form-autofill.activeProfile` | **Profile used** - The profile a fill uses when it names none; empty fills generated values only. | Text | `""` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.activeProfile` |
+| `form-autofill.activeProfile` | **Profile used** - The profile a fill uses when it names none - a settings profile, else a preset taken from a form; empty fills generated values only. | Text | `""` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.activeProfile` |
 | `form-autofill.invalidStrategy` | **Invalid values** - How an invalid fill breaks the fields: mixed (per field one violation the browser checks), empty (required fields left empty), format (an address without @, a value outside the pattern), bounds (just outside min, max or step), length (one character over maxlength or under minlength; browsers flag it only for typed edits) or chars (special characters, emoji and a very long word). A field the strategy does not apply to gets a valid value. | `"mixed"`, `"empty"`, `"format"`, `"bounds"`, `"length"`, `"chars"` | `"mixed"` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.invalidStrategy` |
 | `form-autofill.seed` | **Seed** - The seed of the generated values: the same seed fills the same values. 0 takes a new seed for every fill; the panel and autofill_fill name the seed used. | A whole number from 0 to 4294967295 | `0` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.seed` |
 | `form-autofill.skipHidden` | **Skip hidden fields** - Leaves fields alone that the view does not show (display: none, hidden), so each breakpoint fills what it shows. | On or off | `true` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.skipHidden` |
+| `form-autofill.captureHiddenInputs` | **Take hidden inputs** - Takes the values of hidden inputs (type=hidden) into a preset taken from a form, and lets a fill set them from a profile or preset. Off leaves them out of both. A hidden input whose name looks like a token or secret is never taken. | On or off | `false` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.captureHiddenInputs` |
+| `form-autofill.settleMilliseconds` | **Wait after a choice (ms)** - How long the page must stay unchanged after a fill sets a select, radio button or checkbox before it goes on, so fields the choice shows or enables are there; each wait ends after 3 seconds at the latest. 0 waits for nothing. | A whole number from 0 to 2000 | `300` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.settleMilliseconds` |
+| `form-autofill.maxPasses` | **Passes for new fields** - How often a fill reads the form again and fills the fields that appeared or became enabled, such as the fields a select shows. A later pass sets only empty fields and never one it set before. | A whole number from 1 to 5 | `3` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.maxPasses` |
+| `form-autofill.fillBudgetSeconds` | **Time for one fill (s)** - The most seconds one fill takes in all, every view and pass together. Past it no further pass and no further view starts, and the answer says the fill ran out of time. | A whole number from 5 to 300 | `30` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.fillBudgetSeconds` |
+| `form-autofill.tickConsent` | **Tick consent boxes** - Ticks the checkboxes a valid fill finds asking for consent - privacy, terms, GDPR - even when the page does not mark them required, since a page often enables its submit button only then. A newsletter or marketing box is never one of them and stays left to the seed. Off leaves consent boxes to the seed too; required boxes are always ticked. | On or off | `true` | User, Project, Local | plugin `form-autofill` | `rbrowser://settings/form-autofill.tickConsent` |
+
+### Live CSS
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `live-css.applyOnNavigate` | **Apply after a navigation** - A new document in a view - a navigation or a reload - gets the Live CSS draft at once. Off: it starts without it until you change the draft or switch it on again. | On or off | `true` | User, Project | plugin `live-css` | `rbrowser://settings/live-css.applyOnNavigate` |
 
 ## Reload & Files
 
@@ -603,6 +708,41 @@ window's order. The key is the name in the config files and the name the MCP too
 | --- | --- | --- | --- | --- | --- | --- |
 | `network-panel.cacheDisabled` | **Cache off at start** - Whether the browser cache is off in every Chromium view when a session starts; Ctrl+Shift+Space R N switches it for the session. | On or off | `false` | User | plugin `network-panel` | `rbrowser://settings/network-panel.cacheDisabled` |
 
+### API client
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `api-client.allowedHosts` | **Allowed hosts** - The hosts this project sends requests to, each allowed by you at its first send; kept on this machine only. Remove one to be asked again. Not writable over MCP. | A list | `[]` | Local | local only, protected, plugin `api-client` | `rbrowser://settings/api-client.allowedHosts` |
+| `api-client.secrets` | **Private values** - Private values of the API environments - tokens, passwords - by environment ($shared for all), kept on this machine only and masked wherever they could show. Not writable over MCP. | An object | `{}` | Local | local only, protected, plugin `api-client` | `rbrowser://settings/api-client.secrets` |
+| `api-client.historySize` | **Recent sends** - How many recent sends the panel keeps (0 to 500, 0 keeps none), in .rbrowser/out/api-client. | A whole number from 0 to 500 | `50` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.historySize` |
+| `api-client.maxResponseBytes` | **Largest answer** - The largest answer body read, in bytes (1 KiB to 2 MiB); a larger one is cut and marked. | A whole number from 1024 to 2097152 | `1048576` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.maxResponseBytes` |
+| `api-client.benchRepeats` | **Benchmark repeats** - How often a benchmark sends the request in each environment (1 to 100). | A whole number from 1 to 100 | `10` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.benchRepeats` |
+| `api-client.benchConcurrency` | **Benchmark sends at once** - How many sends of a benchmark run at the same time (1 to 4). | A whole number from 1 to 4 | `1` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.benchConcurrency` |
+| `api-client.codeShell` | **Shell for copied commands** - The shell curl and HTTPie commands are written for: PowerShell, the Windows command prompt, or a POSIX shell. | `"powershell"`, `"cmd"`, `"posix"` | `"powershell"` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.codeShell` |
+| `api-client.codeVariables` | **Variables in copied code** - Plain values of the environment put in and secrets read from environment variables, or every variable kept as the request's file writes it. | `"environment"`, `"template"` | `"environment"` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.codeVariables` |
+| `api-client.importEnvironments` | **Import environments** - Whether an import adds a collection's environments and variables to .rbrowser/api/http-client.env.json, which is checked in; its secrets are placeholders either way. | On or off | `true` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.importEnvironments` |
+| `api-client.captureSecrets` | **Secrets of captured requests** - What becomes of the cookies, tokens and keys of a request taken from the network panel: they are always variables in the saved file; their values go to the private values or nowhere. | `"private"`, `"drop"` | `"private"` | User, Project, Local | plugin `api-client` | `rbrowser://settings/api-client.captureSecrets` |
+
+### Endpoints
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `network-panel.endpoints.resourceTypes` | **Endpoint request types** - The request types the Endpoints tab and its rules count; none chosen counts every type. | A list | `["XHR", "Fetch"]` | User, Project | plugin `network-panel` | `rbrowser://settings/network-panel.endpoints.resourceTypes` |
+| `network-panel.endpoints.patterns` | **Endpoint path patterns** - Paths that group into one endpoint, {name} for one segment, checked before the automatic ids. | A list | `[]` | User, Project | plugin `network-panel` | `rbrowser://settings/network-panel.endpoints.patterns` |
+| `network-panel.endpoints.slowMs` | **Slow endpoint (ms)** - An endpoint whose 95th percentile duration reaches this many milliseconds is reported as slow. | A whole number from 1 to 600000 | `1000` | User, Project | plugin `network-panel` | `rbrowser://settings/network-panel.endpoints.slowMs` |
+| `network-panel.endpoints.largeBytes` | **Large uncompressed answer (bytes)** - A text, JSON or script answer of at least this many bytes sent without compression is reported. | A whole number from 1024 to 67108864 | `10240` | User, Project | plugin `network-panel` | `rbrowser://settings/network-panel.endpoints.largeBytes` |
+| `network-panel.endpoints.nPlusOne` | **N+1 calls** - This many different calls of one endpoint in one page load are reported as an N+1 pattern. | A whole number from 2 to 100 | `5` | User, Project | plugin `network-panel` | `rbrowser://settings/network-panel.endpoints.nPlusOne` |
+| `network-panel.endpoints.breakpointDifference` | **Calls apart between breakpoints** - An endpoint one breakpoint calls this many times more often than another is reported. | A whole number from 1 to 100 | `2` | User, Project | plugin `network-panel` | `rbrowser://settings/network-panel.endpoints.breakpointDifference` |
+
+### Load test
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `load-test.maxUsers` | **Most virtual users** - The most virtual users a load test may run (50 by default). A scenario with more is refused until you raise this. Not writable over MCP. | A whole number, at least 1 | `50` | User, Local | protected, plugin `load-test` | `rbrowser://settings/load-test.maxUsers` |
+| `load-test.maxRps` | **Most requests per second** - The most requests per second of a load test, all users together (200 by default); a scenario without a rate of its own is held to it. Not writable over MCP. | A number, at least 1 | `200` | User, Local | protected, plugin `load-test` | `rbrowser://settings/load-test.maxRps` |
+| `load-test.maxDurationS` | **Longest run (seconds)** - The longest a load test may run, ramps included (300 seconds, 5 minutes, by default). Not writable over MCP. | A whole number, at least 1 | `300` | User, Local | protected, plugin `load-test` | `rbrowser://settings/load-test.maxDurationS` |
+| `load-test.allowedHosts` | **Confirmed hosts** - Hosts outside this project's own sites you confirmed are yours or yours to test; kept on this machine only. Remove one to be asked again. Not writable over MCP. | A list | `[]` | Local | local only, protected, plugin `load-test` | `rbrowser://settings/load-test.allowedHosts` |
+
 ## Capture
 
 ### Screenshots
@@ -619,10 +759,12 @@ window's order. The key is the name in the config files and the name the MCP too
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `capture.video.format` | **Video format** - MP4 with H.264 from Windows Media Foundation, or WebM with VP9. Both come with the LGPL build of ffmpeg. | See the schema | `"mp4"` | Project, Local, User | - | `rbrowser://settings/capture.video.format` |
 | `capture.video.fps` | **Frames per second** - The frame rate of the files. A frame the page did not repaint is repeated, so the video keeps the recorded length. | A whole number from 1 to 60 | `30` | Project, Local, User | - | `rbrowser://settings/capture.video.fps` |
 | `capture.video.maxDurationSec` | **Longest recording** - A recording stops by itself after this many seconds, and its files are written completely. | A whole number from 1 to 3600 | `300` | Project, Local, User | - | `rbrowser://settings/capture.video.maxDurationSec` |
 | `capture.video.quality` | **Video quality** - Image quality from 1 to 100, of the captured frames and of the encoder. Higher gives larger files. | A whole number from 1 to 100 | `80` | Project, Local, User | - | `rbrowser://settings/capture.video.quality` |
+| `capture.video.keepRecordings` | **Keep recordings** - After each recording only this many of the newest rBrowser recordings are kept; older ones are deleted. 0 keeps all. A project's value only ever keeps more than yours. | A whole number from 0 to 1000 | `0` | Project, Local, User | - | `rbrowser://settings/capture.video.keepRecordings` |
+| `capture.video.keepDays` | **Keep recordings for (days)** - After each recording, rBrowser recordings older than this many days are deleted. 0 keeps all. A project's value only ever keeps more than yours. | A whole number from 0 to 3650 | `0` | Project, Local, User | - | `rbrowser://settings/capture.video.keepDays` |
+| `capture.video.autoplay` | **Play recordings when chosen** - The Videos panel starts a recording as soon as you choose it. | On or off | `false` | Project, Local, User | - | `rbrowser://settings/capture.video.autoplay` |
 | `tools.ffmpegPath` | **Own ffmpeg** - The absolute path of an ffmpeg of your own. Empty uses the LGPL build rBrowser downloads on the first recording, after you ran Video: download ffmpeg. Only your user settings can set it, never a project. | Text | - | User | protected | `rbrowser://settings/tools.ffmpegPath` |
 
 ### Visual regression
@@ -649,11 +791,13 @@ window's order. The key is the name in the config files and the name the MCP too
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
+| `sitemap-capture.thumbnailWidth` | **Gallery thumbnail width** - The width of a shot in the gallery's contact sheet, in CSS pixels. | `160`, `240`, `320`, `480`, `640` | `320` | User | plugin `sitemap-capture` | `rbrowser://settings/sitemap-capture.thumbnailWidth` |
 | `sitemap.parallel` | **Pages at once** - How many pages are captured at the same time, each in its own hidden view (1 to 8). | A whole number from 1 to 8 | `4` | Project, Local | - | `rbrowser://settings/sitemap.parallel` |
 | `sitemap.waitNetworkIdle` | **Wait for network idle** - Wait until the page has made no request for a moment after its load (at most 10 seconds). | On or off | `true` | Project, Local | - | `rbrowser://settings/sitemap.waitNetworkIdle` |
 | `sitemap.waitSelector` | **Wait for a selector** - A CSS selector the page must show before its screenshot; empty for none. | Text | `""` | Project, Local | - | `rbrowser://settings/sitemap.waitSelector` |
 | `sitemap.delayMs` | **Extra delay** - A further pause before each screenshot, in milliseconds (0 to 30000). | A whole number from 0 to 30000 | `0` | Project, Local | - | `rbrowser://settings/sitemap.delayMs` |
 | `sitemap.timeoutSec` | **Page timeout** - The longest one page may take from loading to its screenshot, in seconds (5 to 300). | A whole number from 5 to 300 | `30` | Project, Local | - | `rbrowser://settings/sitemap.timeoutSec` |
+| `sitemap.shotTimeoutSec` | **Screenshot timeout** - The longest one screenshot may take, in seconds (5 to 120). | A whole number from 5 to 120 | `15` | Project, Local | - | `rbrowser://settings/sitemap.shotTimeoutSec` |
 | `sitemap.fullPage` | **Full page** - Capture the whole page, not only the viewport. | On or off | `true` | Project, Local | - | `rbrowser://settings/sitemap.fullPage` |
 | `sitemap.autoScroll` | **Scroll for lazy content** - Scroll each page to its end and back before the screenshot, so lazy-loaded content is there. | On or off | `true` | Project, Local | - | `rbrowser://settings/sitemap.autoScroll` |
 | `sitemap.include` | **Include patterns** - Capture only the pages matching one of these patterns: a glob over the path (/blog/**) or a regular expression after re:. Empty takes every page. | A list | `[]` | Project, Local | - | `rbrowser://settings/sitemap.include` |
@@ -666,6 +810,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `sitemap.maxDepth` | **Sitemap index depth** - How deep sitemap indexes may nest (0 to 5). | A whole number from 0 to 5 | `3` | Project, Local | - | `rbrowser://settings/sitemap.maxDepth` |
 | `sitemap.maxSitemapMib` | **Largest sitemap** - The largest sitemap read, unpacked, in MiB (1 to 50). | A whole number from 1 to 50 | `10` | Project, Local | - | `rbrowser://settings/sitemap.maxSitemapMib` |
 | `sitemap.maxUrls` | **Most sitemap URLs** - The most page URLs read from the sitemaps (1 to 200000). | A whole number from 1 to 200000 | `50000` | Project, Local | - | `rbrowser://settings/sitemap.maxUrls` |
+| `sitemap.galleryOpensIn` | **Open the gallery in** - Where the gallery of a sitemap capture opens: a window of rBrowser's own or your browser. | See the schema | `"window"` | User | protected | `rbrowser://settings/sitemap.galleryOpensIn` |
 
 ### Screenshot editor
 
@@ -690,6 +835,23 @@ window's order. The key is the name in the config files and the name the MCP too
 | `envCompare.waitMs` | **Extra wait** - A further pause before each screenshot, in milliseconds (0 to 30000), after the page loaded and the network went quiet. | A whole number from 0 to 30000 | `0` | Project, Local | - | `rbrowser://settings/envCompare.waitMs` |
 | `envCompare.parallel` | **Shots at once** - How many shots are taken at the same time, each in its own hidden view (1 to 8). | A whole number from 1 to 8 | `4` | Project, Local | - | `rbrowser://settings/envCompare.parallel` |
 
+### Bug report
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `report.include` | **Report parts** - The parts a bug report holds. | A list | `["screenshots", "overview", "console", "network", "environment", "emulation", "version"]` | Project, Local | - | `rbrowser://settings/report.include` |
+| `report.annotate` | **Open the editor after a report** - Open the screenshot editor on the report's newest image once the report is saved. | On or off | `false` | Project, Local | - | `rbrowser://settings/report.annotate` |
+| `report.folder` | **Report folder** - The folder bug reports are saved in; empty: the project's .rbrowser/out/reports/. | Text | `""` | User | protected | `rbrowser://settings/report.folder` |
+| `report.preview` | **Preview before saving** - Show a bug report's texts after masking before it is saved. | On or off | `true` | User | protected | `rbrowser://settings/report.preview` |
+
+### Engine compare
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `engineCompare.threshold` | **Colour threshold** - How different two pixels may be and still count as equal, from 0 to 1; empty takes the visual regression threshold. | A number from 0.0 to 1.0 | - | Project, Local | - | `rbrowser://settings/engineCompare.threshold` |
+| `engineCompare.maxDiffPercent` | **Tolerated difference** - The share of differing pixels, in percent (0 to 100), up to which two engines still count as the same. | A number from 0.0 to 100.0 | `0.0` | Project, Local | - | `rbrowser://settings/engineCompare.maxDiffPercent` |
+| `engineCompare.waitMs` | **Settle pause** - The pause after the page loaded in each engine, before its screenshot, in milliseconds (0 to 30000). | A whole number from 0 to 30000 | `1000` | Project, Local | - | `rbrowser://settings/engineCompare.waitMs` |
+
 ## Checks
 
 ### Findings
@@ -700,6 +862,9 @@ window's order. The key is the name in the config files and the name the MCP too
 | `checks.keepRuns` | **Runs kept** - How many check runs stay under .rbrowser/out/checks/; older ones are removed. | A whole number from 1 to 100 | `10` | Project, Local, User | - | `rbrowser://settings/checks.keepRuns` |
 | `checks.rules` | **Rule overrides** - Per rule id (plugin.rule): off, or the severity its findings get. | An object | - | Project, Local, User | - | `rbrowser://settings/checks.rules` |
 | `checks.ignore` | **Ignored findings** - Findings to leave out: each entry matches a rule id, a page URL and an element selector (globs, * for any text); every field it names has to match. | A list | - | Project, Local, User | - | `rbrowser://settings/checks.ignore` |
+| `checks.export.defaultFormat` | **Export format** - The format of the findings panel's Export button, of the command Export the findings and of rbrowser check without --format. | See the schema | `"sarif"` | Project, Local, User | - | `rbrowser://settings/checks.export.defaultFormat` |
+| `checks.export.failOn` | **Fail on** - From which severity on a finding makes rbrowser check exit with 1, when it is called without --fail-on. | See the schema | `"error"` | Project, Local, User | - | `rbrowser://settings/checks.export.failOn` |
+| `checks.export.dir` | **Export folder** - The folder exports are saved to. Empty uses .rbrowser/out/exports in the project. A relative folder lies below .rbrowser/out/; only your user settings may name an absolute folder. | Text | - | Project, Local, User | protected | `rbrowser://settings/checks.export.dir` |
 
 ### SEO
 
@@ -729,6 +894,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `seo.wellknown.maxLinks` | **llms.txt links checked** - How many links of llms.txt are fetched to see that they answer (0 to 50). | A whole number from 0 to 50 | `20` | Project, Local, User | plugin `seo` | `rbrowser://settings/seo.wellknown.maxLinks` |
 | `seo.microdata.enabled` | **Check Microdata and RDFa** - Run the microdata group: types, required properties and contradictions to the JSON-LD. | On or off | `true` | Project, Local, User | plugin `seo` | `rbrowser://settings/seo.microdata.enabled` |
 | `seo.head.enabled` | **Check the head order** - Run the head group on the raw HTML: charset, viewport, title, preconnect, scripts before CSS, head elements in the body. | On or off | `true` | Project, Local, User | plugin `seo` | `rbrowser://settings/seo.head.enabled` |
+| `seo.serpPreview` | **Search result preview** - The search result previews the SEO panel shows: Desktop and mobile, Desktop, Mobile or Off. | `"both"`, `"desktop"`, `"mobile"`, `"off"` | `"both"` | Project, Local, User | plugin `seo` | `rbrowser://settings/seo.serpPreview` |
 
 ### Accessibility
 
@@ -746,6 +912,8 @@ window's order. The key is the name in the config files and the name the MCP too
 | --- | --- | --- | --- | --- | --- | --- |
 | `checks.lighthouse` | **Lighthouse** - The Lighthouse categories to run. | An object | `{"categories": []}` | Project, Local | - | `rbrowser://settings/checks.lighthouse` |
 | `lighthouse.throttling` | **Throttling** - How Lighthouse slows the network and CPU while it measures: simulated from a fast run (Lighthouse's default), applied in the browser, or not at all. | `"simulate"`, `"devtools"`, `"provided"` | `"simulate"` | User, Project, Local | plugin `lighthouse` | `rbrowser://settings/lighthouse.throttling` |
+| `lighthouse.reportWindow` | **Report window** - Where a Lighthouse report opens: in the one report window, which each report replaces, or in a window of its own per report. | `"single"`, `"perReport"` | `"single"` | User, Project, Local | plugin `lighthouse` | `rbrowser://settings/lighthouse.reportWindow` |
+| `lighthouse.keepRuns` | **Runs kept** - How many Lighthouse runs stay in .rbrowser/out/lighthouse; after each run the oldest beyond this number are deleted. 0 keeps every run (the default). | A whole number from 0 to 500 | `0` | User, Project, Local | protected, plugin `lighthouse` | `rbrowser://settings/lighthouse.keepRuns` |
 
 ### Coverage
 
@@ -753,7 +921,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | --- | --- | --- | --- | --- | --- | --- |
 | `coverage.minBytes` | **Smallest file reported** - A file smaller than this, in bytes (UTF-16 units, as DevTools counts), gets no unused-file warning. | A whole number from 0 to 104857600 | `10240` | Project, Local, User | plugin `coverage` | `rbrowser://settings/coverage.minBytes` |
 | `coverage.unusedPercent` | **Unused share reported** - A file with more than this share unused, in percent, in every view that loads it is reported. | A whole number from 0 to 100 | `50` | Project, Local, User | plugin `coverage` | `rbrowser://settings/coverage.unusedPercent` |
-| `coverage.defaultMode` | **Default mode** - What coverage_get measures without a mode: load reloads every view and measures, interaction reads the running session. | `"load"`, `"interaction"` | `"load"` | Project, Local, User | plugin `coverage` | `rbrowser://settings/coverage.defaultMode` |
+| `coverage.defaultMode` | **Default mode** - What coverage_get measures without a mode: Page load reloads every view and measures, Interaction reads the running session. | `"load"`, `"interaction"` | `"load"` | Project, Local, User | plugin `coverage` | `rbrowser://settings/coverage.defaultMode` |
 | `coverage.thirdParty` | **Third-party files** - Measure files from other origins than the page's (CDNs, analytics). | On or off | `true` | Project, Local, User | plugin `coverage` | `rbrowser://settings/coverage.thirdParty` |
 | `coverage.ignore` | **Ignored files** - Files left out: URL patterns where * stands for any characters, such as */vendor/* or *.min.js. | A list | `[]` | Project, Local, User | plugin `coverage` | `rbrowser://settings/coverage.ignore` |
 | `coverage.idleMs` | **Network idle time** - A reloaded page counts as loaded once no new request came for this many milliseconds. | A whole number from 100 to 10000 | `500` | Project, Local, User | plugin `coverage` | `rbrowser://settings/coverage.idleMs` |
@@ -791,6 +959,55 @@ window's order. The key is the name in the config files and the name the MCP too
 | `fonts.previewText` | **Preview text** - The sample text the Fonts panel sets in each font; the panel can change it for the moment. | Text | `"Aa Bb Cc 0123 - The quick brown fox jumps over the lazy dog"` | User | plugin `fonts` | `rbrowser://settings/fonts.previewText` |
 | `fonts.previewSizePx` | **Preview size** - The size of the large preview in the Fonts panel, in CSS pixels; the panel can change it for the moment. | A whole number from 10 to 96 | `24` | User | plugin `fonts` | `rbrowser://settings/fonts.previewSizePx` |
 
+### HTML validation
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `html-validate.source` | **Source** - What is validated: the page source as the server sent it, or the DOM after rendering - what scripts built and what the browser made of the markup. | `"raw"`, `"rendered"` | `"raw"` | User, Project, Local | plugin `html-validate` | `rbrowser://settings/html-validate.source` |
+| `html-validate.engine` | **Validator** - Which validator checks the page source: html-validate, offline in rBrowser, or the Nu HTML Checker (the W3C validator) at the address below. | `"builtin"`, `"nu"` | `"builtin"` | User, Project, Local | plugin `html-validate` | `rbrowser://settings/html-validate.engine` |
+| `html-validate.nuAddress` | **Nu HTML Checker address** - The address of a Nu HTML Checker, for example http://localhost:8888/. The page source is sent there: with an address outside this device, the source of your pages leaves the device. | Text | `""` | User | protected, plugin `html-validate` | `rbrowser://settings/html-validate.nuAddress` |
+| `html-validate.disabledRules` | **Rules off** - Rules the validation leaves out, by their id - for example no-raw-characters, or nu-info for the Nu checker's information messages. | A list | `[]` | User, Project, Local | plugin `html-validate` | `rbrowser://settings/html-validate.disabledRules` |
+| `html-validate.minSeverity` | **Lowest severity** - Messages below this severity are not reported. | `"error"`, `"warning"`, `"info"` | `"warning"` | User, Project, Local | plugin `html-validate` | `rbrowser://settings/html-validate.minSeverity` |
+
+### Structured data
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `structured-data.richResults` | **Check rich results** - Check the properties the rich results of Google Search need and recommend. | On or off | `true` | Project, Local, User | plugin `structured-data` | `rbrowser://settings/structured-data.richResults` |
+| `structured-data.minSeverity` | **Mildest finding shown** - The mildest findings shown and reported: notes, warnings or errors only. | `"info"`, `"warning"`, `"error"` | `"info"` | Project, Local, User | plugin `structured-data` | `rbrowser://settings/structured-data.minSeverity` |
+
+### Responsive images
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `responsive-images.oversizeFactor` | **Too large above** - An image file with more than this many times the pixels its rendered size needs at the view's density is too large (1.1 to 10). | A number from 1.1 to 10 | `1.5` | Project, Local, User | plugin `responsive-images` | `rbrowser://settings/responsive-images.oversizeFactor` |
+| `responsive-images.undersizeFactor` | **Too small below** - An image file with less than this many times the pixels its rendered size needs at the view's density is too small and looks blurred (0.1 to 1). | A number from 0.1 to 1 | `1` | Project, Local, User | plugin `responsive-images` | `rbrowser://settings/responsive-images.undersizeFactor` |
+| `responsive-images.checkLcp` | **Check the LCP image** - Check that the page's Largest Contentful Paint image loads eagerly and with fetchpriority="high". | On or off | `true` | Project, Local, User | plugin `responsive-images` | `rbrowser://settings/responsive-images.checkLcp` |
+
+### Security headers
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `security-headers.hstsMinAge` | **Shortest HSTS max-age** - The smallest Strict-Transport-Security max-age, in seconds, that is not reported as too short. | A whole number from 0 to 63072000 | `31536000` | Project, Local, User | plugin `security-headers` | `rbrowser://settings/security-headers.hstsMinAge` |
+
+### Consent check
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `consent-check.allowHosts` | **Hosts of your own** - Hosts counted as the page's own, such as your CDN: no finding. A host such as cdn.example.com, or *.example.com for a domain and its subdomains. | A list | `[]` | Project, Local, User | plugin `consent-check` | `rbrowser://settings/consent-check.allowHosts` |
+| `consent-check.rejectStep` | **Check after "Reject all"** - After the first capture, click the banner's "Reject all" in the check's own session and capture again. | On or off | `true` | Project, Local, User | plugin `consent-check` | `rbrowser://settings/consent-check.rejectStep` |
+| `consent-check.essentialCookies` | **Essential cookies** - Cookies of your own that are strictly necessary: no finding. A name such as cart_id, or a prefix such as pref_*. | A list | `[]` | Project, Local, User | plugin `consent-check` | `rbrowser://settings/consent-check.essentialCookies` |
+
+### Width sweep
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `width-sweep.from` | **First width** - The first width a sweep sets, in CSS px. | A whole number from 120 to 3840 | `320` | Project, Local, User | plugin `width-sweep` | `rbrowser://settings/width-sweep.from` |
+| `width-sweep.to` | **Last width** - The last width a sweep sets, in CSS px. | A whole number from 120 to 3840 | `1920` | Project, Local, User | plugin `width-sweep` | `rbrowser://settings/width-sweep.to` |
+| `width-sweep.step` | **Step** - How far apart the widths of the first pass are, in CSS px; around every change the sweep then looks at each pixel. | A whole number from 1 to 400 | `10` | Project, Local, User | plugin `width-sweep` | `rbrowser://settings/width-sweep.step` |
+| `width-sweep.kinds` | **Look for** - What a sweep looks for: horizontal overflow of the page, text cut off by its box, visible neighbouring elements overlapping. | A list | `["overflow", "text-clipped", "overlap"]` | Project, Local, User | plugin `width-sweep` | `rbrowser://settings/width-sweep.kinds` |
+| `width-sweep.showSeconds` | **Show a finding's width for** - How long "Show at N px" on a width sweep finding holds the view at that width, in seconds; Escape or Cancel ends it sooner. | A whole number from 10 to 240 | `120` | Project, Local, User | plugin `width-sweep` | `rbrowser://settings/width-sweep.showSeconds` |
+
 ## Automation
 
 ### MCP
@@ -803,9 +1020,13 @@ window's order. The key is the name in the config files and the name the MCP too
 | `mcp.consoleLogLimit` | **Console messages kept** - How many console messages rBrowser keeps per view for MCP agents (console_logs). | A whole number from 10 to 10000 | `500` | User | protected | `rbrowser://settings/mcp.consoleLogLimit` |
 | `mcp.networkRequestLimit` | **Network requests kept** - How many network requests rBrowser keeps per view for MCP agents (network_requests). Headers and bodies are never kept. | A whole number from 10 to 10000 | `500` | User | protected | `rbrowser://settings/mcp.networkRequestLimit` |
 | `mcp.errorLimit` | **Page errors kept** - How many uncaught page errors rBrowser keeps per view for MCP agents (errors). | A whole number from 10 to 10000 | `200` | User | protected | `rbrowser://settings/mcp.errorLimit` |
+| `mcp.collectNetwork` | **Collect network requests from the start** - Collect the views' network requests from the start. Off, rBrowser collects them from the first time an MCP agent or a plugin asks for them. | On or off | `false` | User | protected | `rbrowser://settings/mcp.collectNetwork` |
 | `mcp.maxAnswerBytes` | **Largest answer** - The largest answer of evaluate and snapshot, in bytes. Longer answers are cut. | A whole number from 4096 to 16777216 | `262144` | User | protected | `rbrowser://settings/mcp.maxAnswerBytes` |
 | `mcp.stdioAutoStart` | **Start rBrowser for MCP clients** - When an MCP client starts rbrowser mcp and the project's rBrowser is not running, start it in the background. The MCP server must be on. | On or off | `false` | User | protected | `rbrowser://settings/mcp.stdioAutoStart` |
 | `mcp.notifyOnSettingChange` | **Notify on MCP setting changes** - Show a notice in rBrowser whenever an MCP agent changes a setting. Every change is written to the log either way. | On or off | `true` | User | protected | `rbrowser://settings/mcp.notifyOnSettingChange` |
+| `mcp.prompts` | **Offer prompts** - Offer MCP agents ready prompts for responsive review, accessibility triage and bug reproduction. | On or off | `true` | User | protected | `rbrowser://settings/mcp.prompts` |
+| `mcp.resources` | **Offer resources** - Let MCP agents read the views, the latest findings and screenshots and the project config as resources. | On or off | `true` | User | protected | `rbrowser://settings/mcp.resources` |
+| `mcp.client` | **AI client** - The AI client the MCP setup shows: its file in the project and its connection for every project. | See the schema | `"claudeCode"` | User | protected | `rbrowser://settings/mcp.client` |
 
 ### CDP proxy
 
@@ -822,15 +1043,29 @@ window's order. The key is the name in the config files and the name the MCP too
 | `automation.flows.dir` | **Flows folder** - Where the flows of the project live: .rbrowser/flows or a folder inside it, which workspace trust covers. | Text | `".rbrowser/flows"` | User | protected | `rbrowser://settings/automation.flows.dir` |
 | `automation.flows.parallel` | **Views at once** - How many views run a flow at the same time; 0 runs all views at once. | A whole number from 0 to 32 | `0` | User | - | `rbrowser://settings/automation.flows.parallel` |
 | `automation.flows.timeoutMs` | **Flow timeout** - How long a flow may run in one view, in milliseconds. A flow's // @timeout comment overrides it. | A whole number from 1000 to 3600000 | `30000` | User | - | `rbrowser://settings/automation.flows.timeoutMs` |
+| `automation.flows.actionTimeoutMs` | **Action timeout** - How long one action of a flow - a click, a fill, a wait for an element - may wait, in milliseconds, before it fails and names its element. Never longer than the flow timeout. | A whole number from 1000 to 3600000 | `10000` | User | - | `rbrowser://settings/automation.flows.actionTimeoutMs` |
 | `automation.flows.syncDuringRun` | **Sync during a flow** - Keep syncing input between the views while a flow runs. Off, the views of the run do not sync, so no action happens twice. | On or off | `false` | User | - | `rbrowser://settings/automation.flows.syncDuringRun` |
 | `automation.flows.screenshotOnFailure` | **Screenshot on failure** - Save a screenshot of each view whose flow failed or timed out, beside result.json. | On or off | `true` | User | - | `rbrowser://settings/automation.flows.screenshotOnFailure` |
+| `automation.flows.hiddenViews` | **Hidden views** - What a flow run does with the views the layout hides: skip them and name them, or show a layout for the run. | See the schema | `"skip"` | User | - | `rbrowser://settings/automation.flows.hiddenViews` |
+| `automation.flows.runLayout` | **Run layout** - The layout a flow run shows when Hidden views is set to show a layout: grid, horizontal, split or canvas over the preset shown, or a preset's id. | Text | `"grid"` | User | - | `rbrowser://settings/automation.flows.runLayout` |
+| `automation.flows.revealRecording` | **Bring a recording into sight** - When the layout hides every view a played recording would run in, Play brings the first one into sight instead of failing. | On or off | `true` | User | - | `rbrowser://settings/automation.flows.revealRecording` |
+| `automation.flows.confirmDelete` | **Ask before deleting a flow** - Delete in the Flows panel asks in the panel before the flow's file is deleted. | On or off | `true` | User | - | `rbrowser://settings/automation.flows.confirmDelete` |
 
 ### Recorder
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `automation.recorder.recordScroll` | **Record scrolling** - Record scrolling as steps, consecutive scrolls of the page or an element as one. | On or off | `false` | Project, Local | - | `rbrowser://settings/automation.recorder.recordScroll` |
-| `automation.recorder.recordHover` | **Record menu hovers** - Keep a hover as a step when it opened what the next click hits, such as a menu. Other pointer moves are never recorded. | On or off | `true` | Project, Local | - | `rbrowser://settings/automation.recorder.recordHover` |
+| `automation.recorder.recordScroll` | **Record scrolling** - Record scrolling as steps, consecutive scrolls of the page or an element as one. | On or off | `true` | Project, Local | - | `rbrowser://settings/automation.recorder.recordScroll` |
+| `automation.recorder.recordHover` | **Record hovers** - Which hovers become steps: every hover on a menu entry where the pointer rests, also every one that seems to reveal what the next click hits, or none. | See the schema | `"menu"` | Project, Local | - | `rbrowser://settings/automation.recorder.recordHover` |
+| `automation.recorder.hoverDwellMs` | **Menu hover dwell** - How long, in milliseconds, the pointer rests on a menu entry before its hover becomes a step. Passing over an entry quicker is no step. | A whole number from 0 to 5000 | `250` | Project, Local | - | `rbrowser://settings/automation.recorder.hoverDwellMs` |
+| `automation.recorder.recordPointer` | **Record the pointer path** - Which of the pointer's way a recording keeps: the way to menu hovers and to clicks in a menu, the way to every hover and click, or none. | See the schema | `"menu"` | Project, Local | - | `rbrowser://settings/automation.recorder.recordPointer` |
+| `automation.recorder.recordAutofill` | **Record form autofill** - Record what Form autofill fills while a recording runs: each field as a fill, check or select step with the value set, in the views it filled. Password and secret fields are recorded as placeholders. | On or off | `true` | Project, Local | - | `rbrowser://settings/automation.recorder.recordAutofill` |
+| `automation.recorder.playbackPace` | **Playback pace** - How Play runs a recording and how its export waits: fast, or with the pauses as recorded. | See the schema | `"fast"` | Project, Local | - | `rbrowser://settings/automation.recorder.playbackPace` |
+| `automation.recorder.followPlayback` | **Follow the playback** - While a recording plays, the Recorder panel marks the step each view runs, a failed step in red with its reason, and scrolls the running step into sight. | On or off | `true` | Project, Local | - | `rbrowser://settings/automation.recorder.followPlayback` |
+| `automation.recorder.showLiveSteps` | **Show the steps while recording** - While a recording runs, the Recorder panel lists each step as soon as it is recorded, the newest marked and scrolled into sight. | On or off | `true` | Project, Local | - | `rbrowser://settings/automation.recorder.showLiveSteps` |
+| `automation.recorder.minPauseMs` | **Least pause between steps** - The least pause, in milliseconds, before each step but the first when a recording plays or exports at the pace As recorded. 0 keeps the pauses as recorded. | A whole number from 0 to 10000 | `0` | Project, Local | - | `rbrowser://settings/automation.recorder.minPauseMs` |
+| `automation.recorder.insertedStepPauseMs` | **Pause of an added step** - The pause, in milliseconds, before a step added in the Recorder panel's editor, waited at the pace As recorded. | A whole number from 0 to 10000 | `500` | Project, Local | - | `rbrowser://settings/automation.recorder.insertedStepPauseMs` |
+| `automation.recorder.confirmDelete` | **Ask before deleting a recording** - Delete in the Recorder panel asks in the panel before the recording's file is deleted. | On or off | `true` | Project, Local | - | `rbrowser://settings/automation.recorder.confirmDelete` |
 | `automation.recorder.secretFields` | **Secret fields** - Further fields whose values are never recorded, besides password fields: a CSS path as the recorder shows it (#otp), [data-testid="..."] or the field's accessible name. Their values are recorded as a placeholder named after the field. An entry also names a URL query or fragment parameter whose value is recorded masked. | A list | `[]` | Project, Local | protected | `rbrowser://settings/automation.recorder.secretFields` |
 | `automation.recorder.dir` | **Recordings folder** - Where recordings are saved, relative to the project root. It must lie inside .rbrowser/ and outside the folders workspace trust protects (flows, snippets, plugins, mocks, scripts). An existing recording is never overwritten. | Text | `".rbrowser/out/recordings"` | Project, Local | protected | `rbrowser://settings/automation.recorder.dir` |
 | `automation.recorderExport.locatorPreference` | **Preferred locator** - Which way of finding an element the exported code prefers when the element has it: test id, role and name, text or CSS path. Auto takes the recorder's best one. | See the schema | `"auto"` | Project, Local | - | `rbrowser://settings/automation.recorderExport.locatorPreference` |
@@ -854,12 +1089,21 @@ window's order. The key is the name in the config files and the name the MCP too
 | `portal.port` | **Portal port** - A fixed port for the portal; a random free port when empty. A fixed port needs only one Windows firewall rule. | A whole number from 0 to 65535 | - | User | protected | `rbrowser://settings/portal.port` |
 | `portal.pairingTtlSec` | **Pairing code lifetime** - How long the pairing code in the QR code stays valid, in seconds. Each code works once. | A whole number from 30 to 3600 | `300` | User | protected | `rbrowser://settings/portal.pairingTtlSec` |
 | `portal.maxDevices` | **Most devices** - How many devices may be paired with the portal at once. | A whole number from 1 to 20 | `5` | User | protected | `rbrowser://settings/portal.maxDevices` |
+| `portal.offerAssetOrigins` | **Offer to add asset origins** - When a portal page loads from a local address the shown environment does not list in its asset origins, the status bar offers to add it. Off, only the log names the address. | On or off | `true` | User | protected | `rbrowser://settings/portal.offerAssetOrigins` |
+| `portal.presentation.enabled` | **Present over the internet** - Allows a presentation over the internet through a Cloudflare Quick Tunnel. Off by default; a person starts each presentation, MCP cannot. | On or off | `false` | User | protected | `rbrowser://settings/portal.presentation.enabled` |
+| `portal.presentation.consented` | **Agreed to the Cloudflare tunnel** - You agreed that a presentation's traffic runs through Cloudflare. Set by the consent in the Portal panel; switch it off to be asked again. | On or off | `false` | User | protected | `rbrowser://settings/portal.presentation.consented` |
+| `portal.presentation.linkTtlSec` | **Link lifetime** - How long a viewer link stays valid, in seconds. Each link works once. | A whole number from 60 to 3600 | `600` | User | protected | `rbrowser://settings/portal.presentation.linkTtlSec` |
+| `portal.presentation.maxViewers` | **Most viewers** - How many viewers may watch a presentation at once. | A whole number from 1 to 10 | `3` | User | protected | `rbrowser://settings/portal.presentation.maxViewers` |
+| `portal.presentation.allowPaths` | **Shown paths** - The paths a viewer may load, each with everything below it. Empty: the start page of the shown environment and everything below it. | A list | `[]` | User | protected | `rbrowser://settings/portal.presentation.allowPaths` |
+| `portal.presentation.denyPaths` | **Hidden paths** - Paths a viewer never loads, even below a shown one: they answer 404 and never reach the dev server. | A list | `["/admin", "/.env", "/.git", "/_debug", "/@fs/", "/__open-in-editor", "/__open-stack-frame-in-editor", "/__nextjs_launch-editor", "/__nextjs_original-stack-frame"]` | User | protected | `rbrowser://settings/portal.presentation.denyPaths` |
+| `portal.presentation.pointer` | **Show the presenter's clicks** - A short flash on the viewer's page where you click. | On or off | `true` | User | protected | `rbrowser://settings/portal.presentation.pointer` |
+| `tools.cloudflaredPath` | **cloudflared program** - The absolute path of a cloudflared of your own for the presentation over the internet. Empty uses the build rBrowser downloads after you agreed. Only your user settings can set it, never a project. | Text | - | User | protected | `rbrowser://settings/tools.cloudflaredPath` |
 
 ### Logs
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `logs.maxFileSizeMb` | **Log file size (MB)** - The size at which the log file is rotated. | A whole number from 1 to 500 | `10` | User | - | `rbrowser://settings/logs.maxFileSizeMb` |
+| `logs.maxFileSizeMb` | **Log file size** - The size at which the log file is rotated. | A whole number from 1 to 500 | `10` | User | - | `rbrowser://settings/logs.maxFileSizeMb` |
 | `logs.maxFiles` | **Log files kept** - How many log files are kept, the current one included. Older ones are deleted. | A whole number from 1 to 50 | `5` | User | - | `rbrowser://settings/logs.maxFiles` |
 
 ### Sessions
@@ -867,6 +1111,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
 | `sessions.persistSessionCookies` | **Keep session cookies** - Keep session cookies (logins without an expiry date) on disk, so you stay signed in after a restart, in every session. Off, they end when rBrowser closes, as in a browser. Takes effect at the next start. | On or off | `false` | User | protected | `rbrowser://settings/sessions.persistSessionCookies` |
+| `sessions.stateExportAllDomains` | **Export every domain** - A login state export takes the cookies and storage of every site in the session, not only the project's environments. | On or off | `false` | User | protected | `rbrowser://settings/sessions.stateExportAllDomains` |
 
 ## Plugins
 
@@ -882,15 +1127,29 @@ window's order. The key is the name in the config files and the name the MCP too
 | `plugins.pageScriptsDisabled` | **Page scripts switched off** - Plugins whose scripts do not run in the pages of the views. Switching one on again is only possible here, not over MCP. | A list | `[]` | User | protected | `rbrowser://settings/plugins.pageScriptsDisabled` |
 | `plugins.panelsHidden` | **Panels hidden** - Plugins whose panels the plugin panels window does not offer. | A list | `[]` | User | - | `rbrowser://settings/plugins.panelsHidden` |
 | `plugins.lighthouseAnyUrl` | **Lighthouse on any address** - Let plugins run Lighthouse on addresses outside the sites the views show. | On or off | `false` | User | protected | `rbrowser://settings/plugins.lighthouseAnyUrl` |
+| `plugins.consentProbeAnyUrl` | **Consent probe on any address** - Let the consent probe load addresses that are not public, such as local or network pages. | On or off | `false` | User | protected | `rbrowser://settings/plugins.consentProbeAnyUrl` |
+| `plugins.panelMessageMaxBytes` | **Panel message limit** - The largest message between a plugin panel and rBrowser, in bytes: a call, its answer, an event. A larger answer is refused and the panel names this setting. | A whole number from 65536 to 16777216 | `4194304` | User | - | `rbrowser://settings/plugins.panelMessageMaxBytes` |
 | `plugins.showBundled` | **Show bundled plugins** - List the plugins that ship with rBrowser beside the ones you installed. | On or off | `true` | User | - | `rbrowser://settings/plugins.showBundled` |
-| `panels.dock` | **Plugin panels position** - Where the plugin panels open: floating in a window of their own, or docked left, right or below the views, which make room. | See the schema | `"right"` | User | - | `rbrowser://settings/panels.dock` |
+| `panels.dock` | **Plugin panels position** - Where the plugin panels open: in their own window, or docked left, right or below the views, which make room. | See the schema | `"right"` | User | - | `rbrowser://settings/panels.dock` |
 | `panels.dockSize.left` | **Docked panels width (left)** - The width of the plugin panels docked left of the views, in pixels. Drag the bar between panels and views to change it. | A whole number from 120 to 4000 | `520` | User | - | `rbrowser://settings/panels.dockSize.left` |
 | `panels.dockSize.right` | **Docked panels width (right)** - The width of the plugin panels docked right of the views, in pixels. Drag the bar between panels and views to change it. | A whole number from 120 to 4000 | `520` | User | - | `rbrowser://settings/panels.dockSize.right` |
 | `panels.dockSize.bottom` | **Docked panels height (below)** - The height of the plugin panels docked below the views, in pixels. Drag the bar between panels and views to change it. | A whole number from 120 to 4000 | `320` | User | - | `rbrowser://settings/panels.dockSize.bottom` |
-| `panels.dockState` | **Docked plugin panels** - The docked plugin panels now: open at their size, rail folded to the narrow icon rail so the views get the room, or hidden. | See the schema | `"rail"` | User | - | `rbrowser://settings/panels.dockState` |
-| `panels.sidebar` | **Panels side bar** - The plugin panels' side bar: icons with titles (expanded), or icons only with the title as a tooltip. | See the schema | `"expanded"` | User | - | `rbrowser://settings/panels.sidebar` |
-| `panels.dockAtStart` | **Plugin panels at the start** - How the docked plugin panels start: rail as the narrow icon rail beside the views, hidden, or last as they were left. | See the schema | `"rail"` | User | - | `rbrowser://settings/panels.dockAtStart` |
-| `panels.closeTo` | **Closing the panels** - What closing the plugin panels does: rail folds them to the narrow icon rail beside the views, hidden hides them completely. | See the schema | `"rail"` | User | - | `rbrowser://settings/panels.closeTo` |
+| `panels.dockState` | **Docked plugin panels** - The docked plugin panels now: Open at their size, Rail folded to the narrow icon rail so the views get the room, or Hidden. | See the schema | `"rail"` | User | - | `rbrowser://settings/panels.dockState` |
+| `panels.sidebar` | **Panels side bar** - The plugin panels' side bar: Expanded with icons and titles, or Icons only with the title as a tooltip. | See the schema | `"expanded"` | User | - | `rbrowser://settings/panels.sidebar` |
+| `panels.dockAtStart` | **Plugin panels at the start** - How the docked plugin panels start: Rail as the narrow icon rail beside the views, Hidden, or As last left. | See the schema | `"rail"` | User | - | `rbrowser://settings/panels.dockAtStart` |
+| `panels.closeTo` | **Closing the panels** - What closing the plugin panels does: Rail folds them to the narrow icon rail beside the views, Hidden hides them completely. | See the schema | `"rail"` | User | - | `rbrowser://settings/panels.closeTo` |
+| `panels.keepFrames` | **Panels kept loaded** - How many of the plugin panels shown last stay loaded, hidden, so switching back to one is instant. | A whole number from 0 to 10 | `3` | User | - | `rbrowser://settings/panels.keepFrames` |
+
+### Catalog
+
+| Key | Setting | Values | Default | Scopes | Notes | Deep link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `plugins.catalog.repositories` | **Plugin repositories** - Repositories besides the official catalog: the address of the index and its public key. | A list | `[]` | User | protected | `rbrowser://settings/plugins.catalog.repositories` |
+| `plugins.catalog.checkOnStart` | **Check for plugin updates at start** - Look for updates of the plugins from the catalog at every start. | On or off | `false` | User | protected | `rbrowser://settings/plugins.catalog.checkOnStart` |
+| `plugins.catalog.autoUpdate` | **Update plugins automatically** - Install plugin updates by themselves when they need no new permission. | On or off | `false` | User | protected | `rbrowser://settings/plugins.catalog.autoUpdate` |
+| `plugins.catalog.preferRepository` | **Prefer the plugin catalog** - Install a chosen plugin from the official catalog when it has a newer version. | On or off | `true` | User | protected | `rbrowser://settings/plugins.catalog.preferRepository` |
+| `plugins.catalog.missingNotice` | **Name missing project plugins** - Say in the status bar when the project uses a plugin that is not installed. | On or off | `true` | User | - | `rbrowser://settings/plugins.catalog.missingNotice` |
+| `plugins.catalog.newNotice` | **Name new plugins after an update** - Name the plugins a new version of rBrowser brings, once, with a button to install them. | On or off | `true` | User | - | `rbrowser://settings/plugins.catalog.newNotice` |
 
 ## Keyboard Shortcuts
 
@@ -923,6 +1182,7 @@ window's order. The key is the name in the config files and the name the MCP too
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
+| `performance.counters` | **Timing counters** - Record how long sync replays, plugin calls and the window's requests take. The MCP tool app_perf and the diagnostics ZIP show the figures. | On or off | `true` | User | - | `rbrowser://settings/performance.counters` |
 | `logs.crashDumpsInBundle` | **Crash dumps in the diagnostics ZIP** - How many of the newest crash dumps the diagnostics ZIP includes. 0 includes none. Dumps can hold page content. | A whole number from 0 to 20 | `3` | User | - | `rbrowser://settings/logs.crashDumpsInBundle` |
 
 ### Log level
@@ -935,7 +1195,7 @@ window's order. The key is the name in the config files and the name the MCP too
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `performance.memoryWarningMb` | **Memory warning threshold (MB)** - Shows a warning once when rBrowser's processes together use more private memory than this many MB. 0 turns the warning off. | A whole number from 0 to 65536 | `3072` | User | - | `rbrowser://settings/performance.memoryWarningMb` |
+| `performance.memoryWarningMb` | **Memory warning threshold** - Shows a warning once when rBrowser's processes together use more private memory than this many MB. 0 turns the warning off. | A whole number from 0 to 65536 | `3072` | User | - | `rbrowser://settings/performance.memoryWarningMb` |
 
 ## About
 

@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- **Windows 10 or 11, x64.** Linux comes later; for macOS there is a
-  [test build](#macos-test-build).
+- **Windows 10 or 11, x64**, or **macOS 13 or later** (Apple Silicon or Intel, see
+  [macOS](#macos)). Linux comes later.
 - **Firefox** (optional, version 140 or newer): installed the usual way, if you want Firefox
   views. rBrowser drives your installed Firefox with a profile of its own; it never touches your
   personal profile. See [Engines](engines#firefox).
@@ -20,7 +20,8 @@ The package is portable: no installer and no administrator rights.
 1. Unpack the whole `rbrowser-<version>-windows-x64.zip` into a folder of your own, e.g.
    `C:\Tools\rbrowser-<version>-windows-x64`. Do not start `rbrowser.exe` from inside the ZIP,
    and do not put it on a WSL share (`\\wsl.localhost\...`): the browser sandbox refuses both.
-2. Start `rbrowser.exe`.
+2. Start `rbrowser.exe`. At the first start the [setup wizard](first-start)
+   opens.
 
 ### From a terminal
 
@@ -43,12 +44,13 @@ variables, **Edit › New**, paste the folder, and open a new terminal. See
 | In the folder | What it is |
 | --- | --- |
 | `rbrowser.exe`, `rbrowser.dll` | rBrowser: Chromium's sandboxed start-up program with rBrowser's icon and version, and the app itself |
+| `rbrowser-updater.exe` | Installs an update and starts the new version ([Updates](updates)) |
 | `rbrowser.com` | The console twin for PowerShell and cmd: `rbrowser ...` in a terminal waits for a command and shows its output |
 | `libcef.dll`, `*.pak`, `*.dat`, `*.bin`, `locales\` | The Chromium runtime (CEF) |
 | `ui\` | The shell UI: toolbar, settings, dialogs |
 | `node\node.exe` | The pinned Node runtime, with its `LICENSE` |
 | `sidecar\` | The Node sidecar (`dist\main.js` and Playwright's `playwright-core`), which runs WebKit, flows and Lighthouse; started only when one of them is needed |
-| `plugins\` | The bundled first-party plugins, signed (in 0.1 the breakpoint analyser) |
+| `plugins\` | Every first-party plugin, signed; only the ones you choose are installed ([Plugins](plugins#which-plugins-are-installed)) |
 | `crash_reporter.cfg` | Keeps crash dumps on this machine; nothing is uploaded |
 | `README.txt` | Start, SmartScreen, portable mode, diagnostics |
 | `VERSION.txt` | The version, the commit and the bundled CEF and Node versions |
@@ -90,14 +92,14 @@ never carries `portable` or `data\` itself.
   a second run says it is installed already. The archive is checked against a SHA-256 pin. See
   [Engines](engines).
 
-## macOS (test build)
+## macOS
 
-> **A test build, not a release.** It has not been tried on a Mac yet, is built on GitHub's macOS
-> runners only, and lacks parts of the Windows package (below). Code signing by a registered
-> developer and notarisation come later *(1.1)*.
+> Built and published with every release; not yet tried on a Mac by the team. Code signing by a
+> registered developer and notarisation come later *(1.1)*.
 
-**Requirements:** macOS 13 or later. There is one build per processor - pick the one for your
-Mac (Apple menu › **About This Mac**, *Chip*):
+**Requirements:** macOS 13 or later. There is one build per processor - pick the one for your Mac
+(Apple menu › **About This Mac**, *Chip*), from rBrowser's
+[releases](https://github.com/degoya/rBrowser/releases):
 
 | Your Mac | File |
 | --- | --- |
@@ -105,20 +107,30 @@ Mac (Apple menu › **About This Mac**, *Chip*):
 | Intel | `rbrowser-<version>-macos-x86_64.dmg` or `.zip` |
 
 **Install.** Open the DMG and drag **rBrowser** into **Applications**, or double-click the ZIP and
-move `rBrowser.app` into **Applications**.
+move `rBrowser.app` into **Applications**. With Homebrew instead:
+
+```bash
+brew install --cask degoya/rbrowser/rbrowser
+```
 
 **First start - Gatekeeper.** The app is signed ad hoc, not notarised, so macOS refuses it at the
 first start. Either:
 
 - open **System Settings › Privacy & Security**, scroll to the message about rBrowser, click
-  **Open Anyway**, start rBrowser again and confirm; or
+  **Open Anyway**, start rBrowser again and confirm (on macOS 14 and earlier, a right-click on
+  rBrowser and **Open** does the same); or
 - remove the quarantine flag once in Terminal:
 
   ```bash
   xattr -dr com.apple.quarantine /Applications/rBrowser.app
   ```
 
-macOS remembers the decision. Only do this for a build you got from the team.
+macOS remembers the decision. Only do this for a build from rBrowser's releases; `SHA256SUMS` in
+the release lists the checksum of every file (`shasum -a 256 -c SHA256SUMS` on a Mac).
+
+**Updates.** rBrowser does not replace itself on macOS: when a new version is out it says so and
+**Open the download page** opens its release page; install the new DMG or ZIP over the old app.
+Installed with Homebrew: `brew upgrade rbrowser`. See [Updates](updates).
 
 **Command line.** The executable inside the bundle takes the same commands as on Windows:
 
@@ -127,7 +139,14 @@ macOS remembers the decision. Only do this for a build you got from the team.
 /Applications/rBrowser.app/Contents/MacOS/rbrowser open ~/work/my-site
 ```
 
-**Not in the test build yet:**
+The Homebrew cask also puts `rbrowser` on your `PATH`.
+
+**Window buttons and the Window menu.** Every window of rBrowser - the main window, Settings,
+reports, the sitemap gallery, page windows and views popped out - has the close, minimise and
+zoom buttons in its title bar. The menu bar has a **Window** menu with **Minimize** (`Cmd+M`)
+and **Close Window** (`Cmd+W`), which act on the window in front.
+
+**Not on macOS yet:**
 
 - WebKit views, flows and Lighthouse: the bundle carries no Node runtime and no sidecar.
 - Firefox and WebKit inside the grid cells: they open as windows of their own.
@@ -137,6 +156,7 @@ macOS remembers the decision. Only do this for a build you got from the team.
 - The Chromium sandbox of the helper processes.
 - Folders after the Linux pattern, not `~/Library`: settings in `~/.config/rbrowser/`, logs,
   profiles and instance files in `~/.local/state/rBrowser/` (logs in `logs/`).
+  `brew uninstall --zap --cask rbrowser` removes both.
 
 `rbrowser diagnostics --out <folder>` packs the logs and the settings (secrets masked) into a ZIP
 for a bug report, as on Windows.

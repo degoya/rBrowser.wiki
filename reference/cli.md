@@ -41,6 +41,7 @@ PowerShell needs `.\` in the app folder; cmd does not. Put the folder on your `P
 | `--url <URL>` | Loads this URL instead of the project's `startUrl`, the same as passing the URL as an argument. Write it before a command (`rbrowser --url ...`); `init` has a `--url` of its own. |
 | `--reload` | Reloads every view of the project's running rBrowser, for example at the end of a build script. When none runs, it prints a message and ends with exit code 3. It takes no URL. |
 | `--background` | Opens the window, or hands the URL to the running window, without taking the focus. |
+| `--install-all-bundled-plugins` | Installs every plugin that ships with rBrowser at this start, not only the chosen ones - for a team rollout or a test machine. See [Plugins](plugins#which-plugins-are-installed). |
 | `--no-sandbox` | Runs this start without Chromium's sandbox, for a machine where it does not start. **Settings › Engines › Chromium/CEF › Chromium sandbox** switches it off for good. |
 | `--version` (`-V`) | Prints the version, the commit and the build time. |
 | `--help` (`-h`) | Lists the options, the commands and the exit codes. |
@@ -140,6 +141,7 @@ Every project you open moves to the front of **Settings › General › Recent p
 | --- | --- | --- |
 | **General › Start behaviour › Open the last project** (`startup.openLastProject`) | off | Started without a project (and none found upwards), open the newest recent project that still has its config. |
 | **General › Start behaviour › Take the focus when opening** (`startup.focusOnOpen`) | on | The window comes to the front when a project opens or another call hands it a URL. `--background` overrides it for one call. |
+| **General › Start behaviour › When the project opens** (`startup.restore`) | start URL | `last`: every view opens the page it showed when rBrowser closed - a page under an environment as its path in the environment in effect - and a decoupled view is decoupled again; a URL on the command line wins. The pages are kept per view in the project's profile only (on close and every 15 s; a view showing no page keeps its last one), never in the project's files, the logs or the diagnostics ZIP. **Open the pages of the last session** (`views.restore_last`, `⌘ R L`, `≡` › View) and MCP `views_restore_last` open them at any time. |
 
 The command **Open a recent project** (`project.open_recent`, `⌘ , P`) opens the newest recent
 project other than the one in this window. Like a call from the command line, it starts an

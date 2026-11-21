@@ -71,6 +71,12 @@ window shows it at the help icon with the default from the schema, the search fi
 `settings_get` answers it as `help`. Label and description keep their keys
 `plugin.<id>.settings.<key>.label` and `.description`.
 
+Your plugin reads the effective value of its own key with `settings.get(key)`, as JSON text.
+`settings.get("checks.rules")` answers the levels the person set on your own rules: an object of
+rule id (without your plugin's prefix) to `off`, `info`, `warning` or `error`, the project's keys
+over the user's. It is read only, and another plugin's rules never show; use it to show your
+findings at the severity the findings run gives them.
+
 ## Capabilities
 
 | Capability | Grants |
@@ -123,7 +129,9 @@ page:
     when the host names one. A panel that needs no events bundles none.
   - `App.vue` starts with `PanelFrame` (title, icon, the header's actions as `IconAction`s, the
     status line), then Nuxt UI components. Code in [syntax colours](devtools-panels#syntax-colours)
-    comes from `panel-ui/src/code/` (`CodeBlock`, `CodeEditor`). Tests run in Vitest with
+    comes from `panel-ui/src/code/` (`CodeBlock`, `CodeEditor`). Tabs go in `PanelTabs` of
+    panel-ui, a drop-in for `UTabs` with the same attributes, `v-model` and slots: one row that
+    scrolls sideways with back and forward buttons, never a scroll bar. Tests run in Vitest with
     `mountPanel`; `npm run test:e2e` in `panel-ui` loads the panels in headless Chromium inside the
     real sandbox and fails on any request or console message - a panel joins it with a spec in
     `panel-ui/scripts/e2e-panels/<plugin>.mjs`.
@@ -153,6 +161,10 @@ page:
   `{ type: 'result', id, ok: false, error }` with `error` one of `links.error.scheme` (not
   `http`/`https`), `links.error.invalid` (no valid web address), `links.error.gesture` (no click)
   or `links.error.busy` (too soon after the last link).
+- **Kept while hidden.** A panel that posts `{ "type": "keep" }` to the panels window has its
+  frame kept alive, hidden, while another panel is shown, until the panel leaves the list. It
+  grants nothing else. Use it for a panel that is slow to fill, so switching back to it is
+  instant; the [Todo panel](todo) sends it when it starts.
 
 A page script logs with `rbPlugin.log(level, ...values)` or its own `console`: the lines go to
 the rBrowser log and, with `console.showRbrowserMessages`, the shared console as `rBrowser: <plugin>` - never into the page's console, where they would pass for the page's. A script that
@@ -160,6 +172,36 @@ throws reports its stack. A request (`rbPlugin.send`) that gets no answer within
 `plugins.error.no_answer`; the host gives it up too and counts it as the plugin's failure, so a
 plugin that hangs is suspended. Keep one request in flight per view and ask nothing while there
 is nothing to show.
+
+### Overlays: one host, `rbPlugin.layers`
+
+Everything a page script draws over the page goes into the page's one `<rbrowser-layers>`
+element at the end of `<html>`, so DevTools' Elements panel shows one collapsed line for all of
+rBrowser's overlays (see [DevTools](devtools#rbrowsers-own-elements-and-contexts)). Draw in
+a host element of your own with a closed shadow root and hand it to `rbPlugin.layers`:
+
+```js
+const host = document.createElement(`rbrowser-${rbPlugin.id}`);
+const root = host.attachShadow({ mode: 'closed' });
+// ... draw into root ...
+rbPlugin.layers.add(host);          // instead of document.documentElement.append(host)
+rbPlugin.onStop(() => rbPlugin.layers.remove(host));
+```
+
+- `rbPlugin.layers.add(host)` finds or makes the container, puts the host into it and marks it
+  `data-rbrowser-plugin="<your id>"`; it answers false while the document has no root element
+  and after `onStop`. Call it again when your host is no longer `isConnected` (the page replaced
+  `<html>` or removed the container) - the container is made anew.
+- `rbPlugin.layers.remove(host)` takes the host out; the container goes with its last layer.
+- Style your host as before: `position: fixed` stays on the viewport, `position: absolute` at
+  `0,0` scrolls with the page - the container adds no box, stacking context or containing block.
+- Give the host `pointer-events: none` and only a real handle `auto`. The sync agent passes over
+  every event inside an `rbrowser-*` element, and "Inspect element" over every `rbrowser-*`
+  element and every one marked `data-rbrowser-plugin`, so the page's element under your layer is
+  the one inspected.
+- Bundled page scripts and code your component runs through `evaluate` (no `rbPlugin` there)
+  import the same logic from `plugins/web-common/src/layers.ts` (`addLayer(host, id)`,
+  `removeLayer(host)`).
 
 ## Nuxt UI panels for your plugin
 
@@ -208,6 +250,36 @@ that fails repeatedly is suspended; rBrowser and other plugins are never affecte
 - **Development mode** (**Settings › Plugins**, `plugins.developmentMode`) loads unsigned
   packages, marked as such.
 - Plugins in a project's `.rbrowser/plugins/` load only once the project is trusted.
+
+## Publishing a plugin repository
+
+People install your plugins from **Settings › Plugins › Catalog** once they add your repository
+([Catalog](plugins#catalog)):
+
+1. Make a repository key once: `rb-plugin-pack keygen --out <folder outside the repository>`;
+   store the PEM as the secret `REPOSITORY_SIGNING_KEY` and give people the printed public key.
+2. Sign your plugin on every version tag: `sdk/ci/plugin.yml` (secret `PLUGIN_SIGNING_KEY`)
+   attaches `<id>-<version>.rbplugin` to the tag's GitHub release.
+3. Copy `sdk/ci/repository.yml` to `.github/workflows/`, set `KEY_ID` and `TRUSTED_KEYS` (your
+   plugin key id and public key) and switch GitHub Pages to "GitHub Actions". The workflow lists
+   every signed package, signs `rbrowser-plugin-index.json` and publishes both; it signs again
+   once a month, because an index expires (`VALID_DAYS`, at most 366).
+4. People add `https://<owner>.github.io/<repository>/rbrowser-plugin-index.json` with your
+   public key in **Settings › Plugins › Catalog**.
+
+By hand: `rb-plugin-pack index <folder> --out rbrowser-plugin-index.json --key <pem>
+--key-id <id> --sequence <n> [--base-url <https://...>] [--validity-days <n>]
+[--trust <key_id>=<base64>]...`. The sequence must rise with every index (the workflows use the
+Unix time).
+
+A package that uses the id of a plugin shipping with rBrowser but another signing key is
+refused; such a plugin is updated only from the official catalog. An update must carry a higher
+version, and one signed with another key asks the person to confirm the new key first.
+
+The official catalog works the same way: the first-party plugins are published per release as
+`plugins-vX.Y.Z` on GitHub, and the catalog's index is
+`https://github.com/degoya/rBrowser/releases/download/plugin-index/rbrowser-plugin-index.json`,
+which only a stable release replaces.
 
 ## Texts
 

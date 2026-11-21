@@ -18,7 +18,8 @@ there while that plugin is enabled.
 | --- | --- | --- | --- | --- |
 | [`back`](#back) | Views and navigation | all | `view.back` | - |
 | [`forward`](#forward) | Views and navigation | all | `view.forward` | - |
-| [`navigate`](#navigate) | Views and navigation | all | `bookmarks.open`, `view.navigate` | - |
+| [`navigate`](#navigate) | Views and navigation | all | `view.edit_address`, `bookmarks.open`, `view.navigate` | - |
+| [`pseudo_locale`](#pseudo_locale) | Views and navigation | all | `overlays.pseudo_locale` | - |
 | [`reload`](#reload) | Views and navigation | all | `reload.all`, `reload.css_only` | - |
 | [`view_add`](#view_add) | Views and navigation | - | `view.add` | - |
 | [`view_add_size`](#view_add_size) | Views and navigation | - | `view.add_size` | - |
@@ -26,18 +27,22 @@ there while that plugin is enabled.
 | [`view_pop_in`](#view_pop_in) | Views and navigation | one view | `view.pop_in` | - |
 | [`view_pop_out`](#view_pop_out) | Views and navigation | one view | `view.pop_out` | - |
 | [`view_remove`](#view_remove) | Views and navigation | one view | `view.remove` | - |
+| [`views_force_state`](#views_force_state) | Views and navigation | all | `view.force_state.reset`, `view.force_state.set` | - |
 | [`views_list`](#views_list) | Views and navigation | - | - | - |
+| [`views_restore_last`](#views_restore_last) | Views and navigation | all | `views.restore_last` | - |
 | [`views_set_engine`](#views_set_engine) | Views and navigation | all | `view.set_engine` | - |
 | [`evaluate`](#evaluate) | Page | all | - | yes |
 | [`snapshot`](#snapshot) | Page | all | - | - |
 | [`console_logs`](#console_logs) | Console, network and errors | all | - | - |
 | [`errors`](#errors) | Console, network and errors | all | - | - |
 | [`network_requests`](#network_requests) | Console, network and errors | all | - | - |
+| [`animations_set`](#animations_set) | Breakpoints, emulation and layout | all | `overlays.animations` | - |
 | [`breakpoints_apply`](#breakpoints_apply) | Breakpoints, emulation and layout | - | `breakpoints.append_detected` | - |
 | [`breakpoints_detect`](#breakpoints_detect) | Breakpoints, emulation and layout | - | `breakpoints.analyze` | - |
 | [`canvas_place`](#canvas_place) | Breakpoints, emulation and layout | one view | `layout.canvas.place` | - |
-| [`canvas_zoom`](#canvas_zoom) | Breakpoints, emulation and layout | - | `canvas.zoom.fit`, `canvas.zoom.reset` | - |
-| [`emulation_set`](#emulation_set) | Breakpoints, emulation and layout | all | `emulation.reset_view`, `emulation.set`, `emulation.toggle_color_scheme`, `emulation.toggle_reduced_motion`, `view.emulate.cpu`, `view.emulate.geolocation`, `view.emulate.offline`, `view.emulate.timezone` | - |
+| [`canvas_zoom`](#canvas_zoom) | Breakpoints, emulation and layout | - | `canvas.zoom.reset` | - |
+| [`clock_set`](#clock_set) | Breakpoints, emulation and layout | - | `emulation.clock` | - |
+| [`emulation_set`](#emulation_set) | Breakpoints, emulation and layout | all | `emulation.reset_view`, `emulation.set`, `emulation.toggle_color_scheme`, `emulation.toggle_dir`, `emulation.toggle_reduced_motion`, `view.emulate.cpu`, `view.emulate.geolocation`, `view.emulate.offline`, `view.emulate.timezone` | - |
 | [`environment_set`](#environment_set) | Breakpoints, emulation and layout | - | `environments.select`, `environments.switch.1`, `environments.switch.2`, `environments.switch.3`, `environments.switch.4`, `environments.switch.5`, `environments.switch.6`, `environments.switch.7`, `environments.switch.8`, `environments.switch.9` | - |
 | [`layout_save_preset`](#layout_save_preset) | Breakpoints, emulation and layout | - | `layout.save_preset` | - |
 | [`layout_set`](#layout_set) | Breakpoints, emulation and layout | - | `layout.focus_mode`, `layout.focus_next`, `layout.focus_prev`, `layout.mode.canvas`, `layout.mode.grid`, `layout.mode.horizontal`, `layout.mode.split`, `layout.preset.1`, `layout.preset.2`, `layout.preset.3`, `layout.preset.4`, `layout.preset.5`, `layout.preset.6`, `layout.preset.7`, `layout.preset.8`, `layout.preset.9`, `layout.select_preset`, `layout.split.grow`, `layout.split.shrink`, `layout.split.swap` | - |
@@ -52,14 +57,20 @@ there while that plugin is enabled.
 | [`settings_get`](#settings_get) | Project and settings | - | `shortcuts.edit` | - |
 | [`settings_set`](#settings_set) | Project and settings | - | `performance.toggle_throttle` | yes |
 | [`app_info`](#app_info) | App | - | `app.about` | - |
+| [`app_perf`](#app_perf) | App | - | `debug.perf_counters` | - |
 | [`devtools_open`](#devtools_open) | App | one view | `devtools.open`, `devtools.toggle` | - |
 | [`diagnostics`](#diagnostics) | App | - | `diagnostics.create` | - |
 | [`plugins_list`](#plugins_list) | App | - | `plugins.list`, `settings.open_plugins` | - |
 | [`wsl_info`](#wsl_info) | App | - | `wsl.restart_helper` | - |
+| [`android_devices`](#android_devices) | android | - | - | - |
+| [`view_add_android`](#view_add_android) | android | - | `view.add_android` | - |
 | [`bookmarks_list`](#bookmarks_list) | bookmarks | - | - | - |
 | [`bookmarks_make_relative`](#bookmarks_make_relative) | bookmarks | - | `bookmarks.make_relative` | - |
+| [`bug_report`](#bug_report) | capture | all | `report.create` | yes |
 | [`checks_cancel`](#checks_cancel) | capture | - | `checks.cancel` | - |
+| [`checks_export`](#checks_export) | capture | - | `checks.export` | yes |
 | [`checks_run`](#checks_run) | capture | all | `checks.run_all` | - |
+| [`compare_engines`](#compare_engines) | capture | one view | `compare.engines` | - |
 | [`screenshot`](#screenshot) | capture | all | `capture.all_viewport`, `capture.element`, `capture.full_page`, `capture.overview`, `capture.views` | - |
 | [`session_assign`](#session_assign) | capture | all | `session.assign` | - |
 | [`session_clear`](#session_clear) | capture | - | `session.clear` | - |
@@ -68,6 +79,7 @@ there while that plugin is enabled.
 | [`devtools_inspect_at`](#devtools_inspect_at) | devtools | one view | `devtools.inspect_at` | - |
 | [`engine_restart`](#engine_restart) | engines | all | `engine.firefox.toggle`, `engine.restart`, `engine.webkit.toggle` | - |
 | [`engines_list`](#engines_list) | engines | - | - | - |
+| [`ios_devices`](#ios_devices) | engines | - | `ios.devices` | - |
 | [`env_compare`](#env_compare) | env_compare | all | `env.compare.run` | - |
 | [`env_compare_cancel`](#env_compare_cancel) | env_compare | - | `env.compare.cancel` | - |
 | [`env_compare_live`](#env_compare_live) | env_compare | one view | `env.compare.live` | - |
@@ -75,7 +87,7 @@ there while that plugin is enabled.
 | [`extension_install`](#extension_install) | extensions | - | - | yes |
 | [`extension_list`](#extension_list) | extensions | - | - | - |
 | [`extension_remove`](#extension_remove) | extensions | - | `extensions.remove` | yes |
-| [`flow_list`](#flow_list) | flows | - | - | - |
+| [`flow_list`](#flow_list) | flows | - | `panels.flows` | - |
 | [`flow_run`](#flow_run) | flows | all | `flows.rerun_last`, `flows.run`, `flows.run_all` | yes |
 | [`view_metrics`](#view_metrics) | metrics | all | - | - |
 | [`network_abort`](#network_abort) | network_debug | - | - | - |
@@ -84,14 +96,24 @@ there while that plugin is enabled.
 | [`network_continue`](#network_continue) | network_debug | - | - | yes |
 | [`network_repeat`](#network_repeat) | network_debug | - | - | yes |
 | [`panels_dock`](#panels_dock) | panels | - | `panels.close`, `panels.dock.bottom`, `panels.dock.left`, `panels.dock.right`, `panels.dock.toggle`, `panels.undock` | - |
+| [`plugins_catalog_list`](#plugins_catalog_list) | plugins | - | `plugins.catalog`, `plugins.check_updates` | - |
 | [`portal_devices`](#portal_devices) | portal | - | `portal.devices` | - |
 | [`portal_disconnect`](#portal_disconnect) | portal | - | `portal.disconnect` | - |
+| [`portal_present_status`](#portal_present_status) | portal | - | - | - |
+| [`portal_present_stop`](#portal_present_stop) | portal | - | `portal.present.stop` | - |
 | [`portal_stop`](#portal_stop) | portal | - | - | - |
 | [`recorder_export`](#recorder_export) | recorder | - | `recorder.export_flow`, `recorder.export_spec` | - |
-| [`recorder_start`](#recorder_start) | recorder | one view | `recorder.start` | - |
+| [`recorder_play`](#recorder_play) | recorder | all | `recorder.play`, `recorder.play_from` | yes |
+| [`recorder_start`](#recorder_start) | recorder | one view | `recorder.continue_from`, `recorder.start` | - |
+| [`recorder_step_add`](#recorder_step_add) | recorder | one view | `recorder.step_add` | - |
+| [`recorder_step_remove`](#recorder_step_remove) | recorder | - | - | - |
+| [`recorder_step_toggle`](#recorder_step_toggle) | recorder | - | `recorder.step_toggle` | - |
+| [`recorder_step_try`](#recorder_step_try) | recorder | one view | `recorder.step_try` | yes |
+| [`recorder_step_update`](#recorder_step_update) | recorder | - | - | - |
 | [`recorder_stop`](#recorder_stop) | recorder | - | `recorder.pause`, `recorder.stop` | - |
 | [`sitemap_cancel`](#sitemap_cancel) | sitemap | - | `sitemap.cancel` | - |
 | [`sitemap_capture`](#sitemap_capture) | sitemap | - | `sitemap.capture` | - |
+| [`sitemap_gallery`](#sitemap_gallery) | sitemap | - | `sitemap.gallery` | - |
 | [`sitemap_status`](#sitemap_status) | sitemap | - | `panels.sitemap` | - |
 | [`status_messages`](#status_messages) | status | - | - | - |
 | [`bus_send`](#bus_send) | sync | all | - | - |
@@ -101,16 +123,32 @@ there while that plugin is enabled.
 | [`scroll`](#scroll) | sync | all | - | - |
 | [`sync_set`](#sync_set) | sync | all | `sync.resync`, `sync.skip_next`, `sync.toggle`, `sync.toggle_focus`, `sync.toggle_scroll`, `sync.toggle_view`, `sync.toggle_view_navigation` | - |
 | [`type`](#type) | sync | all | - | - |
-| [`record_video`](#record_video) | video | all | `capture.video.toggle`, `capture.video.toggle_all` | - |
+| [`update_check`](#update_check) | updates | - | `update.check` | yes |
+| [`update_install`](#update_install) | updates | - | `update.install` | yes |
+| [`update_status`](#update_status) | updates | - | - | - |
+| [`record_video`](#record_video) | video | all | `capture.video.pause`, `capture.video.toggle`, `capture.video.toggle_all` | - |
+| [`video_list`](#video_list) | video | - | - | - |
 | [`visual_baseline_update`](#visual_baseline_update) | visual | all | `visual.baseline_update` | - |
 | [`visual_compare`](#visual_compare) | visual | all | `visual.compare` | - |
 | [`a11y_check`](#a11y_check) | Plugin: Accessibility (axe) | all | `plugin.a11y_axe.check` | - |
+| [`api_bench`](#api_bench) | Plugin: API client | all | - | - |
+| [`api_code`](#api_code) | Plugin: API client | all | - | - |
+| [`api_collections`](#api_collections) | Plugin: API client | all | - | - |
+| [`api_history`](#api_history) | Plugin: API client | all | - | - |
+| [`api_panel`](#api_panel) | Plugin: API client | all | - | - |
+| [`api_report`](#api_report) | Plugin: API client | all | - | - |
+| [`api_run`](#api_run) | Plugin: API client | all | - | - |
+| [`api_run_collection`](#api_run_collection) | Plugin: API client | all | - | - |
 | [`color_contrast`](#color_contrast) | Plugin: Colour picker | all | - | - |
 | [`color_measure_text`](#color_measure_text) | Plugin: Colour picker | all | `plugin.color_picker.measure_text` | - |
 | [`color_palette`](#color_palette) | Plugin: Colour picker | all | - | - |
 | [`color_sample`](#color_sample) | Plugin: Colour picker | all | `plugin.color_picker.pick` | - |
+| [`consent_check`](#consent_check) | Plugin: Consent check | all | `plugin.consent_check.check` | - |
 | [`sharedconsole_exec`](#sharedconsole_exec) | Plugin: Console | all | `plugin.console.exec` | yes |
 | [`sharedconsole_grouped`](#sharedconsole_grouped) | Plugin: Console | all | `plugin.console.clear` | - |
+| [`containers_analyze`](#containers_analyze) | Plugin: Container queries | all | `plugin.container_queries.analyze` | - |
+| [`containers_overlay`](#containers_overlay) | Plugin: Container queries | all | `plugin.container_queries.overlay` | - |
+| [`containers_resize`](#containers_resize) | Plugin: Container queries | all | - | - |
 | [`coverage_file`](#coverage_file) | Plugin: Coverage | all | - | - |
 | [`coverage_get`](#coverage_get) | Plugin: Coverage | all | `plugin.coverage.run_load` | - |
 | [`coverage_start`](#coverage_start) | Plugin: Coverage | all | `plugin.coverage.start` | - |
@@ -122,15 +160,30 @@ there while that plugin is enabled.
 | [`fonts_list`](#fonts_list) | Plugin: Fonts | all | - | - |
 | [`fonts_mark`](#fonts_mark) | Plugin: Fonts | all | - | - |
 | [`fonts_preview`](#fonts_preview) | Plugin: Fonts | all | - | - |
+| [`autofill_capture`](#autofill_capture) | Plugin: Form autofill | all | `plugin.form_autofill.capture` | - |
+| [`autofill_delete`](#autofill_delete) | Plugin: Form autofill | all | - | - |
 | [`autofill_fill`](#autofill_fill) | Plugin: Form autofill | all | `plugin.form_autofill.fill_valid`, `plugin.form_autofill.fill_invalid` | - |
+| [`autofill_presets`](#autofill_presets) | Plugin: Form autofill | all | - | - |
+| [`autofill_rename`](#autofill_rename) | Plugin: Form autofill | all | - | - |
+| [`autofill_save`](#autofill_save) | Plugin: Form autofill | all | - | - |
 | [`fwdevtools_active_view`](#fwdevtools_active_view) | Plugin: Framework DevTools | all | - | - |
 | [`fwdevtools_send`](#fwdevtools_send) | Plugin: Framework DevTools | all | - | yes |
+| [`html_validate`](#html_validate) | Plugin: HTML validation | all | `plugin.html_validate.validate` | - |
 | [`imageoverlay_designs`](#imageoverlay_designs) | Plugin: Image overlay | all | - | - |
 | [`imageoverlay_set`](#imageoverlay_set) | Plugin: Image overlay | all | `plugin.image_overlay.toggle` | - |
 | [`lighthouse_cancel`](#lighthouse_cancel) | Plugin: Lighthouse | all | - | - |
+| [`lighthouse_reports`](#lighthouse_reports) | Plugin: Lighthouse | all | `plugin.lighthouse.open_report` | - |
 | [`lighthouse_run`](#lighthouse_run) | Plugin: Lighthouse | all | `plugin.lighthouse.run` | - |
 | [`lighthouse_status`](#lighthouse_status) | Plugin: Lighthouse | all | - | - |
+| [`livecss_clear`](#livecss_clear) | Plugin: Live CSS | all | - | - |
+| [`livecss_set`](#livecss_set) | Plugin: Live CSS | all | `plugin.live_css.toggle` | yes |
+| [`load_compare`](#load_compare) | Plugin: Load test | all | - | - |
+| [`load_panel`](#load_panel) | Plugin: Load test | all | - | - |
+| [`load_report`](#load_report) | Plugin: Load test | all | - | - |
+| [`load_reports`](#load_reports) | Plugin: Load test | all | - | - |
 | [`networkpanel_abort`](#networkpanel_abort) | Plugin: Network | all | - | - |
+| [`networkpanel_api_open`](#networkpanel_api_open) | Plugin: Network | all | - | - |
+| [`networkpanel_api_save`](#networkpanel_api_save) | Plugin: Network | all | - | - |
 | [`networkpanel_body`](#networkpanel_body) | Plugin: Network | all | - | - |
 | [`networkpanel_breakpoint_add`](#networkpanel_breakpoint_add) | Plugin: Network | all | - | - |
 | [`networkpanel_breakpoint_enable`](#networkpanel_breakpoint_enable) | Plugin: Network | all | - | - |
@@ -140,6 +193,8 @@ there while that plugin is enabled.
 | [`networkpanel_compose`](#networkpanel_compose) | Plugin: Network | all | - | yes |
 | [`networkpanel_continue`](#networkpanel_continue) | Plugin: Network | all | - | yes |
 | [`networkpanel_debug`](#networkpanel_debug) | Plugin: Network | all | - | - |
+| [`networkpanel_endpoints`](#networkpanel_endpoints) | Plugin: Network | all | - | - |
+| [`networkpanel_endpoints_check`](#networkpanel_endpoints_check) | Plugin: Network | all | `plugin.network_panel.endpoints_check` | - |
 | [`networkpanel_har_export`](#networkpanel_har_export) | Plugin: Network | all | `plugin.network_panel.har_export` | - |
 | [`networkpanel_har_import`](#networkpanel_har_import) | Plugin: Network | all | - | yes |
 | [`networkpanel_list`](#networkpanel_list) | Plugin: Network | all | - | - |
@@ -152,9 +207,11 @@ there while that plugin is enabled.
 | [`networkpanel_session_open`](#networkpanel_session_open) | Plugin: Network | all | - | - |
 | [`networkpanel_session_save`](#networkpanel_session_save) | Plugin: Network | all | - | - |
 | [`networkpanel_sessions_list`](#networkpanel_sessions_list) | Plugin: Network | all | - | - |
+| [`outline_breakpoint_diff`](#outline_breakpoint_diff) | Plugin: Outline | all | `plugin.outline.breakpoint_diff` | - |
 | [`outline_check_links`](#outline_check_links) | Plugin: Outline | all | - | - |
 | [`outline_get`](#outline_get) | Plugin: Outline | all | `plugin.outline.check` | - |
 | [`outline_mark`](#outline_mark) | Plugin: Outline | all | - | - |
+| [`outline_reading_order`](#outline_reading_order) | Plugin: Outline | all | `plugin.outline.reading_order` | - |
 | [`overlay_overflow`](#overlay_overflow) | Plugin: Overlays | all | - | - |
 | [`overlay_set`](#overlay_set) | Plugin: Overlays | all | `plugin.overlays.outlines`, `plugin.overlays.overflow`, `plugin.overlays.highlight`, `plugin.overlays.stacking`, `plugin.overlays.scrollbars`, `plugin.overlays.text_spacing`, `plugin.overlays.target_size`, `plugin.overlays.small_text`, `plugin.overlays.focus_tracking`, `plugin.overlays.force_state`, `plugin.overlays.content_chaos`, `plugin.overlays.placeholdifier`, `plugin.overlays.css_off`, `plugin.overlays.js_off`, `plugin.overlays.images_off`, `plugin.overlays.tab_order`, `plugin.overlays.off` | - |
 | [`overlay_state`](#overlay_state) | Plugin: Overlays | all | - | - |
@@ -162,10 +219,14 @@ there while that plugin is enabled.
 | [`peek_inspect`](#peek_inspect) | Plugin: Peek | all | - | - |
 | [`pwa_check`](#pwa_check) | Plugin: PWA check | all | `plugin.pwa_check.check` | - |
 | [`pwa_icon`](#pwa_icon) | Plugin: PWA check | all | - | - |
+| [`images_check`](#images_check) | Plugin: Responsive images | all | `plugin.responsive_images.check` | - |
+| [`images_mark`](#images_mark) | Plugin: Responsive images | all | - | - |
 | [`rulers_set`](#rulers_set) | Plugin: Rulers and guides | all | `plugin.rulers_guides.toggle`, `plugin.rulers_guides.grid`, `plugin.rulers_guides.columns` | - |
 | [`shot_annotate`](#shot_annotate) | Plugin: Screenshot editor | all | - | - |
 | [`shot_list`](#shot_list) | Plugin: Screenshot editor | all | - | - |
 | [`shot_load`](#shot_load) | Plugin: Screenshot editor | all | - | - |
+| [`headers_check`](#headers_check) | Plugin: Security headers | all | `plugin.security_headers.check` | - |
+| [`headers_compare`](#headers_compare) | Plugin: Security headers | all | `plugin.security_headers.compare_environments` | - |
 | [`seo_check`](#seo_check) | Plugin: SEO | all | `plugin.seo.check`, `plugin.seo.hreflang`, `plugin.seo.parity`, `plugin.seo.check_wellknown` | - |
 | [`seo_social_preview`](#seo_social_preview) | Plugin: SEO | all | `plugin.seo.social_preview` | - |
 | [`simulator_set`](#simulator_set) | Plugin: Simulators | all | `plugin.simulators.pick` | - |
@@ -176,6 +237,15 @@ there while that plugin is enabled.
 | [`snippets_save`](#snippets_save) | Plugin: Snippets | all | - | yes |
 | [`storage_get`](#storage_get) | Plugin: Storage | all | - | - |
 | [`storage_set`](#storage_set) | Plugin: Storage | all | - | - |
+| [`structureddata_inspect`](#structureddata_inspect) | Plugin: Structured data | all | `plugin.structured_data.check` | - |
+| [`todo_add`](#todo_add) | Plugin: Todo | all | - | - |
+| [`todo_archive`](#todo_archive) | Plugin: Todo | all | `plugin.todo.archive` | - |
+| [`todo_edit`](#todo_edit) | Plugin: Todo | all | - | - |
+| [`todo_list`](#todo_list) | Plugin: Todo | all | - | - |
+| [`todo_toggle`](#todo_toggle) | Plugin: Todo | all | - | - |
+| [`sweep_cancel`](#sweep_cancel) | Plugin: Width sweep | all | `plugin.width_sweep.cancel` | - |
+| [`sweep_run`](#sweep_run) | Plugin: Width sweep | all | `plugin.width_sweep.run` | - |
+| [`sweep_show`](#sweep_show) | Plugin: Width sweep | all | `plugin.width_sweep.show` | - |
 
 ## Views and navigation
 
@@ -206,12 +276,27 @@ Go forward in the history of the targeted views and answer their final URLs. tar
 Load a URL (http or https, or a file: URL of a file inside the open project; other schemes are refused) in the targeted views and wait for the loads to finish (setting mcp.navigationTimeoutMs). Answers settled, per view reached its final URL after redirects, skipped (views of "all" whose navigation is decoupled) and failed. target: "all" (default), a view id or a breakpoint id.
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
-- **Command:** `bookmarks.open` (Open bookmark), `view.navigate` (Go to address)
+- **Command:** `view.edit_address` (Edit the address of a decoupled view), `bookmarks.open` (Open bookmark), `view.navigate` (Go to address)
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `url` | string | yes | The address, http(s) or a file inside the open project (no other scheme, no link); `example.test` becomes `https://example.test/`. |
 | `target` | integer or string | no | `"all"` (default), a view id, or a breakpoint id (every view showing it). |
+
+### `pseudo_locale`
+
+Pseudo-localise the page's texts in the targeted views, live and without a reload: every text node longer by factor (1 to 3, default the user's 1.4), letters accented, [ ] marking its edges, optionally running right to left - a localisation stress test of the layout in every breakpoint. Input values, script, style, code, pre and editable content keep their text, and the sync keeps working: the selectors read the original texts. on: false puts the original texts back. Chromium views only; Firefox and WebKit views come back as unsupported. dir and lang of <html> are emulation_set fields. target: "all", a view id or a breakpoint id; default the active view. Answers { on, views, unsupported }.
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `overlays.pseudo_locale` (Switch the pseudo-localisation of the page)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | integer or string | no | `"all"`, a view id or a breakpoint id; the active view when absent. |
+| `on` | boolean | no | On (the default) or off. |
+| `factor` | number | no | How much longer each text gets, 1 to 3; the user's `emulation.pseudoLocale.factor` (1.4) when absent. |
+| `accents` | boolean | no | Accented letters; the user's setting when absent. |
+| `rtl` | boolean | no | The texts also run right to left; the user's setting when absent. |
 
 ### `reload`
 
@@ -248,8 +333,8 @@ Add a view of a new size or of a device preset: pass width and height (dpr optio
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `width` | integer | no | Width in CSS px, 1 to 16384; with `height`, unless `device` is given. |
-| `height` | integer | no | Height in CSS px, 1 to 16384. |
+| `width` | integer | no | Width in CSS px, 1 to 10000; with `height`, unless `device` is given. |
+| `height` | integer | no | Height in CSS px, 1 to 10000. |
 | `device` | string | no | A device preset's id (`devices_list`) instead of `width` and `height`: the view gets the preset's size, pixel ratio, user agent and touch. |
 | `name` | string | no | The breakpoint's id (letters, digits, `-`, `_`, `.`); `size-<width>x<height>` or the device's id when absent. |
 | `dpr` | number | no | A device pixel ratio, above 0 and at most 10; not with `device`. |
@@ -258,7 +343,7 @@ Add a view of a new size or of a device preset: pass width and height (dpr optio
 
 ### `view_page_zoom`
 
-Zoom the page inside the targeted views as Chrome's Ctrl+Plus, Ctrl+Minus and Ctrl+0 do (Chromium's page zoom, not the grid's zoom of a cell). A zoomed page lays out at another CSS width than its breakpoint's, so breakpoints apply differently; the view's label strip shows the level. level: a factor (1 = 100 %, 0.25 to 5), "in" or "out" for one of Chromium's steps (25 % to 500 %); 100 % when absent. With the user setting views.pageZoom.sync every view takes the level; Chromium keeps a zoom per site, so views of one session on the same host zoom together. Only Chromium views zoom. target: "all", a view id or a breakpoint id; default the active view. Answers views: [{ view, level, percent }].
+Zoom the page inside the targeted views as Chrome's Ctrl+Plus, Ctrl+Minus and Ctrl+0 do (Chromium's page zoom, not the grid's zoom of a cell). A zoomed page lays out at another CSS width than its breakpoint's, so breakpoints apply differently; the view's label strip shows the level. level: a factor (1 = 100 %, 0.25 to 5), "in" or "out" for one of Chromium's steps (25 % to 500 %); 100 % when absent. With the user setting views.pageZoom.sync every view takes the level; Chromium keeps a zoom per site, so views of one session on the same host zoom together. Chromium views zoom; a Firefox view zooms its Chromium stand-in in the grid only - Firefox's own window keeps the zoom its own keys and wheel give it; WebKit views do not zoom. target: "all", a view id or a breakpoint id; default the active view. Answers views: [{ view, level, percent }].
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `view.page_zoom.in` (Page zoom: zoom the page of the active view in), `view.page_zoom.out` (Page zoom: zoom the page of the active view out), `view.page_zoom.reset` (Page zoom: set the page of the active view back to 100%)
@@ -301,6 +386,23 @@ Remove one view (target: a view id or breakpoint id, default the active view) fr
 | --- | --- | --- | --- |
 | `target` | integer or string | no | One view: a view id or a breakpoint id shown once; the active view when absent. |
 
+### `views_force_state`
+
+Force CSS pseudo-class states on a page element so it stays styled as hovered, focused or active while nothing touches it - e.g. keep a CSS hover menu (li:hover > ul) open in every view to measure or screenshot it. Chromium's CSS.forcePseudoState: hover, active and focus-within reach every ancestor too, as a real hover does; menus that open only through JavaScript (mouseenter) do not react. The element: a point (x, y in CSS px of the page's viewport, in `view`; rBrowser's own overlays are passed over) - the same element is found in the other targeted views by the sync's selectors - or a CSS selector, matched in each view. states: hover, active, focus, focus-visible, focus-within, visited, target; default ["hover"], [] takes the element's back. clear: true takes the element's states back, or without point and selector every forced state of the target (default then every view). States stay until cleared or the page navigates; the status bar says while states are forced. Only Chromium views. target: "all", a view id or a breakpoint id; default the active view. Answers views: [{ view, states } \| { view, missing: true } \| { view, error }] and forced: the views with forced states.
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `view.force_state.reset` (Force state: take back every forced pseudo-class state), `view.force_state.set` (Force state: keep :hover on the element you click next)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | integer or string | no | `"all"`, a view id or a breakpoint id: the views to force in; the active view when absent (every view for a `clear` without an element). |
+| `states` | array of string | no | The states the element gets, replacing what it had: `hover`, `active`, `focus`, `focus-visible`, `focus-within`, `visited`, `target` (with or without the colon); `["hover"]` when absent, `[]` takes the element's states back. |
+| `selector` | string | no | A CSS selector: its first match in each targeted view. |
+| `x` | number | no | The point's x in CSS px of the page's viewport (with `y`), in `view`. |
+| `y` | number | no | The point's y in CSS px of the page's viewport (with `x`), in `view`. |
+| `view` | integer | no | The view the point is in; the same element is found in the other targeted views. The target's view when it is one, else the active view. |
+| `clear` | boolean | no | `true`: take states back - the element's, or with neither point nor selector every forced state of the target. |
+
 ### `views_list`
 
 List the views of the grid in grid order: id (the `target` of every view tool), label, breakpoint (null after a free size), cellBreakpoint, engine, width, height, dpr, scale, url, title, loading, session and cell; desync (null while the view is in sync, else the reason, the event and the selector that failed), syncNavigation (whether the view follows the active view's navigation), detached (the view is in a window of its own, view_pop_out), range (the widths the view stands for among the breakpoints of the config, as its breakpoint bar shows them: from - 0 for the smallest breakpoint - and to, null for the largest), external (a Firefox or WebKit view in a window of its own) with its status, externalWindow (open while that window runs or is starting, closed when the person closed it, it crashed or could not start; engine_restart opens it again) and embedded (true while that window sits in its grid cell, setting engines.external.embed; false while it is a window of its own); frameworks (what the page runs of Vue and React while their Framework DevTools are not off: per framework version, hook - rBrowser's DevTools hook is in the document - and devtools - the framework talks to it; {} when none).
@@ -310,9 +412,20 @@ List the views of the grid in grid order: id (the `target` of every view tool), 
 
 No parameters.
 
+### `views_restore_last`
+
+Open in the targeted views the pages they showed when rBrowser last closed (kept per view in the project's browser profile on this computer, never in the project files): a page that lay under an environment opens under the environment in effect now, any other page at its URL, and a view whose navigation was decoupled is decoupled again. A view of a breakpoint that is gone, or with nothing kept, stays where it is. The setting startup.restore = last does this at every start. target: "all", a view id or a breakpoint id; default every view. Answers views (the views that open their last page), decoupled (the views decoupled again) and stored (false when no last session is kept); never a URL.
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `views.restore_last` (Open the pages of the last session)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | integer or string | no | `"all"`, a view id or a breakpoint id; every view when absent. |
+
 ### `views_set_engine`
 
-Set the engine of the targeted views (target: "all", a view id or a breakpoint id; default the active view) to chromium, firefox or webkit. The engine is written as breakpoints[].engine of each view's breakpoint into file local (config.local.json, the default) or project (config.json, shared with the team), the config is read again and the view follows - Firefox and WebKit in external windows. An engine that cannot run (Firefox not found, WebKit not installed) is refused with the reason. Answers per view { view, breakpoint, engine, file, changed } - changed is false when a config.local.json entry of the breakpoint shadows a project write - or { view, failed } for a view without a breakpoint of the config; target all is one write and one reload.
+Set the engine of the targeted views (target: "all", a view id or a breakpoint id; default the active view) to chromium, firefox, webkit, safari (the real Safari, macOS only; a Safari view follows the active view and never leads) or ios (Mobile Safari on the iOS Simulator or a connected iPhone or iPad, macOS only; iosDevice names a model such as "iPhone 16" or a udid from ios_devices; it follows and never leads, its size is the device's). The engine is written as breakpoints[].engine of each view's breakpoint into file local (config.local.json, the default) or project (config.json, shared with the team), the config is read again and the view follows - Firefox and WebKit in external windows. An engine that cannot run (Firefox not found, WebKit not installed, Safari outside macOS or with remote automation off, iOS without Xcode and without a device) is refused with the reason. Answers per view { view, breakpoint, engine, file, changed, iosDevice? } - changed is false when a config.local.json entry of the breakpoint shadows a project write - or { view, failed } for a view without a breakpoint of the config; target all is one write and one reload.
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `view.set_engine` (Choose the engine of the active view…)
@@ -320,8 +433,9 @@ Set the engine of the targeted views (target: "all", a view id or a breakpoint i
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `target` | integer or string | no | `"all"`, a view id or a breakpoint id; the active view when absent. |
-| `engine` | `"chromium"` or `"firefox"` or `"webkit"` | yes | `chromium`, `firefox` or `webkit`. |
+| `engine` | `"chromium"` or `"firefox"` or `"webkit"` or `"safari"` or `"ios"` | yes | `chromium`, `firefox`, `webkit`, `safari` or `ios` (both macOS only). |
 | `file` | string | no | `local` (`config.local.json`, personal, the default) or `project` (`config.json`, shared with the team). |
+| `iosDevice` | string | no | With engine `ios`: a simulator model (`iPhone 16`) or a udid from `ios_devices`; absent, engines.ios.defaultSimulator or the connected device. |
 
 ## Page
 
@@ -386,7 +500,7 @@ The uncaught exceptions of the targeted views: text, url, line, column, time; ne
 
 ### `network_requests`
 
-The network requests of the targeted views: url, method, resourceType, status, mimeType, fromCache, size, time, durationMs, failed - never headers or bodies; newest last. failedOnly keeps failures and HTTP errors, limit caps per view (default 100), clear empties the buffer. Buffer size: setting mcp.networkRequestLimit.
+The network requests of the targeted views: url, method, resourceType, status, mimeType, fromCache, size, decodedSize, time, durationMs, failed, response (ttfbMs, encoding, cacheControl, expires, etag, lastModified) - never headers or bodies; newest last. failedOnly keeps failures and HTTP errors, limit caps per view (default 100), clear empties the buffer. Buffer size: setting mcp.networkRequestLimit. Requests are collected from the first call on (from the start with the setting mcp.collectNetwork): a first call answers nothing yet - reload the page, then call again.
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** none - a read: the network buffer of the views
@@ -400,6 +514,19 @@ The network requests of the targeted views: url, method, resourceType, status, m
 | `clear` | boolean | no | Empty the buffers after reading. Default: `false`. |
 
 ## Breakpoints, emulation and layout
+
+### `animations_set`
+
+Slow down, stop or step the animations of the targeted Chromium views - CSS animations and transitions and Web Animations on the document timeline (Animation.setPlaybackRate) - for screenshots and visual diffs that do not depend on timing: rate 0 stops them, 0.1 is 10 %, 0.25 is 25 %, 1 normal (up to 10); stepMs moves stopped animations that many ms on, one step at a time. The rate holds across navigations and screenshots until it is set again. target: "all", a view id or a breakpoint id; default every view. Firefox and WebKit views are listed as unsupported. Answers rate (or step and moved), views, failed: [{ view, error }] and unsupported: [{ view, reason }].
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `overlays.animations` (Animations: stopped, slower or normal in every view)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | integer or string | no | `"all"`, a view id or a breakpoint id; every view when absent. |
+| `rate` | number | no | The animation rate: 0 stops them, 0.1 is 10 %, 1 normal, up to 10. |
+| `stepMs` | integer | no | Moves stopped animations this many ms on (1 to 60000) instead of setting a rate. |
 
 ### `breakpoints_apply`
 
@@ -445,23 +572,36 @@ Canvas layout: move one view (target: a view id or breakpoint id, default the ac
 Canvas layout: zoom the canvas. level is the active view's page zoom - 1 shows its page at its real size (100 %), 0.5 at half, at most 2 (the largest view stays at 200 % at most) - or "fit" for every view in sight; 100 % when absent. The active view stays in the middle of the area. Answers { level }, the level set. Fails outside the canvas layout.
 
 - **Target:** none - acts on the canvas camera
-- **Command:** `canvas.zoom.fit` (Canvas: zoom to fit every view), `canvas.zoom.reset` (Canvas: zoom to 100 %)
+- **Command:** `canvas.zoom.reset` (Canvas: zoom to 100 %)
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `level` | number or string | no | The page zoom of the active view (1 = 100 %, 0.5 = 50 %, at most 2), or `"fit"` for every view in sight; 100 % when absent. |
 
+### `clock_set`
+
+Set the clock the pages read in every Chromium view at once - Date (new Date(), Date.now()) and Intl.DateTimeFormat without a date - to check calendars, countdowns and "3 days ago" alike in every breakpoint: time starts it (2026-12-24T10:00 is each page's local time, its emulated time zone included; 2026-12-24T09:00:00Z or an offset is one moment for every view; now), speed 0 holds it fixed, 1 runs it in real time, more runs it faster; speed alone changes the running clock from its current time. reset: true gives every view the real time back. Timers, performance.now() and requestAnimationFrame stay real; the clock holds across navigations and reaches the page already shown, but a page that read the time once shows the new one after a reload. One clock for all views, so it takes no target; Firefox and WebKit views keep the real time and are listed as unsupported. Answers clock ({ start, local, speed } or null), views, failed: [{ view, error }] and unsupported: [{ view, reason }].
+
+- **Target:** none - acts on the clock of every view: one for all, as the sync keeps them
+- **Command:** `emulation.clock` (Clock: set the time the pages read in every view, or the real time again)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | string | no | Where the clock starts: `2026-12-24T10:00` (each page's local time, its emulated time zone included), `2026-12-24T09:00:00Z` or with an offset (one moment for every view), `2026-12-24` (midnight) or `now`. Absent with `speed`: the running clock goes on. |
+| `speed` | number | no | How fast it runs: 0 fixed, 1 real time, up to 100. Absent: the running clock's speed, else the setting `emulation.clock.speed` (0 by default). |
+| `reset` | boolean | no | `true`: every view gets the real time back; alone. |
+
 ### `emulation_set`
 
-Change the emulation of the targeted views live ("all", a view id or a breakpoint id; default the active view): fields as in a breakpoint's emulation. Answers the views changed and whether a reload is needed.
+Change the emulation of the targeted views live ("all", a view id or a breakpoint id; default the active view): fields as in a breakpoint's emulation - dir (ltr, rtl, auto) and lang (BCP 47) set <html dir> and <html lang> of the page without a reload (Chromium views); null for colorScheme, dir or lang drops the live override. Answers the views changed and whether a reload is needed.
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
-- **Command:** `emulation.reset_view` (Reset the view's emulation to its breakpoint), `emulation.set` (Set emulation), `emulation.toggle_color_scheme` (Switch the colour scheme (light/dark)), `emulation.toggle_reduced_motion` (Switch reduced motion), `view.emulate.cpu` (Switch CPU throttling), `view.emulate.geolocation` (Switch the emulated location), `view.emulate.offline` (Switch offline), `view.emulate.timezone` (Switch the emulated time zone)
+- **Command:** `emulation.reset_view` (Reset the view's emulation to its breakpoint), `emulation.set` (Set emulation), `emulation.toggle_color_scheme` (Switch the colour scheme (light/dark)), `emulation.toggle_dir` (Switch the page's text direction (right to left)), `emulation.toggle_reduced_motion` (Switch reduced motion), `view.emulate.cpu` (Switch CPU throttling), `view.emulate.geolocation` (Switch the emulated location), `view.emulate.offline` (Switch offline), `view.emulate.timezone` (Switch the emulated time zone)
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `target` | integer or string | no | `"all"`, a view id or a breakpoint id; the active view when absent. |
-| `fields` | object | no | The emulation fields to set (a breakpoint's `emulation` in the config: colorScheme, reducedMotion, userAgent, locale, timezone, network, ...); absent fields stay. Default: `{}`. |
+| `fields` | object | no | The emulation fields to set (a breakpoint's `emulation` in the config: colorScheme, reducedMotion, userAgent, locale, timezone, network, dir, lang, ...); absent fields stay; `null` for colorScheme, dir or lang drops the live override. Default: `{}`. |
 
 ### `environment_set`
 
@@ -540,7 +680,7 @@ Add a breakpoint to the project config: breakpoint as in breakpoints[] (id, widt
 
 ### `breakpoint_remove`
 
-Remove a breakpoint from the project config by id. Refused when the layout still names it (the check says where).
+Remove a breakpoint from the project config by id, with every reference to it in both project files (layout cells, hidden views, split and canvas fields, a preset's focus, envCompare.breakpoints). Checked before it is written; the answer counts the references removed.
 
 - **Target:** none - acts on the project config
 - **Command:** none - edits the project config as the settings window does; no command removes a breakpoint
@@ -651,6 +791,17 @@ rBrowser's version, commit, build time and platform, the engine versions (CEF/Ch
 
 No parameters.
 
+### `app_perf`
+
+rBrowser's timing counters (release builds too; setting performance.counters): per counter name, count, window (samples covered, at most window), p50Ms, p95Ms, maxMs and meanMs, plus enabled and uptimeMs. Counters: sync.wait (event routed to replay start), sync.replay.<engine> (routed to replay answered; chromium is K1, firefox and webkit K11), sync.navigation (a load sync gave until it committed), plugin.wait and plugin.call, ipc.query (shell query to answer), startup.firstView (process start to the first view's first load). reset: true empties the counters after the answer.
+
+- **Target:** none - acts on the app's timing counters
+- **Command:** `debug.perf_counters` (Show the timing counters)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `reset` | boolean | no | Empty every counter after the answer, so the next call measures afresh (the start-up time stays). |
+
 ### `devtools_open`
 
 Open DevTools for one view (target: a view id or breakpoint id, default the active view); mode docked-bottom, docked-right or window (default the setting).
@@ -676,7 +827,7 @@ Write the diagnostics ZIP (logs, crash dumps, versions, the masked config) into 
 
 ### `plugins_list`
 
-List the installed plugins - loaded, disabled and refused: id, name, version, description, source (bundled, user, project), signature, state (with the reason when one did not load), permissions, MCP prefix, tools and the number of commands and settings. Installing, enabling or trusting a plugin is a person's decision in rBrowser, never over MCP.
+List the installed plugins - loaded, disabled and refused: id, name, version, description, source (bundled, user, project), signature, state (with the reason when one did not load), permissions, MCP prefix, tools and the number of commands and settings; `missing` names the plugins the project's config uses that are not installed, `available` the bundled first-party plugins not chosen. Installing, enabling or trusting a plugin is a person's decision in rBrowser (the first-run wizard or Settings > Plugins > Catalog), never over MCP.
 
 - **Target:** none - acts on the plugins
 - **Command:** `plugins.list` (List plugins), `settings.open_plugins` (Open the plugin list)
@@ -693,6 +844,28 @@ WSL: the installed distributions, the one in use, its networking mode (mirrored 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `action` | string | no | `info` (default) or `restart` (the helper, then the report). |
+
+## android
+
+### `android_devices`
+
+The Android devices on USB that adb sees, for Android views (Chrome on the device over ADB): enabled (engines.android.enabled, off by default - only the person switches it on), adb (the program in use and where it was found: setting, path, androidHome, sdkRoot, usualSdk or managed) and per device its serial, state (device, unauthorized - allow USB debugging on the device -, offline, noPermissions), model, ready and the breakpoint id a view of it gets (android-<serial>). reason says why nothing is listed (off, no adb). A read: it never downloads adb.
+
+- **Target:** none - acts on the USB devices adb sees
+- **Command:** none - a read: the USB devices adb sees; view.add_android adds one
+
+No parameters.
+
+### `view_add_android`
+
+Add an Android device on USB as a view: Chrome on the device over ADB with its DevTools port forwarded to 127.0.0.1 only, at the device's own size (no width emulation; the label says device size), as the breakpoint android-<serial> in config.local.json. serial from android_devices; without it the one ready device. The view follows the navigations of the grid; screenshot works on it. Answers the breakpoint, width, height, dpr, added, changed and serial. Refused with android.disabled (engines.android.enabled is off - the person's switch), android.no_adb (no adb found; the person sets engines.android.adbPath or downloads the Platform Tools in rBrowser - never over MCP), android.no_device or android.device_not_ready (with the reason, e.g. USB debugging not allowed).
+
+- **Target:** none - acts on an Android device: a breakpoint of its own in the project config
+- **Command:** `view.add_android` (Add an Android device as a view…)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `serial` | string | no | The device's serial from android_devices; the one ready device when absent. |
 
 ## bookmarks
 
@@ -716,6 +889,19 @@ No parameters.
 
 ## capture
 
+### `bug_report`
+
+Write a bug report of the views for a ticket: a screenshot of each view (password fields blacked out), the overview, the console errors and warnings and the failed requests (status 400 and above, aborted) deduplicated over the views, page, environment, breakpoint, size, emulation, engine and rBrowser version - as report.md (relative image paths, to paste into a ticket) and report.zip in a new folder below the project's .rbrowser/out/reports/ (or the folder the person chose, report.folder). The setting report.include picks the parts. While the person's setting report.preview is on (the default), the report waits until the person saves it in the preview of its texts; cancelled, nothing is saved and the call fails. Every text is masked: query values, credentials, cookie and header values never reach the report; request headers and bodies are never read. target: "all" (default), a view id or a breakpoint id; note: what went wrong. Answers { path, markdown, zip } - the paths only, never the content. Needs an open project; nothing leaves the machine.
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `report.create` (Create a bug report)
+- **Guarded:** Writes only a new folder below the project's .rbrowser/out/reports/ (a link on the way is refused) and answers its paths, never the content; every text is masked and request headers and bodies are never read.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | integer or string | no | `"all"` (every view, the default), a view id or a breakpoint id. |
+| `note` | string | no | What went wrong, in one or two sentences (at most 2000 characters); masked like the rest and written into report.md. |
+
 ### `checks_cancel`
 
 Cancel the check run in progress (checks_run, the findings panel's Run checks): jobs not started are skipped, running ones are dropped; the findings of the jobs that finished stay and are the run's answer, with cancelled: true. Answers cancelled: false when no run is in progress. Acts on no view.
@@ -724,6 +910,19 @@ Cancel the check run in progress (checks_run, the findings panel's Run checks): 
 - **Command:** `checks.cancel` (Cancel the check run)
 
 No parameters.
+
+### `checks_export`
+
+Export the last check run (checks_run, the findings panel) as a file: format sarif (SARIF 2.1.0, one run per plugin, breakpoints, views, engines and URL in each result's properties), junit (JUnit XML, one test suite per breakpoint, one test case per rule), html (one page that opens offline) or json (the run's findings.json); checks.export.defaultFormat when absent. path: a relative path lands below the export folder (checks.export.dir, else .rbrowser/out/exports); an absolute one must lie inside the project's .rbrowser/out/ or that folder - anything else, .. included, is refused. Answers { path, format }. Fails with checks.export.error.no_run before the first run. Acts on no view.
+
+- **Target:** none - acts on the last check run, written to a file below .rbrowser/out/ or the export folder
+- **Command:** `checks.export` (Export the findings)
+- **Guarded:** Writes only below the project's .rbrowser/out/ or the folder the protected setting checks.export.dir names; a path that goes up (..), lies elsewhere, names a drive, share or device, or runs through a link is refused.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `format` | `"sarif"` or `"junit"` or `"html"` or `"json"` | no | The format; the setting checks.export.defaultFormat when absent. |
+| `path` | string | no | Where to write: a relative path below the export folder, or an absolute one inside the project's .rbrowser/out/ or the export folder; `<run-id>.<extension>` in the export folder when absent. |
 
 ### `checks_run`
 
@@ -737,6 +936,22 @@ Run every enabled check plugin (SEO, accessibility, console, ...) over the views
 | `target` | integer or string | no | `"all"` (default), a view id or a breakpoint id. |
 | `plugins` | array of string | no | Only these check plugins (ids); every enabled one when absent. |
 | `url` | string | no | The page to check, http(s); each view's own when absent. |
+
+### `compare_engines`
+
+Compare one page at one breakpoint in Chromium, Firefox and WebKit. target (one view; the active view when absent) gives the breakpoint and the page; optional breakpoint (id), engines (chromium, firefox, webkit; all three when absent), url (http, https or file), threshold (colour tolerance 0 to 1), maxDiffPercent (0 to 100). Each engine shoots the viewport at the breakpoint's size and DPR - Chromium in a hidden render view, Firefox and WebKit in a window of their own - with its own user agent, and every engine pair is diffed; anti-aliased pixels (font smoothing) never count. An engine that cannot run (not installed, switched off) is listed under skipped, not an error. Answers when done: runId, folder (.rbrowser/out/engine-compare/<runId>/), report (report.html: side by side, slider, difference), each engine's shot path, and per pair status (same, differs, sizeMismatch, failed), percent, differentPixels, the diff image's path and the differing areas (x, y, width, height in pixels). One comparison at a time.
+
+- **Target:** one view: a view id or a breakpoint id shown once; the active view when absent
+- **Command:** `compare.engines` (Compare the engines at this breakpoint)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | integer or string | no | One view (a view id, or a breakpoint id shown once) whose breakpoint and page are compared; the active view when absent. |
+| `breakpoint` | string | no | A breakpoint id over the target view's. |
+| `engines` | array of string | no | chromium, firefox, webkit; all three when absent. |
+| `url` | string | no | An http(s) or file URL over the target view's page. |
+| `threshold` | number | no | The colour tolerance, 0 to 1 (over engineCompare.threshold and visual.threshold). |
+| `maxDiffPercent` | number | no | The share of differing pixels in percent up to which two engines count as the same, 0 to 100 (over engineCompare.maxDiffPercent). |
 
 ### `screenshot`
 
@@ -814,7 +1029,7 @@ Copy the cookies of a Chromium session into the Firefox and WebKit views of that
 
 ### `devtools_inspect_at`
 
-Open DevTools for one view (target: a view id or breakpoint id, default the active view; mode as the setting) and select the element at the point x, y - CSS px of the page, from the viewport's top-left corner - in the Elements panel, like the page's context menu entry Inspect element. Always opens DevTools when they are closed or with another view: the setting devtools.openOnInspect holds back only the menu entry and the shortcut. Answers the view, the DevTools mode, the element's backendNodeId and selected (false in a DevTools window, which takes no selection).
+Open DevTools for one view (target: a view id or breakpoint id, default the active view; mode as the setting) and select the element at the point x, y - CSS px of the page, from the viewport's top-left corner - in the Elements panel, like the page's context menu entry Inspect element. rBrowser's own overlays there (rulers, guides, plugin layers) are passed over: the element is the page's. Always opens DevTools when they are closed or with another view: the setting devtools.openOnInspect holds back only the menu entry and the shortcut. Answers the view, the DevTools mode, the element's backendNodeId and selected (false in a DevTools window, which takes no selection).
 
 - **Target:** one view: a view id or a breakpoint id shown once; the active view when absent
 - **Command:** `devtools.inspect_at` (Inspect an element: DevTools with the element under the cursor selected)
@@ -829,14 +1044,14 @@ Open DevTools for one view (target: a view id or breakpoint id, default the acti
 
 ### `engine_restart`
 
-Restart an external engine's views (engine: "firefox" or "webkit"): every view of that engine, or those of `target` ("all" (default), a view id or a breakpoint id). Each view opens again with its last URL. Fails with a readable message when no view of that engine is open or the engine is not available. Answers the restarted view ids.
+Restart an external engine's views (engine: "firefox", "webkit", "safari" or "ios" - Safari and iOS on macOS only): every view of that engine, or those of `target` ("all" (default), a view id or a breakpoint id). Each view opens again with its last URL. Fails with a readable message when no view of that engine is open or the engine is not available. Answers the restarted view ids.
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `engine.firefox.toggle` (Start or stop the Firefox windows), `engine.restart` (Restart an external engine), `engine.webkit.toggle` (Switch WebKit windows on or off)
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `engine` | `"firefox"` or `"webkit"` | yes | `firefox` or `webkit`. |
+| `engine` | `"firefox"` or `"webkit"` or `"safari"` or `"ios"` | yes | `firefox`, `webkit`, `safari` or `ios` (both macOS only). |
 | `target` | integer or string | no | `"all"` (every view of the engine, the default), a view id or a breakpoint id. |
 
 ### `engines_list`
@@ -845,6 +1060,15 @@ List the installed Firefox editions rBrowser can drive: for each its path, kind 
 
 - **Target:** none - acts on the installed Firefox editions
 - **Command:** none - a read: the installed Firefox editions; the path is the person's setting
+
+No parameters.
+
+### `ios_devices`
+
+The iOS simulators and devices of this Mac for iOS views (Mobile Safari over safaridriver, macOS only): supported (false outside macOS, with reason), xcode (Xcode installed - the iOS Simulator needs it), simulators (udid, name such as "iPhone 16", runtime such as "iOS 18.2", booted), devices (iPhones and iPads on USB: udid, name), mode (engines.ios.mode: auto - the simulator when Xcode is installed, else a connected device -, simulator or device), defaultSimulator and default, the target a view without iosDevice gets (udid, label, simulator) - or reason, code and setting when there is none (engines.ios.no.way: neither Xcode nor a device; install Xcode for the simulator or connect an iPhone with Settings > Safari > Advanced > Remote Automation on). Put a name or a udid into views_set_engine { engine: "ios", iosDevice }. A read: it boots no simulator.
+
+- **Target:** none - acts on the iOS simulators and devices of the Mac
+- **Command:** `ios.devices` (Choose the iOS simulator or device of the active view…)
 
 No parameters.
 
@@ -945,13 +1169,13 @@ Remove an extension installed from the Chrome Web Store (id: the extension id or
 The project's flows (.rbrowser/flows/*.ts: Playwright scripts with page, view, expect, env and step injected) with their description and views, whether the workspace is trusted (flows run only then; trust is a person's decision in rBrowser), the run going on with each view's status, and the last run's result file.
 
 - **Target:** none - acts on the project's flows
-- **Command:** none - a read: the project's flows, the trust state and the runs; no command lists them
+- **Command:** `panels.flows` (Flows: show the flows and their results)
 
 No parameters.
 
 ### `flow_run`
 
-Runs a flow in every chosen view at once and answers per view passed, failed, skipped (Firefox and WebKit views, with the reason) or timedOut, with duration, steps, the error with its step and line, and a screenshot file on failure - the same result.json the shell and `rbrowser flow run` show. Refused with flows.untrusted until a person trusts the workspace; one run at a time (flows.busy).
+Runs a flow in every chosen view at once and answers per view passed, failed, skipped (Firefox and WebKit views, with the reason) or timedOut, with duration, steps, the error with its step and line, and a screenshot file on failure - the same result.json the shell and `rbrowser flow run` show. Refused with flows.untrusted until a person trusts the workspace; one run at a time (flows.busy), none while a recording takes steps (flows.recording).
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `flows.rerun_last` (Run the last flow again), `flows.run` (Run a flow in every view), `flows.run_all` (Run all flows)
@@ -1069,6 +1293,19 @@ Place the plugin panels (Network, Console, Storage, Findings of plugins and the 
 | `plugin` | string | no | The plugin whose panel to show, with `panel`. |
 | `panel` | string | no | The panel to show, with `plugin`. |
 
+## plugins
+
+### `plugins_catalog_list`
+
+List the plugin catalogue: the repositories (the official one and the ones the person added) with their state, every plugin they offer with each origin, version, capabilities, publisher and whether it runs on this rBrowser, the updates of the plugins installed from it, and the installed plugins. refresh fetches the signed indexes again first. Installing a plugin or adding a repository is a person's decision in rBrowser, never over MCP.
+
+- **Target:** none - acts on the plugin catalogue
+- **Command:** `plugins.catalog` (Open the plugin catalog), `plugins.check_updates` (Check the plugin catalog for updates)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `refresh` | boolean | no | Fetch every configured repository's signed index again first (network); default false, the indexes rBrowser holds. |
+
 ## portal
 
 ### `portal_devices`
@@ -1090,6 +1327,24 @@ Disconnect a paired device (device: its id from portal_devices) or, without devi
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `device` | integer | no | The device's id from `portal_devices`; every device when absent. |
+
+### `portal_present_status`
+
+The state of the portal's presentation over the internet: running, phase (off, downloading, starting, live), viewers and maxViewers, linkOpen and linkExpiresInSec (a viewer link works once), startedAtMs. Never the link, its token or the public address.
+
+- **Target:** none - acts on the portal's presentation over the internet
+- **Command:** none - a read: the presentation's phase and viewers, never its link
+
+No parameters.
+
+### `portal_present_stop`
+
+End the portal's presentation over the internet: every viewer is disconnected at once and the Cloudflare tunnel closes. Answers the state after it. MCP cannot start a presentation: a person starts it in rBrowser (Ctrl+Shift+Space S W) and hands out the one-time link, which never reaches MCP.
+
+- **Target:** none - acts on the portal's presentation over the internet
+- **Command:** `portal.present.stop` (End the presentation over the internet and disconnect every viewer)
+
+No parameters.
 
 ### `portal_stop`
 
@@ -1115,17 +1370,107 @@ Export a stored recording as an rBrowser flow (format "flow", <name>.ts with pag
 | `format` | `"flow"` or `"spec"` or `"both"` | no | `flow`, `spec` or `both` (the default). |
 | `name` | string | no | The export's name (`[A-Za-z0-9_-]`, at most 64 characters); the recording's when absent. |
 
+### `recorder_play`
+
+Play a stored recording back in every chosen view at once, without exporting it: the recording becomes the same flow recorder_export writes (format "flow") and runs through the flows runner, held in memory - nothing is written to the flows folder. recordingId names the recording (recorder_stop answers it); the last saved one when absent. pace "recorded" waits the pause before each step as recorded (at most 10 s), "fast" runs them back to back; automation.recorder.playbackPace when absent. Answers per view passed, failed, skipped (Firefox and WebKit views, with the reason) or timedOut, with duration, steps, the error with its step and line, and a screenshot file on failure - the result.json of a flow run. Refused with flows.untrusted until a person trusts the workspace; one run at a time (flows.busy), none while a recording takes steps (flows.recording).
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `recorder.play` (Play the recording in every view), `recorder.play_from` (Play the recording from the step)
+- **Guarded:** As flow_run: the recording plays as a flow, only in a workspace a person trusted, otherwise it answers code flows.untrusted; no tool grants trust.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `recordingId` | string | no | The recording (`recorder_stop` answers its name); the last saved one when absent. |
+| `target` | integer or string | no | `"all"`, a view id or a breakpoint id; when absent, the views of the breakpoints the recording was made in, else all. |
+| `pace` | `"fast"` or `"recorded"` | no | `fast` or `recorded`; `automation.recorder.playbackPace` when absent. |
+| `wait` | boolean | no | Wait for the result (the default); `false` answers the `runId` at once and the result lands in `.rbrowser/out/flows/<runId>/result.json` (`flow_list` shows the run going on). |
+| `fromStep` | integer | no | Play from this step on ("Play from here"). |
+
 ### `recorder_start`
 
-Start recording one view's interactions (clicks, typing, keys, form changes, navigations) as a cleaned flow, or resume a paused recording. `target`: one view (a view id or a breakpoint id shown once) that becomes the active view first; the active view when absent. `name` ([A-Za-z0-9_-], at most 64 characters) names the file; a timestamped name when absent. Password fields and the configured secret fields are recorded as {{secret:<name>}}, never in clear. Answers the recorder's state, the name and the step count.
+Start recording one view's interactions (clicks, typing, keys, form changes, navigations) as a cleaned flow, or resume a paused recording. `target`: one view (a view id or a breakpoint id shown once) that becomes the active view first; the active view when absent. `name` ([A-Za-z0-9_-], at most 64 characters) names the file; a timestamped name when absent. Password fields and the configured secret fields are recorded as {{secret:<name>}}, never in clear. Refused while a flow runs (recorder.flow_running): its navigations would become steps. continueFrom { recordingId, stepId } continues a stored recording from that step instead: its steps up to there play first at the pace fast (a failure there starts no recording and the notice says why), then the new steps land after it and the stop writes them into that recording. Answers the recorder's state, the name and the step count.
 
 - **Target:** one view: a view id or a breakpoint id shown once; the active view when absent
-- **Command:** `recorder.start` (Start recording)
+- **Command:** `recorder.continue_from` (Continue recording from the step), `recorder.start` (Start recording)
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `target` | integer or string | no | One view to record from (a view id or a breakpoint id shown once): it becomes the active view first. The active view when absent. |
 | `name` | string | no | The recording's name (`[A-Za-z0-9_-]`, at most 64 characters); a timestamped one when absent. |
+| `continueFrom` | object | no | Continue a stored recording from one of its steps instead of starting a new one: its steps up to there play first, at the pace `fast`, then the new steps land after it. `target` and `name` do not apply. |
+
+### `recorder_step_add`
+
+Add a step to a stored recording (recordingId) after the step `after` (0: before the first; the end when absent). action is the step as recording.v1 writes it (click, dblclick, hover, fill, select, check, uncheck, press, scroll, navigate, waitForUrl, waitFor, wait { ms <= 10000 }, assert { visible \| text \| value \| url }); with x and y (CSS px of the page in the view `target`, the active one when absent) the element at that point becomes the action's target, named as a recorded click names it, and onlyIn the breakpoints whose views have it. pauseMs is the pause before it at the pace recorded (automation.recorder.insertedStepPauseMs when absent). A secret field's fill (secret: true) is the recorder's own and refused (recorder.secret_step). The file is written over, checked against recording.v1; an open Recorder panel with unsaved edits keeps its draft. Answers the recording, the new step's id and the step count.
+
+- **Target:** one view: a view id or a breakpoint id shown once; the active view when absent
+- **Command:** `recorder.step_add` (Add a step to the recording)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `recordingId` | string | yes | The stored recording (`recorder_stop` answers its name). |
+| `action` | any | yes | The step's action as `recording.v1` writes it, e.g. `{"type":"click","target":{...}}`, `{"type":"wait","ms":800}` or `{"type":"assert","assertion":{"kind":"visible"}}`; with `x` and `y` its element (`target`) is the one at that point. |
+| `after` | integer | no | After this step's id; `0` before the first; the end when absent. |
+| `name` | string | no | A name for the step. |
+| `onlyIn` | array of string | no | The breakpoints it runs in; all when absent (with `x`/`y`: the views whose page has the element). |
+| `pauseMs` | integer | no | The pause before it at the pace `recorded`, ms (at most 10000); `automation.recorder.insertedStepPauseMs` when absent. |
+| `disabled` | boolean | no | Add it switched off. |
+| `target` | integer or string | no | The view `x`/`y` are in (a view id or a breakpoint id shown once); the active one when absent. |
+| `x` | number | no | CSS px of the page: the element there becomes the step's. |
+| `y` | number | no | See `x`. |
+
+### `recorder_step_remove`
+
+Take one step out of a stored recording; the recording itself stays (no tool deletes a recording). Answers the recording, the step's id and the step count left.
+
+- **Target:** none - acts on a stored recording's file
+- **Command:** none - takes one step out of a stored recording's file; in the Recorder panel a person removes it from the draft, no command does
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `recordingId` | string | yes | The stored recording. |
+| `stepId` | integer | yes | The step's id. |
+| `disabled` | boolean | no | `recorder_step_toggle` only: switched off (`true`) or on; flipped when absent. |
+
+### `recorder_step_toggle`
+
+Switch one step of a stored recording off (disabled: true) or on (false); flipped when disabled is absent. A step switched off stays in the recording but neither plays nor is exported. Answers the recording, the step's id and whether it is off.
+
+- **Target:** none - acts on a stored recording's file
+- **Command:** `recorder.step_toggle` (Skip or include the step)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `recordingId` | string | yes | The stored recording. |
+| `stepId` | integer | yes | The step's id. |
+| `disabled` | boolean | no | `recorder_step_toggle` only: switched off (`true`) or on; flipped when absent. |
+
+### `recorder_step_try`
+
+Try one step of a stored recording alone in one view (target; the active one when absent), at the pace fast, as recorder_play plays it - even a step switched off. The page must be where the step expects it. Answers the run's result as recorder_play does; refused with flows.untrusted until a person trusts the workspace.
+
+- **Target:** one view: a view id or a breakpoint id shown once; the active view when absent
+- **Command:** `recorder.step_try` (Try the step in the active view)
+- **Guarded:** As recorder_play: the step plays as a flow, only in a workspace a person trusted, otherwise it answers code flows.untrusted; no tool grants trust.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `recordingId` | string | yes | The stored recording. |
+| `stepId` | integer | yes | The step's id. |
+| `target` | integer or string | no | The view to try it in (a view id or a breakpoint id shown once); the active one when absent. |
+
+### `recorder_step_update`
+
+Change one step of a stored recording: patch names what changes - name (null removes it), action (as recording.v1 writes it), onlyIn, disabled, pauseMs (null: the recorded pause; at most 10000). An action that adds or changes a secret field's fill is refused (recorder.secret_step). The file is written over, checked against recording.v1. Answers the recording and the step's id.
+
+- **Target:** none - acts on a stored recording's file
+- **Command:** none - changes one step of a stored recording's file; in the Recorder panel a person edits the draft and saves it, no command changes a step
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `recordingId` | string | yes | The stored recording. |
+| `stepId` | integer | yes | The step's id. |
+| `patch` | any | yes | What changes: any of `name` (null removes it), `action`, `onlyIn`, `disabled`, `pauseMs` (null: the recorded pause); an absent field stays. |
 
 ### `recorder_stop`
 
@@ -1172,6 +1517,17 @@ Capture every page of a sitemap in every breakpoint, in hidden render views with
 | `session` | string | no | The session (cookies, storage) every page is captured in; each breakpoint's own when absent. |
 | `hideBanners` | boolean | no | Hide cookie banners and chat widgets; the setting capture.hideBanners when absent. |
 | `freezeAnimations` | boolean | no | Freeze animations and videos; the setting capture.freezeAnimations when absent. |
+
+### `sitemap_gallery`
+
+Open the gallery of a sitemap capture (runId; the latest run when absent) for the person in a window of rBrowser's own - never in the system browser or the grid's views. A running capture opens too; the window follows it. Answers the runId, the gallery file index.html (null until the capture has ended and written it) and where it opened (window).
+
+- **Target:** none - acts on a sitemap capture run's gallery window
+- **Command:** `sitemap.gallery` (Open the sitemap gallery)
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `runId` | string | no | The run (`sitemap_capture` answers it); the latest (for cancel: the running) one when absent. |
 
 ### `sitemap_status`
 
@@ -1297,19 +1653,59 @@ Type `text` as real input in the views of `target` ("all", a view id or a breakp
 | `selector` | string | no | The field, clicked first; the focused element when absent. |
 | `text` | string | yes | What to type. |
 
+## updates
+
+### `update_check`
+
+Check for an rBrowser update now: fetches the signed manifests of the channel from the GitHub releases, verifies them against the update key built into rBrowser, and answers the status as update_status does. A newer version is also shown to the person in rBrowser's status bar. Installs nothing. Off while updates.enabled is off (problem update.disabled).
+
+- **Target:** none - acts on the app
+- **Command:** `update.check` (Check for rBrowser updates)
+- **Guarded:** Off while updates.enabled is off (problem update.disabled); it reaches the release host and installs nothing.
+
+No parameters.
+
+### `update_install`
+
+Ask the person to install the offered rBrowser update (checks first when nothing is offered yet). rBrowser shows the offer with an Install and restart button in its status bar and answers asked true, installed false: only the person's click downloads, verifies and installs it, and rBrowser restarts. No tool grants the confirmation, and the command update.install is refused to MCP. Nothing offered: asked false with the status. Off while updates.enabled is off (code update.disabled, settingsKey).
+
+- **Target:** none - acts on the app
+- **Command:** `update.install` (Install the rBrowser update and restart)
+- **Guarded:** Off while updates.enabled is off (code update.disabled); on, it installs nothing: rBrowser shows the offer with its button and only the person's click installs it; the command update.install is refused to MCP.
+
+No parameters.
+
+### `update_status`
+
+rBrowser's self-update: enabled (updates.enabled), channel (stable or beta: updates.channel, whose default auto reads beta for a pre-release build and stable otherwise), installed (the running version), offered (the newest newer version the last check found, or null) with releasedAt, size in bytes and notes, installKind (portable, msi, scoop, winget, homebrew, deb, rpm or unknown) and updateWay (self_update; command - a package manager's, given in command, nothing is downloaded; download_only - the release page), state (idle, checking, up_to_date, available, downloading, ready, installing, failed), received bytes while downloading, problem (the last failure's code, update.*), autoInstall (off or onQuit), installsOnQuit and otherWindows (other projects' rBrowser windows; while any runs, nothing is installed). A read.
+
+- **Target:** none - acts on the app
+- **Command:** none - a read: the self-update's state; update.check and update.install are the commands
+
+No parameters.
+
 ## video
 
 ### `record_video`
 
-Record views as video files (Chromium views; Firefox and WebKit are not recorded). action start: target "all" (default), a view id or a breakpoint id - all start and stop together, one file per view in .rbrowser/out/video/<date-time>/<breakpoint>.<mp4\|webm> at the viewport times the DPR (bounded), capture.video.fps frames per second; answers the views, the folder and maxDurationSec, after which the recording stops by itself. action stop: stops and answers each file's path, frames and seconds, or its error. action status: whether a recording runs, the ffmpeg in use and the last result. rBrowser needs ffmpeg: without it start answers video.ffmpeg_missing - the LGPL download is the person's decision in rBrowser, never MCP's.
+Record views as video files (Chromium views; Firefox and WebKit are not recorded). action start: target "all" (default), a view id or a breakpoint id - all start and stop together, one WebM file per view in .rbrowser/out/video/<date-time>/<breakpoint>.webm (VP9, VP8 where the ffmpeg has no VP9) at the viewport times the DPR (bounded), capture.video.fps frames per second, the encoders below the views' priority; answers the views, the folder, the codec and maxDurationSec, after which the recording stops by itself. action stop: stops and answers each file's path, frames, seconds and dropped (frames the encoder did not take in time, left out - the page never waits), or its error. action pause: holds the recording - every file leaves the pause out (no gap, no frozen stretch) and maxDurationSec counts recorded time only; action resume goes on; both answer paused and changed (false when it was so already), video.not_recording without a recording. action status: whether a recording runs (and paused while it is), the ffmpeg in use and the last result. rBrowser needs ffmpeg: without it start answers video.ffmpeg_missing - the LGPL download is the person's decision in rBrowser, never MCP's.
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
-- **Command:** `capture.video.toggle` (Video: record the active view (or stop)), `capture.video.toggle_all` (Video: record all views (or stop))
+- **Command:** `capture.video.pause` (Video: pause the recording (or resume it)), `capture.video.toggle` (Video: record the active view (or stop)), `capture.video.toggle_all` (Video: record all views (or stop))
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `action` | `"start"` or `"stop"` or `"status"` | yes | `start`, `stop` or `status`. |
+| `action` | `"start"` or `"stop"` or `"pause"` or `"resume"` or `"status"` | yes | `start`, `stop`, `pause`, `resume` or `status`. |
 | `target` | integer or string | no | For `start`: `"all"` (default), a view id or a breakpoint id. |
+
+### `video_list`
+
+The video recordings of the open project (record_video, the Videos panel), newest first: project (false without an open project), folder (.rbrowser/out/video), running (the recording being written, if any), autoplay (capture.video.autoplay) and per recording its id (the folder name <date-time>), path and files - each with name, breakpoint, bytes and path (a WebM per view; an MP4 beside it is the person's export to share, or an old recording) - mp4Export (whether this platform can export MP4) and conversions (the person's MP4 exports and WebM conversions waiting or running, with percent). A read: no tool deletes a recording; the person does in the Videos panel, and capture.video.keepRecordings and capture.video.keepDays delete old ones after each recording.
+
+- **Target:** none - acts on the project's recorded videos
+- **Command:** none - a read: the recorded videos; capture.video.panel shows them to the person
+
+No parameters.
 
 ## visual
 
@@ -1352,6 +1748,107 @@ Runs the axe-core accessibility rules (WCAG 2.2 AA by default) in the views - ev
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `tags` | array of string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+## Plugin: API client
+
+### `api_bench`
+
+Benchmarks the saved request id: sent as often as api-client.benchRepeats says (10 by default, at most 100) in each of up to two environments - staging against production -, at most api-client.benchConcurrency at once, only to the hosts the project allows. Answers min, median, p95 and max of DNS, connection, TLS, first byte and total per environment, the statuses and failures, and the second environment's difference to the first. No load test. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | yes | - |
+| `environments` | array of string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `api_code`
+
+A saved request (id, as api_collections lists it) as code: language curl, httpie, fetch (Node) or playwright (a @playwright/test test). The plain variables of the environment the views show, or the one named, are put in; every secret stays a variable the code reads from the shell's or the process's environment, named in env - never a value. The shell is the setting api-client.codeShell. Read-only: nothing is sent, nothing is written. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | yes | - |
+| `language` | `"curl"` or `"httpie"` or `"fetch"` or `"playwright"` | yes | - |
+| `environment` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `api_collections`
+
+The API client's saved requests below .rbrowser/api (one .http file each): id, title, method and URL template; with id, that request as the model (method, url, headers, body, auth, options - templates with their variables, never a secret's value) and as its file's text. Only in a trusted workspace. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `api_history`
+
+The API client's recent sends: time, saved id, method, URL template, environment, status and total time, or the failure's code. Never a secret. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `api_panel`
+
+The API client panel's own calls; not an MCP tool. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `op` | object | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `api_report`
+
+The last collection run's report (api_run_collection), or null before the first run. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `api_run`
+
+Sends the saved request id (as api_collections lists it) from rBrowser's core in the environment the views show or the one named, and answers status, phases (dns, connect, tls, firstByte, total in ms), size, headers and body (text or base64), every secret masked. Only to a host a person allowed for the project (else host_not_allowed with the host); no free requests over MCP. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | yes | - |
+| `environment` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `api_run_collection`
+
+Runs every saved request below .rbrowser/api - or those of folder - in environment (the views' without one), only to the hosts the project allows, and judges each by its checks (# @rb-check: status, JSONPath equals or contains, header, time). Answers the report - per request its status, time and verdicts, every secret masked - and puts the failures into the findings panel. *(plugin: API client)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `folder` | string | no | - |
+| `environment` | string | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
 ## Plugin: Colour picker
@@ -1408,6 +1905,21 @@ The rendered colour at a viewport point (x, y in CSS pixels) of the targeted vie
 | `y` | number | yes | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
+## Plugin: Consent check
+
+### `consent_check`
+
+Loads `url` or the page of the target view in a fresh session of its own, without consent, and lists the requests to other sites (host and kind: script, pixel, font, iframe), the cookies (name, domain, lifetime; never a value) and the localStorage keys; with the reject step on, clicks "Reject all" and lists them once more, with the differences and the findings. The session is deleted afterwards. `export` also writes the result to the out folder. A technical pre-check, no legal advice. *(plugin: Consent check)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.consent_check.check` (Check what the page loads before consent) *(plugin: Consent check)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `url` | string | no | - |
+| `export` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
 ## Plugin: Console
 
 ### `sharedconsole_exec`
@@ -1437,6 +1949,45 @@ The shared console: the views' console messages, uncaught exceptions and failed 
 | `search` | string | no | - |
 | `limit` | integer | no | - |
 | `clear` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+## Plugin: Container queries
+
+### `containers_analyze`
+
+Analyzes the container queries of each view of the target: conditions, every @container condition of the readable stylesheets once (name, query, bounds with axis, op, value and px, supported false for a style query or an unknown unit); containers, every size container once (path, selector, names, type, conditions as ids into the list) with per view, ordered by the view's width, its inline and block size, the next threshold below and above it, the matching condition ids and whether rBrowser resized it, and switches, the neighbouring views between which it gains or loses a condition; views with their container count, unreadable stylesheets and any error; overlay, whether the overlay shows. *(plugin: Container queries)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.container_queries.analyze` (Analyze the container queries) *(plugin: Container queries)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `containers_overlay`
+
+Shows or hides the container query overlay in the views of the target (every view, a view id, or "active"): every element with container-type size or inline-size framed with its container-name, its inline and block size in px and the @container conditions that match now, and a handle on its right edge that drags its width. on true shows, false hides; without on it toggles. Answers on and target. *(plugin: Container queries)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.container_queries.overlay` (Toggle the container query overlay) *(plugin: Container queries)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `on` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `containers_resize`
+
+Pins the width of the container at path (as containers_analyze names it) to width px (0 to 100000) in the views of the target, to test its @container rules without changing the view, or with reset true brings back the inline style the container at path - or every container rBrowser resized - had before. Answers per view resized (whether the page has that container) or reset (how many were reset). *(plugin: Container queries)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | string | no | - |
+| `width` | number | no | - |
+| `reset` | boolean | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
 ## Plugin: Coverage
@@ -1586,6 +2137,31 @@ One part (40 KiB) of a font file a view loaded, as base64, for the Fonts panel's
 
 ## Plugin: Form autofill
 
+### `autofill_capture`
+
+Reads the current values of one form in one view (the target, else the active view; Chromium views only) - the form `selector` names, else the focused field's form, else the page's only form, else every field - and answers them as preset entries: per field its locator (name, else id; the key autofill_save and a profile use), label, kind and value, and why a field is not taken (password, secret, file, multiple, long, no-locator, duplicate). Password fields, fields that look like secrets and file inputs never give their value. Hidden inputs only with the setting captureHiddenInputs. Writes nothing; also names the stored presets and the settings profiles. *(plugin: Form autofill)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.form_autofill.capture` (Take form as preset) *(plugin: Form autofill)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `selector` | string | no | - |
+| `pending` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `autofill_delete`
+
+Deletes a preset taken from a form from the form autofill's own file (.rbrowser/out/form-autofill/presets.json); settings profiles and the other presets stay. Needs an open project. *(plugin: Form autofill)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
 ### `autofill_fill`
 
 Fills the forms of the targeted views (Chromium views; others are marked unsupported) with plausible valid values (mode valid) or deliberately invalid ones (mode invalid, by strategy: mixed, empty, format, bounds, length, chars) from one seed, so every view gets the same data, matched to each view's locale. Optional selector (one form or element), profile (a test user from the settings; never for passwords), seed (repeat a run). Never submits and never touches file inputs. Answers per view and field the detected kind, the value set, whether the field accepts it, how it was broken, and the form's validity; per view also the page's forms (a selector and a name each, for `selector`), and per field its form and whether it is required. *(plugin: Form autofill)*
@@ -1600,6 +2176,44 @@ Fills the forms of the targeted views (Chromium views; others are marked unsuppo
 | `profile` | string | no | - |
 | `seed` | integer | no | - |
 | `strategy` | `"mixed"` or `"empty"` or `"format"` or `"bounds"` or `"length"` or `"chars"` | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `autofill_presets`
+
+Lists the presets taken from forms with their values, and whether a project is open to store them (available). *(plugin: Form autofill)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `autofill_rename`
+
+Renames a preset taken from a form, in the form autofill's own file (.rbrowser/out/form-autofill/presets.json): `name` the stored preset, `to` the new name - never the name of another stored preset or of a settings profile. Needs an open project. *(plugin: Form autofill)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | yes | - |
+| `to` | string | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `autofill_save`
+
+Stores a preset in the form autofill's own file (.rbrowser/out/form-autofill/presets.json, nothing else is written): name and values by field name or id, as autofill_capture answers them. A locator that names a secret (password, token, PIN, card data) is dropped and named in `dropped`; the name of a settings profile is refused, a stored preset's replaced only with replace. A fill uses it like a profile (profile argument or activeProfile). Needs an open project. *(plugin: Form autofill)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | yes | - |
+| `values` | object | yes | - |
+| `replace` | boolean | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
 ## Plugin: Framework DevTools
@@ -1628,6 +2242,21 @@ Sends a message of the Vue or React DevTools protocol to a view's DevTools backe
 | `view` | integer | yes | - |
 | `framework` | `"vue"` or `"react"` | yes | - |
 | `envelope` | object | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+## Plugin: HTML validation
+
+### `html_validate`
+
+Validates the HTML of the page in the views - every view or the one of target - and answers the messages as findings with rule, place and the views and breakpoints each was found in. source raw (the default of html-validate.source) validates the page source as the server sent it, like the W3C validator, with line and column; rendered validates the DOM after rendering, with the element's selector. The engine is html-validate offline, or the Nu HTML Checker at html-validate.nuAddress when html-validate.engine is nu; engine and source override the settings for this call. A trusted project's .rbrowser/htmlvalidate.json sets rule levels and options; projectRules says whether it was applied. *(plugin: HTML validation)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.html_validate.validate` (Validate the HTML of every view) *(plugin: HTML validation)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `engine` | `"builtin"` or `"nu"` | no | - |
+| `source` | `"raw"` or `"rendered"` | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
 ## Plugin: Image overlay
@@ -1681,6 +2310,21 @@ Cancels the Lighthouse run going on and every queued breakpoint; answers how man
 | --- | --- | --- | --- |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
+### `lighthouse_reports`
+
+The Lighthouse runs on disk and their reports. action list (the default) answers every run, newest first, with its start time, breakpoints, scores and report paths below .rbrowser/out/lighthouse/; open shows a report in rBrowser's report window (run: YYYYMMDD-HHMMSS, else the newest; breakpoint, else the target view's or the active view's), only in a trusted project; compare answers two runs of one breakpoint (runs: two run ids, else the two newest) with the scores and the metrics FCP, LCP, TBT, CLS and Speed Index, each with its change. Deleting runs is not offered. *(plugin: Lighthouse)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.lighthouse.open_report` (Open the Lighthouse report) *(plugin: Lighthouse)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `action` | `"list"` or `"open"` or `"compare"` | no | - |
+| `run` | string | no | - |
+| `breakpoint` | string | no | - |
+| `runs` | array of string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
 ### `lighthouse_run`
 
 Runs Lighthouse for every Chromium breakpoint (or those named in breakpoints, or the view of target) with its own emulation, one after another, in a headless browser of its own - the views do not navigate. categories (performance, accessibility, best-practices, seo) overrides the project's checks.lighthouse.categories; url overrides each view's page, on a site the views show unless a person switched on plugins.lighthouseAnyUrl (else plugins.error.sidecar_url_denied). Answers the scores per breakpoint (0-100), the paths of the HTML and JSON reports under .rbrowser/out/lighthouse/, the number of failed audits, and the breakpoints skipped with the reason (Firefox and WebKit). *(plugin: Lighthouse)*
@@ -1706,6 +2350,85 @@ Answers the Lighthouse run going on (the breakpoint measured, how many wait) and
 | --- | --- | --- | --- |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
+## Plugin: Live CSS
+
+### `livecss_clear`
+
+Removes every block of the Live CSS draft, so the views show the page as it is. Only in a trusted workspace. *(plugin: Live CSS)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `livecss_set`
+
+Sets the Live CSS draft, which applies in every view at once: css (one block) with breakpoints (breakpoint ids of the grid; none for every view - a block for chosen breakpoints applies inside the media query of their widths), or blocks (the whole draft, each with css and breakpoints); either switches the draft on unless enabled is false. enabled alone switches it on or off and keeps the blocks. Without arguments it answers the draft: each block's media query and the text Copy as media query gives, and the grid's breakpoints with their widths. Only in a trusted workspace and, over MCP, only while evaluate over MCP is allowed in the settings, since CSS can read page data out; kept in .rbrowser/out/live-css/ (draft.json, and draft.css as one stylesheet). *(plugin: Live CSS)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.live_css.toggle` (Switch Live CSS on or off) *(plugin: Live CSS)*
+- **Guarded:** setting `mcp.allowEvaluate`. Runs JavaScript its caller supplies: answers only while a person allows evaluate.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `css` | string | no | - |
+| `breakpoints` | array of string | no | - |
+| `blocks` | array of object | no | - |
+| `enabled` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+## Plugin: Load test
+
+### `load_compare`
+
+Two load test reports a and b side by side - requests, requests per second, failure rate, p50, p95, p99 - and what changed from a to b. Read only. *(plugin: Load test)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `a` | string | yes | - |
+| `b` | string | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `load_panel`
+
+The load test panel's own calls; not an MCP tool. *(plugin: Load test)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `op` | object | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `load_report`
+
+One load test report (the newest without id): scenario, profile, targets with their standing, how it ended and which abort rule stopped it, totals (requests, failures, rate, p50/p95/p99, min, max, mean in ms), failures by kind, statuses, each step's share and the series of seconds. Read only. *(plugin: Load test)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `load_reports`
+
+The load test's reports, newest first: per run its id, scenario, start, how it ended (completed, stopped, aborted by a rule, closed with rBrowser), requests, requests per second, failure rate and p95 in ms. Read only: MCP can neither start, change nor stop a load test. *(plugin: Load test)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
 ## Plugin: Network
 
 ### `networkpanel_abort`
@@ -1719,6 +2442,31 @@ Fails a held request (id from debug), with allViews the same request held in eve
 | --- | --- | --- | --- |
 | `id` | string | yes | - |
 | `allViews` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `networkpanel_api_open`
+
+One request the views captured (view and id from networkpanel_list or networkpanel_endpoints) as the API client would take it: method, URL, headers and body with every secret - Cookie, Authorization, API key and token headers, secret query parameters and body fields - as a variable named after the host; a secret path segment too; per variable whether a value is present in the private values or missing. A request holding variable placeholders (double braces) the page wrote is refused (capture_template). Nothing is saved, opened or kept; no secret value is ever answered. *(plugin: Network)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `view` | integer | yes | - |
+| `id` | string | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `networkpanel_api_save`
+
+Saves requests the views captured (up to 200, view and id each) as API client requests below .rbrowser/api/<host>/, one file per method and path, named after them; a request saved before or a second one of the same method and path is skipped. Every secret is a variable named after the host and its value is never kept over MCP. Answers saved (id, name), skipped (name, reason: exists, duplicate, gone, notHttp, template - the request holds variable placeholders the page wrote) and the variables with whether a value is present or missing. *(plugin: Network)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `requests` | array of object | yes | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
 ### `networkpanel_body`
@@ -1838,6 +2586,33 @@ The HTTP debugger's state: the requests held at breakpoints (masked), the breakp
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `networkpanel_endpoints`
+
+The page's requests grouped by endpoint - method, origin and path with ids as placeholders (/api/users/{id}: numbers, UUIDs, hashes, the patterns of the setting network-panel.endpoints.patterns) - from what the views already loaded; nothing is sent. Per endpoint: calls, failed, fromCache, durationMs and ttfbMs (median, p95), transferred and decoded bytes (total, median), statuses, encodings, cacheControl, validators, per view the same, the newest requests (view, id, url) and issues (the rules it breaks on the current page); the views and the current page's findings. Filters: types (resource types; default the setting endpoints.resourceTypes), search, currentPage (only what each view loaded since its last navigation); sort p95 (default), calls, size, ttfb; limit. URLs are masked: secret query values and user info show as ***; no header but Cache-Control and Content-Encoding. *(plugin: Network)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `types` | array of `"Document"` or `"XHR"` or `"Fetch"` or `"EventSource"` or `"WebSocket"` or `"Script"` or `"Stylesheet"` or `"Image"` or `"Font"` or `"Media"` or `"Other"` | no | - |
+| `search` | string | no | - |
+| `sort` | `"p95"` or `"calls"` or `"size"` or `"ttfb"` | no | - |
+| `currentPage` | boolean | no | - |
+| `limit` | integer | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `networkpanel_endpoints_check`
+
+The endpoint rules over every view's current page into the findings panel: duplicate calls, N+1 patterns, large uncompressed answers, GET answers nothing may cache, slow endpoints (setting endpoints.slowMs) and endpoints one breakpoint calls more often; answers how many findings and whether they were reported. Nothing is sent. *(plugin: Network)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.network_panel.endpoints_check` (Check the endpoints of the page) *(plugin: Network)*
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2003,6 +2778,19 @@ The saved sessions. *(plugin: Network)*
 
 ## Plugin: Outline
 
+### `outline_breakpoint_diff`
+
+The differences of the outline between the breakpoints: per page, a row for each heading, landmark or interactive element some views show and others lack or hide, with the views showing it (shown) and missing it (missing) and a cell per view that has it; the findings interactive-differs, heading-differs and landmark-differs. target names the views asked about, each compared with every view on its page; elements narrows the kinds (default outline.diff.elements). *(plugin: Outline)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.outline.breakpoint_diff` (Show the outline's differences between the breakpoints) *(plugin: Outline)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `elements` | array of `"interactive"` or `"headings"` or `"landmarks"` | no | - |
+| `budget` | integer | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
 ### `outline_check_links`
 
 Checks the links of the current page in the views for broken ones (HEAD, then GET; redirects followed; at most outline.linkCheck.rps requests a second). urls narrows the check to some of the page's links; a URL the page does not link is not requested. *(plugin: Outline)*
@@ -2017,7 +2805,7 @@ Checks the links of the current page in the views for broken ones (HEAD, then GE
 
 ### `outline_get`
 
-The outline of the views: headings, landmarks, links, images, forms, focus order, accessibility tree (Chromium) and custom selectors. shape merged (default) gives one row per entry with a cell per view and `only` naming the views it is visible in; shape views gives each view's own lists. sections picks the sections; findings are included, without the link check. *(plugin: Outline)*
+The outline of the views: headings, landmarks, links, images, forms, focus order, accessibility tree (Chromium) and custom selectors. shape merged (default) gives one row per entry with a cell per view and `only` naming the views it is visible in; shape views gives each view's own lists. sections picks the sections; findings are included with severity, element and view - every rule but the link check, those over the breakpoints (heading-differs, landmark-differs, interactive-differs) and the reading order among them. findingsOnly answers the views and findings without the lists. *(plugin: Outline)*
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `plugin.outline.check` (Check the outline of every view) *(plugin: Outline)*
@@ -2040,6 +2828,18 @@ Marks an outline entry in the views and scrolls it into view: targets lists per 
 | --- | --- | --- | --- |
 | `targets` | array of object | no | - |
 | `clear` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `outline_reading_order`
+
+The reading order of the views: per view the headings and interactive elements whose place on the screen runs against the source order (reading-order, WCAG 1.3.2, both elements named, the other one's selector in data.other) and the focus jumping back against the visible order (focus-order-jump, WCAG 2.4.3); right to left where the page reads so, with outline.readingOrder.tolerancePx. *(plugin: Outline)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.outline.reading_order` (Show the reading order of every view) *(plugin: Outline)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `budget` | integer | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
 ## Plugin: Overlays
@@ -2135,11 +2935,38 @@ One icon of a view's origin as a data: URI with its real size and format. *(plug
 | `url` | string | yes | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
+## Plugin: Responsive images
+
+### `images_check`
+
+The images of the target views, each measured at its view's device pixel ratio: the file the browser took from srcset or picture, its own pixels against the rendered size times the density, sizes, loading, fetchpriority and the LCP image, with the problems (too large, too small, srcset widths without sizes, LCP image lazy or without high priority). Reports nothing to the findings panel. *(plugin: Responsive images)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.responsive_images.check` (Check the images of every view against its pixel density) *(plugin: Responsive images)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `budget` | integer | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `images_mark`
+
+Marks an image (by its CSS selector) in the views named and scrolls it into view, or clears every mark. *(plugin: Responsive images)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `targets` | array of object | no | - |
+| `clear` | boolean | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
 ## Plugin: Rulers and guides
 
 ### `rulers_set`
 
-Sets the guides, the column overlay per breakpoint, the baseline grid and what is shown in every view, and answers the state. Without arguments it answers the state unchanged. *(plugin: Rulers and guides)*
+Sets the guides, the column overlay per breakpoint, the baseline grid, the colours (#rrggbb or #rrggbbaa per element: ruler, ticks, guide, columnFill, columnEdge, baseline) and what is shown in every view, and answers the state. Without arguments it answers the state unchanged. *(plugin: Rulers and guides)*
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `plugin.rulers_guides.toggle` (Rulers: Show or Hide) *(plugin: Rulers and guides)*, `plugin.rulers_guides.grid` (Rulers: Show or Hide the Baseline Grid) *(plugin: Rulers and guides)*, `plugin.rulers_guides.columns` (Rulers: Show or Hide the Column Overlay) *(plugin: Rulers and guides)*
@@ -2150,6 +2977,7 @@ Sets the guides, the column overlay per breakpoint, the baseline grid and what i
 | `columns` | object | no | - |
 | `baseline` | object | no | - |
 | `visible` | boolean or object | no | - |
+| `colors` | object | no | - |
 | `reset` | boolean | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
@@ -2194,6 +3022,32 @@ One chunk (base64, from `offset`) of a PNG below .rbrowser/out/. The first answe
 | `hash` | string | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
+## Plugin: Security headers
+
+### `headers_check`
+
+The security headers and cookies of a page's document (url, the active view's page without one): the values of the compared headers, each cookie's attributes (never its value), the page's project environment and the findings - CSP, HSTS, frame protection, nosniff, Referrer-Policy, Permissions-Policy, CORS with credentials, cookie flags and prefixes - with a count per severity. *(plugin: Security headers)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.security_headers.check` (Check the security headers of the active view) *(plugin: Security headers)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `url` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `headers_compare`
+
+The active view's page in each of the project's environments (environments names them, all without it): a table of header x environment, the rows that differ marked, each environment's findings, or why its page could not be read. *(plugin: Security headers)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.security_headers.compare_environments` (Compare the security headers across the environments) *(plugin: Security headers)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `environments` | array of string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
 ## Plugin: SEO
 
 ### `seo_check`
@@ -2214,7 +3068,7 @@ Checks a page, a small crawl of its site, or its hreflang set for SEO: status, r
 
 ### `seo_social_preview`
 
-Shows how Facebook, X, LinkedIn, Slack, WhatsApp, Discord, iMessage and the other chosen platforms (Telegram, Microsoft Teams, Mastodon, Bluesky, Threads, Signal) preview a shared link to a page: per platform the title and description as it cuts them (with the full text and the tag each came from), the card it shows (large, small or text only) by its published rule with the reason (layout, alternate, unsure when no rule is published or the image size is unknown, reason code and params, confidence and source), and the share image's real format and size, as a data: URI when small enough. Built from the raw HTML, as the platforms' scrapers see it. Arguments: url (default: the target view's page). *(plugin: SEO)*
+Shows how Facebook, X, LinkedIn, Slack, WhatsApp, Discord, iMessage and the other chosen platforms (Telegram, Microsoft Teams, Mastodon, Bluesky, Threads, Signal) preview a shared link to a page: per platform the title and description as it cuts them (with the full text and the tag each came from), the card it shows (large, small or text only) by its published rule with the reason (layout, alternate, unsure when no rule is published or the image size is unknown, reason code and params, confidence and source), and the share image's real format and size, as a data: URI while the answer stays within budget. Built from the raw HTML, as the platforms' scrapers see it. Arguments: url (default: the target view's page), budget (the most bytes of the answer with its images, 4096 to 4194304; default 60000). It also answers serp, the page's Google search result: title (<title>, else og:title) and description (meta description, else og:description; none: the search shows a passage of the page), site name (og:site_name, else the domain), the URL as a breadcrumb, noindex, the favicon (a data: URI within budget) and per device (desktop, mobile) the pixel width, font sizes and lines the search cuts the texts at (unverified). *(plugin: SEO)*
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `plugin.seo.social_preview` (Social previews of the page) *(plugin: SEO)*
@@ -2222,6 +3076,7 @@ Shows how Facebook, X, LinkedIn, Slack, WhatsApp, Discord, iMessage and the othe
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `url` | string | no | - |
+| `budget` | integer | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
 ## Plugin: Simulators
@@ -2349,6 +3204,182 @@ Sets or deletes one cookie, localStorage or sessionStorage entry in the targeted
 | `cookie` | object | no | - |
 | `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
 
+## Plugin: Structured data
+
+### `structureddata_inspect`
+
+The schema.org data of the page the target view shows (JSON-LD, Microdata, RDFa) as a tree, the raw JSON-LD blocks and the findings against the schema.org vocabulary and the rich-result needs, each at its node. *(plugin: Structured data)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.structured_data.check` (Check the structured data of the active view) *(plugin: Structured data)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `budget` | integer | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+## Plugin: Todo
+
+### `todo_add`
+
+Adds an open todo (☐) to a .todo file - or, when text is a Markdown heading (one to six #, a space, a text: ## Sprint), that heading line without a box, after the whole section of a heading under, so tasks can then go under its line: file (the project's only todo file without it, TODO.todo when there is none), text, and under (the line of a project, task or Markdown heading - below a heading it goes after the heading's own lines) or project (a project path such as Website.Design; a top-level one is made when missing). Only in a trusted workspace. rev, the file's rev from todo_list, refuses a change to a file that changed since. *(plugin: Todo)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `file` | string | no | - |
+| `text` | string | yes | - |
+| `project` | string | no | - |
+| `under` | integer | no | - |
+| `rev` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `todo_archive`
+
+Moves the done and cancelled todos into the Archive project with @project(...), as Todo+ does: in file, or in every todo file. Only in a trusted workspace. *(plugin: Todo)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.todo.archive` (Archive the finished todos) *(plugin: Todo)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `file` | string | no | - |
+| `rev` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `todo_edit`
+
+Changes item line of file: action text (with text: the task's text and tags after its symbol, a project's name, a note, a Markdown heading's whole line such as ## Design), delete (with everything below it), up or down (past its sibling). Only in a trusted workspace; rev refuses a change to a file that changed since. *(plugin: Todo)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `file` | string | yes | - |
+| `line` | integer | yes | - |
+| `action` | `"text"` or `"delete"` or `"up"` or `"down"` | yes | - |
+| `text` | string | no | - |
+| `rev` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `todo_list`
+
+The project's .todo files (Todo+ format), in pages that fit one answer. Without file: each file's path, rev and counts (open, done, cancelled), no items - files names the files (the folders are not searched then). With file: that file's rev, counts and items - line, depth, kind (project, heading, task, note), state (open, done, cancelled), level (a Markdown heading's, 1 to 6), text (a heading's without its #s), tags, project, archived, and cut when a line was too long for an answer and is shown shortened. next, when present, is the from of the following page (a file index without file, an item index with it); pass the first page's rev along with file, and when the file changed meanwhile start again without from. query finds todos: its terms, split at spaces, match without case and accents - a word in an item's text or a tag's name or value, @name a tag whose name starts with name (@done, @high) - and an item matches when every term does. With query and file: the matches with the headings, projects and parent lines above them, each item with match (true for a match, false for context), and matches, how many matched; next and from count these items. With query and without file: only the files with a match, each with matches. *(plugin: Todo)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `file` | string | no | - |
+| `files` | array of string | no | - |
+| `from` | integer | no | - |
+| `rev` | string | no | - |
+| `query` | string | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `todo_toggle`
+
+Checks or unchecks todo line of file: done with @done(time), open without it, or the given state (open, done, cancelled). utcOffset, minutes east of UTC, makes the time local. Only in a trusted workspace; rev refuses a change to a file that changed since. *(plugin: Todo)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** none
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `file` | string | yes | - |
+| `line` | integer | yes | - |
+| `state` | `"open"` or `"done"` or `"cancelled"` | no | - |
+| `rev` | string | no | - |
+| `utcOffset` | integer | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+## Plugin: Width sweep
+
+### `sweep_cancel`
+
+Ends the width sweep that is running; its view gets its own width and sync back. *(plugin: Width sweep)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.width_sweep.cancel` (Cancel the width sweep) *(plugin: Width sweep)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `sweep_run`
+
+Sweeps the target view (the active view without one) from `from` to `to` px in steps of `step`, then pixel by pixel around every change, and reports where the layout breaks - horizontal overflow, text cut off, overlapping elements - as width ranges in the findings panel. The view leaves the sync while it runs and gets its own width and sync back at the end, at Escape in the view or at sweep_cancel. *(plugin: Width sweep)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.width_sweep.run` (Sweep the view through its widths) *(plugin: Width sweep)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `from` | integer | no | - |
+| `to` | integer | no | - |
+| `step` | integer | no | - |
+| `kinds` | array of `"overflow"` or `"text-clipped"` or `"overlap"` | no | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+### `sweep_show`
+
+Shows the target view (the active view without one) at `width` px - a width sweep finding's width - so the layout break can be looked at. The view leaves the sync and gets its own width and sync back at Escape in the view, at sweep_cancel, when another width is set, or after the setting showSeconds. *(plugin: Width sweep)*
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `plugin.width_sweep.show` (Show the view at a finding's width) *(plugin: Width sweep)*
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `width` | integer | yes | - |
+| `target` | string or integer | no | "all" (default), a view id or a breakpoint id; the plugin gets "all" or a view id |
+
+## Prompts
+
+Ready texts for rBrowser's typical workflows, offered while the setting `mcp.prompts` is on (`prompts/list`, `prompts/get`). A prompt runs nothing: the agent calls the tools.
+
+### `responsive_review`
+
+Look at a page at every breakpoint and report what breaks, per breakpoint.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `url` | no | The page to load in every view first; the page the views show now when empty. |
+| `breakpoints` | no | Breakpoint ids separated by commas (mobile,desktop); every view when empty. |
+
+### `a11y_triage`
+
+Run axe in every view, order its findings by severity and propose fixes.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `url` | no | The page to load in every view first; the page the views show now when empty. |
+| `breakpoints` | no | Breakpoint ids separated by commas (mobile,desktop); every view when empty. |
+
+### `bug_repro`
+
+Reproduce a bug in every view at once and write a bug report.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `url` | no | The page to load in every view first; the page the views show now when empty. |
+| `breakpoints` | no | Breakpoint ids separated by commas (mobile,desktop); every view when empty. |
+
+## Resources
+
+rBrowser's state to read without a tool call, read-only, offered while the setting `mcp.resources` is on (`resources/list`, `resources/read`).
+
+| Resource | Type | Description |
+| --- | --- | --- |
+| `rbrowser://views` | application/json | The views of the grid in grid order, as views_list answers them: id, label, breakpoint, engine, width, height, dpr, URL, title, loading state, sync state. |
+| `rbrowser://findings/latest` | application/json | The last check run (checks_run or the findings panel): its findings merged across views and plugins with severity, rule, elements and breakpoints, the summary, and the texts of its message keys; secrets masked. |
+| `rbrowser://screenshots/latest` | application/json | The last screenshots saved to the project's screenshot folder: per view label, size, path and the uri of the PNG (rbrowser://screenshots/latest/<index>), read only when the image is needed. |
+| `rbrowser://config` | application/json | The effective project config (.rbrowser/config.json merged with config.local.json) as config_get answers it, secrets masked and every protected key left out (breakpoints are in rbrowser://views, request headers and the network keys nowhere). |
+| `rbrowser://screenshots/latest/{index}` | image/png | One PNG of rbrowser://screenshots/latest as a blob: index counts the files listed there, the overview last. At most mcp.maxAnswerBytes of base64. |
+
 ## Coming tools
 
 Commands name these tools already; each arrives with its job.
@@ -2365,6 +3396,7 @@ These commands are not reachable over MCP, each for the reason given.
 | `app.command_palette` (Command palette) | ui-only: the palette is a shell surface; commands_list lists the commands |
 | `app.open_link` (Open a link (the handbook when none is given)) | protected: an agent opens no browser of the person's; navigate loads a page in the views |
 | `app.reload_config` (Reload the project config) | ui-only: the watcher reloads the config; config_get reads it |
+| `app.setup_wizard` (Set up rBrowser...) | a person's dialog: MCP can neither open nor answer the setup wizard |
 | `bus.toggle` (Message bus on/off) | settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools |
 | `canvas.zoom.in` (Canvas: zoom in) | ui-only: one step of the canvas zoom; canvas_zoom sets any level |
 | `canvas.zoom.out` (Canvas: zoom out) | ui-only: one step of the canvas zoom; canvas_zoom sets any level |
@@ -2372,26 +3404,34 @@ These commands are not reachable over MCP, each for the reason given.
 | `capture.preview_clean` (Preview clean capture in the active view) | ui-only: a preview in the active view |
 | `capture.toggle_freeze` (Toggle frozen animations in screenshots) | ui-only: session toggle; per MCP as hideBanners/freezeAnimations on each capture tool |
 | `capture.toggle_hide_banners` (Toggle hidden cookie banners in screenshots) | ui-only: session toggle; per MCP as hideBanners/freezeAnimations on each capture tool |
+| `capture.video.panel` (Video: show the recorded videos) | ui-only: shows the Videos panel; video_list lists the recordings |
 | `cdp.rotate_token` (Give the CDP proxy a new token) | protected: token management via UI |
 | `debug.resources` (Show or hide CPU and memory per view) | display switch; the data are view_metrics |
-| `debug.vitals` (Show or hide the Web Vitals badges) | display switch; the data are view_metrics |
+| `debug.vitals` (Measure the Web Vitals or stop measuring) | display switch; the data are view_metrics |
 | `devtools.dock_cycle` (Change where DevTools are docked) | ui-only: dock layout |
 | `engines.update` (Update engines (download WebKit)) | downloads browser binaries from the network; only by the user |
+| `environment.auth` (Set the Basic auth credentials of an environment…) | secrets: Basic auth credentials and login state are a person's, never read or set over MCP |
 | `extensions.add_recommended` (Extensions: add the project's recommendations) | protected: loads an extension's code into every view; only the person adds one |
 | `extensions.check_updates` (Extensions: check the Chrome Web Store for updates) | every update found is a question in the window the person answers; the start checks too (checkUpdatesAtStart) |
 | `extensions.install_web_store` (Extensions: install from the Chrome Web Store) | protected: installs code into every view on the person's word alone; MCP installs with extension_install, which waits for the person's word in the window |
 | `extensions.load_unpacked` (Extensions: load an unpacked extension) | protected: loads an extension's code into every view; only the person adds one |
 | `extensions.manage` (Extensions: manage) | opens the settings window only; extension_list reads the extensions |
 | `flows.cancel` (Cancel the running flow) | cancelling a running flow is the person's; agents wait for the result |
+| `flows.delete` (Delete a flow) | protected: deleting project files is the person's; an agent never deletes a flow |
 | `flows.open_results` (Show the last flow results) | opens the file manager; flow_run and flow_list answer the results |
 | `layout.center` (Centre the canvas or strip on the active view) | ui-only: what the area shows of the canvas or strip; canvas_place moves views |
 | `layout.minimap.toggle` (Canvas minimap on/off) | display only: the minimap in the toolbar |
-| `layout.zoom_to_fit` (Zoom the grid to fit the window) | ui-only: grid zoom |
+| `layout.zoom_to_fit` (Zoom to fit: every view in sight) | ui-only: fits every view into the window; on the canvas MCP canvas_zoom "fit" runs it, the other modes have no hand zoom an agent sets |
 | `mcp.copy_config` (Show the Claude Code line for MCP) | ui-only: a line for the person's agent configuration |
+| `mcp.setup` (Connect an AI agent over MCP...) | ui-only: a person connects an AI client and confirms every file it writes |
 | `mcp.toggle` (Switch the MCP server on or off) | protected: MCP cannot switch itself |
 | `page_api.toggle` (Page API on/off) | settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools |
 | `page_api.toggle_ua_suffix` (rBrowser user-agent suffix on/off) | settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools |
 | `panels.findings` (Show the findings) | ui-only: findings panel; checks_run answers the findings |
+| `panels.recorder` (Recorder: show the recordings and their steps) | ui-only: the Recorder panel; recorder_export and the recording files serve agents |
+| `plugin.api_client.panel` (Show the API client) *(plugin: API client)* | ui-only: opens the API client panel |
+| `plugin.api_client.run_collection` (Run the API client's saved requests with their checks) *(plugin: API client)* | ui-only: runs the collections in the API client panel; MCP runs them with api_run_collection |
+| `plugin.api_client.send` (Send the API client's request) *(plugin: API client)* | ui-only: sends the request open in the API client panel; MCP runs saved requests with api_run |
 | `plugin.color_picker.panel` (Show the colour picker panel) *(plugin: Colour picker)* | ui-only: the colour picker panel; its data are color_sample, color_contrast, color_palette and color_measure_text |
 | `plugin.console.panel` (Show the shared console) *(plugin: Console)* | ui-only: opens the console panel |
 | `plugin.coverage.export` (Export the coverage) *(plugin: Coverage)* | file export; the data comes from coverage_get |
@@ -2401,15 +3441,26 @@ These commands are not reachable over MCP, each for the reason given.
 | `plugin.framework_devtools.vue` (Vue DevTools: open the panel for the active view) *(plugin: Framework DevTools)* | ui-only: opens the Vue DevTools panel; agents read the page with snapshot and evaluate |
 | `plugin.image_overlay.add_design` (Image Overlay: Add Design…) *(plugin: Image overlay)* | ui-only: opens the native file dialog; a design already in .rbrowser/designs/ is listed with imageoverlay_designs and chosen with imageoverlay_set |
 | `plugin.json_xml_viewer.toggle_raw` (JSON/XML viewer: switch between tree and raw text) *(plugin: JSON/XML viewer)* | display only: agents read responses through network_requests |
+| `plugin.lighthouse.delete_run` (Delete a Lighthouse run) *(plugin: Lighthouse)* | protected: deletes report runs; a person's choice in the Lighthouse panel's history |
+| `plugin.live_css.panel` (Show Live CSS) *(plugin: Live CSS)* | ui-only: opens the Live CSS panel; livecss_set reads and writes the draft |
+| `plugin.load_test.cancel` (Stop the running load test) *(plugin: Load test)* | ui-only: a load test is started and stopped by a person only; MCP reads its reports with load_reports, load_report and load_compare |
+| `plugin.load_test.panel` (Show the load test) *(plugin: Load test)* | ui-only: opens the load test panel |
+| `plugin.network_panel.api_open` (Open the network panel's request in the API client) *(plugin: Network)* | ui-only: opens the network panel's selected request in the API client; MCP uses networkpanel_api_open |
+| `plugin.network_panel.api_save` (Save the network panel's shown requests as API requests) *(plugin: Network)* | ui-only: saves the requests the network panel's filters show; MCP uses networkpanel_api_save |
+| `plugin.network_panel.endpoints` (Show the endpoints of the page) *(plugin: Network)* | ui-only: shows the network panel's Endpoints tab; MCP reads them with networkpanel_endpoints |
 | `plugin.network_panel.panel` (Show the network panel) *(plugin: Network)* | ui-only: shows the network panel |
 | `plugin.network_panel.site_data_clear` (Clear the site data of every view) *(plugin: Network)* | protected: deletes the sessions' site data, a person's decision only |
 | `plugin.outline.panel` (Show the outline) *(plugin: Outline)* | ui-only: opens the outline panel |
 | `plugin.peek.toggle` (Peek: switch the hover inspector on or off) *(plugin: Peek)* | ui-only: switches the hover inspector; its data come through peek_inspect |
 | `plugin.pwa_check.panel` (Show the PWA panel) *(plugin: PWA check)* | ui-only: opens the PWA panel |
+| `plugin.responsive_images.panel` (Show the responsive images panel) *(plugin: Responsive images)* | ui-only: opens the responsive images panel |
 | `plugin.screenshot_editor.copy` (Copy edited screenshot to the clipboard) *(plugin: Screenshot editor)* | ui-only: puts the open editor's image on the system clipboard; the file is shot_annotate's |
 | `plugin.screenshot_editor.open_last` (Edit last screenshot) *(plugin: Screenshot editor)* | ui-only: opens the screenshot editor panel; editing without UI is shot_annotate |
 | `plugin.snippets.panel` (Show the snippets) *(plugin: Snippets)* | ui-only: opens the snippets panel |
 | `plugin.storage_panel.panel` (Show the storage panel) *(plugin: Storage)* | ui-only: the storage panel; its reads and writes are storage_get and storage_set |
+| `plugin.structured_data.panel` (Show the structured data panel) *(plugin: Structured data)* | ui-only: opens the structured data panel |
+| `plugin.todo.new` (Add a todo) *(plugin: Todo)* | ui-only: opens the todo panel at a new task; todo_add adds one |
+| `plugin.todo.panel` (Show the todos) *(plugin: Todo)* | ui-only: opens the todo panel; todo_list reads the files |
 | `plugins.disable` (Disable a plugin) | protected: plugin install/trust |
 | `plugins.enable` (Enable a plugin) | protected: plugin install/trust |
 | `plugins.install` (Install a plugin) | protected: plugin install/trust |
@@ -2417,28 +3468,40 @@ These commands are not reachable over MCP, each for the reason given.
 | `plugins.remove` (Remove a plugin) | protected: plugin install/trust |
 | `plugins.resume` (Resume a paused plugin) | protected: plugin install/trust |
 | `plugins.trust_key` (Trust a plugin signing key) | protected: plugin install/trust |
+| `portal.add_asset_origin` (Add the asset origin the portal offered first to the shown environment) | a person's decision: it writes the project config |
+| `portal.present.new_link` (Create a new one-time link for the presentation over the internet) | protected: a viewer link is a person's to hand out; it never reaches MCP |
+| `portal.present.start` (Present the page over the internet with a one-time link (Cloudflare Quick Tunnel)) | human-only: shares the site on the internet |
 | `portal.show_qr` (Show a new pairing QR code for the portal) | protected: shows the one-time pairing code to a person; portal_devices answers the address |
 | `portal.toggle` (Start or stop the portal for devices in the LAN) | protected: a LAN listener is a human's decision; MCP cannot start the portal, portal_stop stops it |
+| `recorder.check` (Add a check step for an element) | ui-only: the element under the person's pointer; an agent writes its checks into the flow |
+| `recorder.delete` (Delete a recording) | protected: deleting project files is the person's; an agent never deletes a recording |
+| `recorder.pick_element` (Pick the step's element in the view) | ui-only: the person clicks the element; recorder_step_add takes a point (x, y) and names the element there |
 | `reload.toggle_pause` (Pause or resume hot reload) | session toggle: MCP sets reload.mode with settings_set |
+| `report.open_folder` (Open the last bug report's folder) | opens the file manager; bug_report answers the report's path |
+| `session.state_export` (Export the login state of the active view's session) | secrets: Basic auth credentials and login state are a person's, never read or set over MCP |
+| `session.state_import` (Import a login state into the active view's session) | secrets: Basic auth credentials and login state are a person's, never read or set over MCP |
 | `settings.open` (Open settings) | ui-only |
 | `sidecar.restart` (Restart the Node sidecar) | internal process; it restarts by itself |
 | `status.history` (Show the message history) | display only; status_messages reads the messages |
 | `status.toggle_bar` (Show or hide the status bar) | display switch; settings_set writes ui.statusBar.visible |
+| `tools.adb.install` (Tools: download adb (Android Platform Tools)) | protected: downloads a program; only the person, after the consent notice |
 | `tools.ffmpeg.install` (Video: download ffmpeg) | protected: downloads a program; only the person, after the consent notice |
 | `tools.ffmpeg.remove` (Video: remove the downloaded ffmpeg) | protected: deletes a program the person downloaded |
 | `trust.grant` (Trust this project) | protected: trust only via UI |
 | `trust.revoke` (Revoke workspace trust) | protected: trust only via UI |
 | `trust.show` (Show workspace trust) | protected: trust only via UI |
+| `ui.lighthouse_bar.toggle` (Show or hide the Lighthouse bar under every view) | display switch; settings_set writes ui.viewFooter.lighthouse, lighthouse_reports reads the scores |
 | `ui.theme.cycle` (Switch rBrowser's theme (system, light, dark)) | app display setting; settings_set writes ui.theme |
 | `ui.theme.set` (Set rBrowser's theme (without a choice: follow Windows)) | app display setting; settings_set writes ui.theme |
-| `ui.toolbar.overflow.open` (Open the toolbar's overflow menu) | display only; every entry of the menu is a command with its tool |
+| `ui.toolbar.overflow.open` (Open the main menu (≡)) | display only; every entry of the menu is a command with its tool |
 | `ui.view_footer.toggle` (Show or hide the breakpoint bar under every view) | display switch; settings_set writes ui.viewFooter.visible |
+| `ui.vitals_bar.toggle` (Show or hide the vitals bar under every view) | display switch; settings_set writes ui.viewFooter.vitals, view_metrics reads the vitals |
 | `view.external.arrange` (Arrange the external windows) | desktop window layout, no use to an agent |
 | `view.external.raise` (Bring the external windows to the front) | desktop window layout, no use to an agent |
 | `view.focus_address_bar` (Focus the address bar) | ui-only |
 | `view.focus_next` (Focus the next view) | ui-only: keyboard focus between views |
 | `view.focus_prev` (Focus the previous view) | ui-only: keyboard focus between views |
-| `view.zoom_fit_all` (Fit every view to its cell) | ui-only: grid zoom |
-| `view.zoom_in` (Zoom the active view in) | ui-only: grid zoom |
-| `view.zoom_out` (Zoom the active view out) | ui-only: grid zoom |
+| `view.zoom_fit_all` (View scale: fit every view to its cell again) | ui-only: grid zoom |
+| `view.zoom_in` (View scale: draw the active view larger in its cell) | ui-only: grid zoom |
+| `view.zoom_out` (View scale: draw the active view smaller in its cell) | ui-only: grid zoom |
 | `visual.lfs_setup` (Visual regression: set up Git LFS for the baselines) | protected: changes the Git configuration; only the user |

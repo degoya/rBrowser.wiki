@@ -12,7 +12,7 @@ check ([Checks and findings](checks)).
 | `⌘ K H` | SEO check of the page's hreflang set | The page's language versions |
 | `⌘ K P` | SEO parity of the views | The views against each other |
 | `⌘ K W` | SEO check of the site's llms.txt and security.txt | The two files of the page's site only |
-| `⌘ K G` | Social previews of the page | Opens the **SEO** panel with the link previews ([below](#social-previews)) |
+| `⌘ K G` | Social previews of the page | Opens the **SEO** panel with the search result and link previews ([below](#search-result-preview)) |
 | `⌘ K K` | Run every check | The SEO check together with the others |
 
 `⌘` is the leader `Ctrl+Shift+Space`. Each run also writes a report to
@@ -42,6 +42,9 @@ its own (raw HTML and rendered DOM differ).
 A missing alt text, a nameless link and a missing `html lang` share their finding with the
 [accessibility check](checks#accessibility-axe), so the Findings panel shows each once.
 
+The page's schema.org data as a tree, held to the whole schema.org vocabulary and the rich
+results' needs, is in the [Structured data](structured-data) panel.
+
 **A small crawl:** over MCP (`scope: "crawl"`) the check follows the page's links on the same
 site, up to `seo.maxPages` pages (10), at most four requests a second, and leaves out what the
 site's `robots.txt` disallows. Duplicate titles and descriptions are found across the crawl.
@@ -50,6 +53,33 @@ site's `robots.txt` disallows. Duplicate titles and descriptions are found acros
 HTML under those addresses (a single-page app's fallback) counts as missing; `security.txt` over
 plain HTTP on a local dev server is no finding. The head order is checked in the raw HTML, as a
 crawler gets it.
+
+## Search result preview
+
+How does the page look as a Google search result? Above the social cards, the **SEO** panel
+shows it once for **Desktop** and once for **Mobile**: the favicon, the site name, the URL as a
+breadcrumb (`example.com › docs › page`, the path decoded, the query left out), the title and the
+description. It is drawn in the panel's own style, light or dark with the panel, without the
+search engine's logo or font.
+
+- **The texts.** The title is the page's `<title>`, else `og:title`; the description its meta
+  description, else `og:description`. The site name is `og:site_name`, else the domain without
+  `www.`. The favicon is the page's `icon` or `apple-touch-icon` link, else `/favicon.ico`,
+  fetched once; without one, or when it cannot be shown, the preview shows a neutral globe and
+  says why.
+- **Cut by width, as the search cuts.** The search cuts by pixels, not characters, so the panel
+  measures each text and cuts it at a word end with an ellipsis: on the desktop the title in one
+  line of 600 px and the description in two; on mobile (a 360 px phone, 328 px for the text) the
+  title in up to two lines and the description in up to three. Under each preview it says the
+  characters and the width of the title and the description against the limit, and what was cut;
+  the whole text is in the tooltip. The search changes these limits without notice, so they are
+  marked as checked on a date.
+- **What is missing.** Without a title or a meta description the preview says so - the search
+  then makes its own or shows a passage of the page. A page that says `noindex` is marked: it does
+  not show in the search like this.
+
+**Search result preview** (`seo.serpPreview`, [below](#settings)) chooses the previews: **Desktop
+and mobile** (`both`, the default), **Desktop**, **Mobile** or **Off**.
 
 ## Social previews
 
@@ -94,8 +124,10 @@ The texts come from the raw HTML, as the platforms' crawlers run no JavaScript: 
 then the Twitter tags, then the page's `<title>` and description (X reads the Twitter tags
 first). The lengths, the rules and their sources are kept in a versioned data file; X and
 Discord publish their lengths, the other cuts are rBrowser's observations, and a platform with no
-known cut shows the text whole. The share image is shown in the panel while it is
-small enough; otherwise the card names its size.
+known cut shows the text whole. The panel asks for an answer as large as the
+[panel message limit](plugins#when-a-plugin-misbehaves) (`plugins.panelMessageMaxBytes`,
+4 MiB), so a share image of a few hundred KB shows on the cards; only a larger one is replaced by
+a note with its size.
 
 The panel shows a preview; it does not ask the platforms' own preview tools.
 
@@ -140,6 +172,7 @@ The groups of 0.8:
 | **llms.txt links checked** (`seo.wellknown.maxLinks`) | 20 | Links of `llms.txt` fetched to see they answer (0 to 50) |
 | **Check Microdata and RDFa** (`seo.microdata.enabled`) | on | The `microdata` group |
 | **Check the head order** (`seo.head.enabled`) | on | The `head` group |
+| **Search result preview** (`seo.serpPreview`) | `both` | The search result previews the panel shows: `both`, `desktop`, `mobile` or `off` ([above](#search-result-preview)) |
 
 ## MCP
 
@@ -150,6 +183,11 @@ The groups of 0.8:
 `seo_social_preview` answers the previews as data: per platform the cut title and description
 (with the full text and the tag each came from), the chosen card layout, the other variant, whether
 both are shown (`unsure`), the reason, the rule's standing and source, and the share image.
+It also answers the search result preview as `serp` - title, description, site name, breadcrumb,
+favicon and `noindex`, with the pixel limits per device (unverified) - whatever
+`seo.serpPreview` says.
+`budget` (4096 to 4194304 bytes, default 60000) caps the answer with its inlined images: an
+agent gets only small images inline unless it asks for more.
 
 ## Limits today
 
@@ -158,6 +196,6 @@ both are shown (`unsure`), the reason, the rule's standing and source, and the s
   its environments.
 - Gzipped sitemaps are not read.
 - Parity and the rendered DOM need Chromium views.
-- The SEO panel shows only the social previews; read the other findings in the Findings panel
+- The SEO panel shows only the search result and social previews; read the other findings in the Findings panel
   or the HTML report.
 - The command line `rbrowser seo` does not exist yet.

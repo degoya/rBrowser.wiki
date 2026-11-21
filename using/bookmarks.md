@@ -32,8 +32,9 @@ bookmarks, `config.local.json` your own (**Settings › Project › Bookmarks**)
 
 ## Open a bookmark
 
-- The **Bookmarks** list in the toolbar, grouped by `group`. A bookmark that follows the
-  environment reads `Label - /path`, and its tooltip names the URL it opens right now.
+- The **Bookmarks** pulldown in the toolbar, grouped by `group`. A bookmark that follows the
+  environment reads `Label - /path`. The menu shows up to 100 lines; a longer list ends in a line
+  that opens the search below ([Toolbar](toolbar#the-pulldowns)).
 - `⌘ P B` (**Open bookmark**): a quick pick with search.
 - The [command palette](command-palette): "Open bookmark: Checkout".
 - The bookmark's own `shortcut`.
@@ -48,9 +49,9 @@ on, the bookmark stores only the path - not the host - when the page lies under 
 in effect, or under another environment with the same base path. One bookmark then serves local,
 staging and production: switch the [environment](sessions-and-environments) and the same
 bookmarks open there. A page that belongs to no environment of the project keeps its whole URL,
-and the status bar says so. Off, the bookmark stores the whole URL. Choose where it goes:
-**Team** (`config.json`, to commit) or **Only me** (`config.local.json`). The file keeps its
-formatting.
+and the status bar says so. Off, the bookmark stores the whole URL. The switch **Share with the
+team (config.json)** decides where it goes: on (the default), into `config.json`, to commit;
+off, into your own `config.local.json`. The file keeps its formatting.
 
 **New bookmarks follow the environment** (`bookmarks.followEnvironment`, Settings › Project ›
 Bookmarks, on) is what the switch starts with.
