@@ -614,6 +614,11 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `mcp.prompts` | boolean | `true` | Automation › MCP (protected from MCP) | The server offers its prompts, the workflows `responsive_review`, `a11y_triage` and `bug_repro`. |
 | `mcp.resources` | boolean | `true` | Automation › MCP (protected from MCP) | The server offers its read-only resources: `rbrowser://views`, the latest findings and screenshots, the project config. |
 | `mcp.client` | `"claudeCode"` or `"vscode"` or `"claudeDesktop"` or `"cursor"` or `"codex"` or `"pi"` | `"claudeCode"` | Automation › MCP (protected from MCP) | The AI client the MCP setup shows first, in the setup wizard and in Settings > Automation > MCP. |
+| `mcp.scripts` | object |  |  | MCP code mode: `script_run`. |
+| `mcp.scripts.enabled` | boolean | `false` | Security & Privacy › Allow evaluate (protected from MCP) | `script_run` runs scripts that call the MCP tools (off by default). |
+| `mcp.scripts.timeoutMs` | integer | `30000` | Security & Privacy › Allow evaluate (protected from MCP) | How long one script may run, its tool calls included, in milliseconds; below the 600 s `rbrowser mcp` waits for an answer. |
+| `mcp.scripts.maxCalls` | integer | `200` | Security & Privacy › Allow evaluate (protected from MCP) | The most tool calls one script may make. |
+| `mcp.scripts.maxResultBytes` | integer | `65536` | Security & Privacy › Allow evaluate (protected from MCP) | The most bytes of a script's answer; more is cut. |
 | `portal` | object |  |  | Security & Privacy > Portal: devices in the LAN. |
 | `portal.enabled` | boolean | `false` | Security & Privacy › Portal and pairing (protected from MCP) | The portal may run. Off, `portal.toggle` refuses; on, the portal still listens only once a person starts it (MCP cannot). |
 | `portal.interface` | string | `""` | Security & Privacy › Portal and pairing (protected from MCP) | The IPv4 address of the LAN interface the portal listens on; empty: the interface of the default route, and only when its address is private (RFC 1918, 169.254/16, 100.64/10) - a public or VPN address refuses to start. Never every interface (`0.0.0.0`). |

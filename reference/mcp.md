@@ -75,3 +75,6 @@ resource leaves out every protected key. **Offer prompts** (`mcp.prompts`) and *
   list: a person chose those.
 - Read or set Basic auth credentials or a login state ([Sessions and environments](sessions-and-environments#basic-auth)).
 - Get the CDP endpoint's token without being authenticated.
+
+Many calls in one, under the same limits: [MCP code mode](mcp-code-mode) (`script_run`, off
+by default).

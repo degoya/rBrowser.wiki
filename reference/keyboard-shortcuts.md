@@ -396,6 +396,7 @@ enabled.
 | Extensions: load an unpacked extension | `extensions.load_unpacked` | `⌘ X O` | none (protected: loads an extension's code into every view; only the person adds one) |
 | Extensions: manage | `extensions.manage` | `⌘ X M` | none (opens the settings window only; extension_list reads the extensions) |
 | Extensions: remove a Chrome Web Store extension | `extensions.remove` | `⌘ X X` | `extension_remove` |
+| MCP code mode settings | `mcp.run_script` | `⌘ X J` | `script_run` |
 | Archive the finished todos *(plugin: Todo)* | `plugin.todo.archive` | `⌘ X V` | `todo_archive` |
 | Add a todo *(plugin: Todo)* | `plugin.todo.new` | `⌘ X N` | none (ui-only: opens the todo panel at a new task; todo_add adds one) |
 | Show the todos *(plugin: Todo)* | `plugin.todo.panel` | `⌘ X T` | none (ui-only: opens the todo panel; todo_list reads the files) |

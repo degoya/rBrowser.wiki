@@ -74,6 +74,7 @@
 - [Command line](cli)
 - [MCP server](mcp)
 - [MCP tools](mcp-tools)
+- [MCP code mode](mcp-code-mode)
 
 **Development**
 

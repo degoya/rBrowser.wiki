@@ -1079,6 +1079,10 @@ window's order. The key is the name in the config files and the name the MCP too
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mcp.allowEvaluate` | **Allow evaluate** - Let MCP agents run JavaScript in the pages. | On or off | `false` | User | protected | `rbrowser://settings/mcp.allowEvaluate` |
+| `mcp.scripts.enabled` | **Allow MCP scripts** - Let MCP agents run short scripts that call rBrowser's tools in one request (code mode). | On or off | `false` | User | protected | `rbrowser://settings/mcp.scripts.enabled` |
+| `mcp.scripts.timeoutMs` | **Script time limit** - How long one MCP script may run, its tool calls included, in milliseconds. | A whole number from 1000 to 590000 | `30000` | User | protected | `rbrowser://settings/mcp.scripts.timeoutMs` |
+| `mcp.scripts.maxCalls` | **Script tool calls** - The most tool calls one MCP script may make. | A whole number from 1 to 10000 | `200` | User | protected | `rbrowser://settings/mcp.scripts.maxCalls` |
+| `mcp.scripts.maxResultBytes` | **Largest script answer** - The largest answer of an MCP script, in bytes. Longer answers are cut. | A whole number from 1024 to 16777216 | `65536` | User | protected | `rbrowser://settings/mcp.scripts.maxResultBytes` |
 
 ### Portal and pairing
 

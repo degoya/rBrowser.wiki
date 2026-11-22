@@ -111,6 +111,7 @@ there while that plugin is enabled.
 | [`recorder_step_try`](#recorder_step_try) | recorder | one view | `recorder.step_try` | yes |
 | [`recorder_step_update`](#recorder_step_update) | recorder | - | - | - |
 | [`recorder_stop`](#recorder_stop) | recorder | - | `recorder.pause`, `recorder.stop` | - |
+| [`script_run`](#script_run) | scripts | all | `mcp.run_script` | yes |
 | [`sitemap_cancel`](#sitemap_cancel) | sitemap | - | `sitemap.cancel` | - |
 | [`sitemap_capture`](#sitemap_capture) | sitemap | - | `sitemap.capture` | - |
 | [`sitemap_gallery`](#sitemap_gallery) | sitemap | - | `sitemap.gallery` | - |
@@ -1482,6 +1483,22 @@ Stop the recording and write it to the project's recordings folder (automation.r
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `pause` | boolean | no | Pause (or resume) instead of stopping. Default: `false`. |
+
+## scripts
+
+### `script_run`
+
+Run a short JavaScript that calls rBrowser's tools itself and answers only what it returns (MCP code mode): one call instead of a round trip per tool and view, the intermediate results never enter the context. code is the body of an async function with the parameters args (the JSON given as args) and target (as given, default "all"). Inside, await rb.<tool>(arguments) runs that MCP tool with exactly the guards of a direct call and gives its JSON answer; a refusal throws an Error named ToolError with code and tool. console.log lines come back as logs. Answer: result (the returned value as JSON), calls, durationMs, cut at mcp.scripts.maxResultBytes. The script runs in a sandbox: no fetch, require, import, timers, file system, network or process; at most mcp.scripts.maxCalls tool calls within mcp.scripts.timeoutMs. Off by default: a person switches it on with the setting mcp.scripts.enabled (code scripts_disabled). Failure codes: script.syntax (with line), script.timeout, script.call_limit, script.recursion (script_run inside a script), script.memory, script.stack, script.error or the tool's own code for an uncaught error (with name, tool, line). Example: await rb.navigate({ target, url: args.url }); const views = await rb.evaluate({ target, expression: 'document.documentElement.scrollWidth > innerWidth' }); return views.filter((v) => v.value).map((v) => v.breakpoint);
+
+- **Target:** `"all"` (default), a view id or a breakpoint id
+- **Command:** `mcp.run_script` (MCP code mode settings)
+- **Guarded:** Off until a person switches on the setting mcp.scripts.enabled (code scripts_disabled); every rb.* call inside runs through the same router and guards as a direct call, script_run itself is refused there (script.recursion), and a run is bounded by mcp.scripts.timeoutMs and mcp.scripts.maxCalls in a sandbox without file system, network or process.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `code` | string | yes | The script: the body of an async function with the parameters `args` and `target`; `return` gives the answer. At most 64 KiB. |
+| `args` | any | no | Any JSON value; the script gets it as `args` (default `{}`). |
+| `target` | integer or string | no | `"all"` (default), a view id or a breakpoint id; the script gets it as `target` and passes it on to the tools it calls. |
 
 ## sitemap
 
