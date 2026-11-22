@@ -84,7 +84,11 @@ it was. A folder you pick inside the open project is stored relative to it for a
 (`.rbrowser/out/shots`), as the project file wants it.
 
 A change applies **at once**, without a restart (for example `layout.gap` in the grid or
-`logs.level` in the log). A typed value is saved when you press **Enter** or leave the field,
+`logs.level` in the log), also for a project on a WSL share and for a plugin switched on or off.
+The few keys that need a restart for a technical reason (the Chromium sandbox, extensions,
+persistent session cookies, the network switches) say *Applies after a restart of rBrowser* under
+the field; once changed, **Restart now** closes rBrowser and opens it again with the same project
+(`app.restart`, `⌘ , S`). A typed value is saved when you press **Enter** or leave the field,
 never per keystroke. rBrowser writes only the key you changed; the rest of the file, its
 order and its formatting stay as they were.
 
@@ -199,6 +203,19 @@ open project, neither project choice is available.
 The origin badges, **Only changed**, the reset buttons and the JSON view work the same on every
 tab.
 
+When rBrowser refuses a write - a breakpoint a cell still uses, a value the project file does not
+accept - the reasons stand at the top of the window with the setting's name and **Show the
+setting**, as well as at the field, until the setting is saved or the notice is closed.
+
+## Settings of plugins
+
+A plugin's settings stand in the category the plugin names (the API client's under **Network ›
+API client**), edited and linked like rBrowser's own; they come and go as a plugin is installed,
+removed or switched on or off. Values that are secrets, such as the API client's private values,
+are no setting: the settings window does not show them - not in a category, a search, **Only
+changed** or the JSON view. They are edited where the plugin edits them (the API client's
+**Variables** tab), a link to them opens that place, and MCP shows `***` for each value.
+
 ## The JSON view
 
 **Show JSON** opens a read-only view of the settings as JSON. Choose what it shows - **In
@@ -225,6 +242,10 @@ message's **Setting** button does.
 Wherever rBrowser names a setting in a text - a panel's hint, the setup wizard, the Portal
 panel's off hint, a plugin's notice - **Open the setting** beside the text opens the window at
 that key the same way.
+
+A link to a key no setting has opens the window with a notice naming that key - never another
+page. A link to a plugin's setting made while the plugins still load opens that setting once they
+are in.
 
 ## Theme, links and the plugin panels
 

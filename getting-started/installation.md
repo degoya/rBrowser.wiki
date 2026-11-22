@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- **Windows 10 or 11, x64**, or **macOS 13 or later** (Apple Silicon or Intel, see
-  [macOS](#macos)). Linux comes later.
+- **Windows 10 or 11, x64**, **macOS 13 or later** (Apple Silicon or Intel, see
+  [macOS](#macos)) or **Linux x64** (see [Linux](#linux)).
 - **Firefox** (optional, version 140 or newer): installed the usual way, if you want Firefox
   views. rBrowser drives your installed Firefox with a profile of its own; it never touches your
   personal profile. See [Engines](engines#firefox).
@@ -148,7 +148,6 @@ and **Close Window** (`Cmd+W`), which act on the window in front.
 
 **Not on macOS yet:**
 
-- WebKit views, flows and Lighthouse: the bundle carries no Node runtime and no sidecar.
 - Firefox and WebKit inside the grid cells: they open as windows of their own.
 - The right mouse button on a label strip, the middle-button pan of the canvas, the title bar in
   rBrowser's dark theme, a dialog for an error before the window opens (it goes to the terminal).
@@ -160,6 +159,36 @@ and **Close Window** (`Cmd+W`), which act on the window in front.
 
 `rbrowser diagnostics --out <folder>` packs the logs and the settings (secrets masked) into a ZIP
 for a bug report, as on Windows.
+
+The app bundle carries its own pinned Node runtime and the sidecar (`rBrowser.app/Contents/Resources`),
+so WebKit views, flows and Lighthouse run as on Windows. WebKit, Playwright's build, goes to
+`~/.local/state/rBrowser/ms-playwright`.
+
+## Linux
+
+rBrowser for Linux x64 comes as an archive, `rbrowser-<version>-linux-x64.tar.gz`, and as deb and
+rpm packages. The packages install into `/usr/lib/rbrowser` with a menu entry and the Chromium
+sandbox set up; from the archive, unpack it anywhere and start `./rbrowser` (or `./rbrowser open
+<project>`) in a graphical session (X11, or Wayland through XWayland).
+
+**The Chromium sandbox.** Chromium runs pages in a sandbox: the kernel's user namespaces or the
+setuid helper `chrome-sandbox` beside the program. Ubuntu 23.10 and later restrict the namespaces;
+there, and on any system without them, rBrowser stops with a message (in a dialog when started
+from the desktop) unless the helper is root's and setuid. The packages do that; for the archive,
+once: `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`. `--no-sandbox` (or
+`engines.chromium.sandbox` off) starts without it, at your own risk.
+
+**What the system needs:** Chromium's libraries - on Ubuntu and Debian `libnss3 libgbm1
+libxkbcommon0 libasound2t64 libatk-bridge2.0-0t64 libcups2t64 libxcomposite1 libxdamage1
+libxrandr2 libpango-1.0-0 libcairo2`, on Fedora `nss mesa-libgbm libxkbcommon alsa-lib
+at-spi2-atk cups-libs libXcomposite libXdamage libXrandr pango cairo`. Firefox views use the
+installed Firefox; the Snap edition may not reach rBrowser's profile folder, the Flatpak edition
+is not supported. Settings live in `~/.config/rbrowser/`, logs, profiles and WebKit in
+`~/.local/state/rBrowser/`.
+
+**Not on Linux yet:** Firefox and WebKit inside the grid cells (they open as windows of their
+own), the right mouse button on a label strip, the middle-button pan of the canvas, the title bar
+in rBrowser's theme, video recording.
 
 ## Open a project
 

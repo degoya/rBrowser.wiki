@@ -381,7 +381,7 @@ window's order. The key is the name in the config files and the name the MCP too
 
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
-| `engines.playwrightBrowsersPath` | **Playwright browsers folder** - The folder WebKit is downloaded to. Empty: %LOCALAPPDATA%\rBrowser\ms-playwright. | Text | - | User | protected | `rbrowser://settings/engines.playwrightBrowsersPath` |
+| `engines.playwrightBrowsersPath` | **Playwright browsers folder** - The folder WebKit is downloaded to. Empty: %LOCALAPPDATA%\rBrowser\ms-playwright on Windows, ~/.local/state/rBrowser/ms-playwright on macOS. | Text | - | User | protected | `rbrowser://settings/engines.playwrightBrowsersPath` |
 | `engines.webkit.enabled` | **WebKit windows** - Breakpoints on WebKit open in a WebKit window - Playwright's WebKit build, not Safari. Off, Chromium shows them. | On or off | `true` | User | - | `rbrowser://settings/engines.webkit.enabled` |
 | `engines.webkit.syncSource` | **Sync from WebKit windows** - Clicks, keys and scrolling in a WebKit window are synced to the other views while it is the active view. Off, WebKit windows only follow. | On or off | `true` | User | - | `rbrowser://settings/engines.webkit.syncSource` |
 

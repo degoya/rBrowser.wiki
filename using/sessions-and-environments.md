@@ -58,12 +58,20 @@ Store them once per environment and rBrowser answers the prompt itself:
 
 1. **Set the Basic auth credentials of an environment…** (`⌘ E A`, main menu **Environments**)
    opens a bar over the toolbar: choose the **Environment**, enter **User** and **Password**,
-   **Save**. **Remove** deletes stored credentials; **Environments behind Basic auth…** opens the
+   **Save**. The bar says **Credentials stored for <user>** or **No credentials stored** for the
+   chosen environment; **Remove** deletes stored credentials and is off while none are stored; **Environments behind Basic auth…** opens the
    setting below.
 2. List the environment under **Settings › Project › Environments › Basic auth**
    (`basicAuth.environments`). The project config names only the environment ids - never a user
    or password - so the team shares which environments need it, and each person stores their own
    credentials.
+
+The same section of the settings shows, for each environment, its **Basic auth** switch and
+**User** and **Password** with **Save** and **Remove** - the same store as the bar, so both show
+the same state. Each row says **Credentials stored for <user>** or **No credentials stored**,
+current after Save or Remove in either place; the password is never shown. The password field is never filled in. Renaming an environment in the settings
+keeps its Basic auth: `basicAuth.environments`, its entry in Environment compare and the API
+client's environment of the same name follow the new name.
 
 The credentials stay in the **Windows Credential Manager**, bound to this project and the
 environment's exact address (scheme, host and port); they are never written to a project file.

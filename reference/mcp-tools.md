@@ -680,7 +680,7 @@ Add a breakpoint to the project config: breakpoint as in breakpoints[] (id, widt
 
 ### `breakpoint_remove`
 
-Remove a breakpoint from the project config by id, with every reference to it in both project files (layout cells, hidden views, split and canvas fields, a preset's focus, envCompare.breakpoints). Checked before it is written; the answer counts the references removed.
+Remove a breakpoint from the project config by id: from both project files where either defines it, with every reference to it in both (layout cells, hidden views, split and canvas fields, a preset's focus, envCompare.breakpoints). Checked before it is written; the answer counts the references removed.
 
 - **Target:** none - acts on the project config
 - **Command:** none - edits the project config as the settings window does; no command removes a breakpoint
@@ -688,7 +688,7 @@ Remove a breakpoint from the project config by id, with every reference to it in
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | string | yes | The breakpoint's id. |
-| `scope` | `"project"` or `"local"` | no | `project` (default) or `local`. Default: `"project"`. |
+| `scope` | `"project"` or `"local"` | no | `project` (default) or `local`: the file read first; the breakpoint leaves both files. Default: `"project"`. |
 
 ### `breakpoint_update`
 
@@ -706,11 +706,11 @@ Change a breakpoint of the project config: id, fields to merge (null removes a f
 
 ### `config_set`
 
-Change one key of the project config (.rbrowser/config.json, or config.local.json with scope local): key dotted, value (null removes). The result is checked as the settings window checks it. Keys guarded by workspace trust (headers, network, plugins, extensions) are refused with code config_key_protected.
+Change one key of the project config (.rbrowser/config.json, or config.local.json with scope local): key dotted, value (null removes). The result is checked as the settings window checks it. Keys guarded by workspace trust (headers, network, plugins, extensions), protected keys (of the core and of every installed plugin) and a write at a parent key that would remove or change one are refused with code config_key_protected.
 
 - **Target:** none - acts on the project config
 - **Command:** `bookmarks.add` (Bookmark this page)
-- **Guarded:** Keys guarded by workspace trust (headers, network, plugins, extensions) are refused with code config_key_protected.
+- **Guarded:** Keys guarded by workspace trust (headers, network, plugins, extensions), the protected keys of the core and of every installed plugin, and a write at a parent key that would remove or change one are refused with code config_key_protected.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -3396,6 +3396,7 @@ These commands are not reachable over MCP, each for the reason given.
 | `app.command_palette` (Command palette) | ui-only: the palette is a shell surface; commands_list lists the commands |
 | `app.open_link` (Open a link (the handbook when none is given)) | protected: an agent opens no browser of the person's; navigate loads a page in the views |
 | `app.reload_config` (Reload the project config) | ui-only: the watcher reloads the config; config_get reads it |
+| `app.restart` (Restart rBrowser) | protected: a restart ends every MCP session; only a person restarts rBrowser |
 | `app.setup_wizard` (Set up rBrowser...) | a person's dialog: MCP can neither open nor answer the setup wizard |
 | `bus.toggle` (Message bus on/off) | settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools |
 | `canvas.zoom.in` (Canvas: zoom in) | ui-only: one step of the canvas zoom; canvas_zoom sets any level |

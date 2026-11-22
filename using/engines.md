@@ -161,6 +161,12 @@ installed" and offers **Update engines**. WebKit cannot emulate `navigator.platf
 features (reduced data, reduced transparency, colour gamut), network throttling, safe areas, text
 scale and CPU throttling; a change of the time zone recreates the view's context.
 
+On macOS, **Update engines** downloads the WebKit build for your Mac (macOS 14 or newer, Intel or
+Apple silicon) into `~/.local/state/rBrowser/ms-playwright`, checked against its own SHA-256 pin.
+Each WebKit view on macOS stays a window of its own: macOS does not let rBrowser show another
+app's window inside its cell, and the cell's tooltip says so. The engine menu lists **WebKit
+(Playwright)** and **Safari** as two engines: WebKit is Playwright's build, not Safari.
+
 ## Android devices
 
 With **Settings › Engines › Android devices** switched on - at once, no restart needed - **Add an

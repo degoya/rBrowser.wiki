@@ -420,6 +420,7 @@ enabled.
 | About rBrowser | `app.about` | `⌘ , A` | `app_info` |
 | Open a link (the handbook when none is given) | `app.open_link` | `⌘ , H` | none (protected: an agent opens no browser of the person's; navigate loads a page in the views) |
 | Reload the project config | `app.reload_config` | `⌘ , R` | none (ui-only: the watcher reloads the config; config_get reads it) |
+| Restart rBrowser | `app.restart` | `⌘ , S` | none (protected: a restart ends every MCP session; only a person restarts rBrowser) |
 | Set up rBrowser... | `app.setup_wizard` | `⌘ , W` | none (a person's dialog: MCP can neither open nor answer the setup wizard) |
 | Show the CDP endpoint for Playwright | `cdp.copy_endpoint` | `⌘ , E` | `cdp_endpoint` |
 | Give the CDP proxy a new token | `cdp.rotate_token` | `⌘ , O` | none (protected: token management via UI) |
@@ -668,6 +669,35 @@ rBrowser never binds these, and the shortcut editor refuses them with the reason
 | `Ctrl+Alt+Win+<any>` | Windows: the Windows key belongs to the system |
 | `Shift+Alt+Win+<any>` | Windows: the Windows key belongs to the system |
 | `Ctrl+Shift+Alt+Win+<any>` | Windows: the Office key (Ctrl+Shift+Alt+Win) belongs to the system |
+| `Alt+Tab` | Linux desktop: switch windows |
+| `Alt+Shift+Tab` | Linux desktop: switch windows |
+| `Alt+Escape` | Linux desktop: cycle the windows directly |
+| `Alt+F1` | Linux desktop: the activities overview or the application menu (GNOME, KDE) |
+| `Alt+F2` | Linux desktop: run a command (GNOME, KDE) |
+| `Alt+F3` | Linux desktop: the window menu |
+| `Alt+F4` | Linux desktop: close the window |
+| `Alt+F7` | Linux desktop: move or resize the window |
+| `Alt+F8` | Linux desktop: move or resize the window |
+| `Alt+F10` | Linux desktop: maximise or restore the window |
+| `Alt+Space` | Linux desktop: the window menu |
+| `Shift+F10` | Linux desktop: context menu |
+| `Ctrl+Escape` | Linux desktop: system activity (KDE) |
+| `Ctrl+F1` | Linux desktop: switch to a virtual desktop (KDE) |
+| `Ctrl+F2` | Linux desktop: switch to a virtual desktop (KDE) |
+| `Ctrl+F3` | Linux desktop: switch to a virtual desktop (KDE) |
+| `Ctrl+Alt+T` | Linux desktop: open a terminal |
+| `Ctrl+Alt+L` | Linux desktop: lock the screen |
+| `Ctrl+Alt+Delete` | Linux desktop: log out or power off |
+| `Ctrl+Alt+<arrow>` | Linux desktop: switch workspaces |
+| `Ctrl+Shift+Alt+<arrow>` | Linux desktop: move the window to another workspace |
+| `Win+<any>` | Linux desktop: the Super key belongs to the desktop |
+| `Shift+Win+<any>` | Linux desktop: the Super key belongs to the desktop |
+| `Ctrl+Win+<any>` | Linux desktop: the Super key belongs to the desktop |
+| `Alt+Win+<any>` | Linux desktop: the Super key belongs to the desktop |
+| `Ctrl+Shift+Win+<any>` | Linux desktop: the Super key belongs to the desktop |
+| `Ctrl+Alt+Win+<any>` | Linux desktop: the Super key belongs to the desktop |
+| `Shift+Alt+Win+<any>` | Linux desktop: the Super key belongs to the desktop |
+| `Ctrl+Shift+Alt+Win+<any>` | Linux desktop: the Super key belongs to the desktop |
 | `Win+Q` | macOS: quit the app |
 | `Win+H` | macOS: hide the app |
 | `Alt+Win+H` | macOS: hide the other apps |

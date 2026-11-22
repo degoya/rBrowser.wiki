@@ -14,7 +14,8 @@ Options - can be as tall as they need: switching tabs moves nothing in the heade
 Copy as code and of a benchmark shows under the tabs.
 
 The side column has the **Environment** pick list at the top, always there (*No environment*
-while `.rbrowser/api/http-client.env.json` has none), and four tabs under it:
+while `.rbrowser/api/http-client.env.json` has none), and four tabs under it, each an icon
+that names itself on hover:
 
 | Tab | What it holds |
 | --- | --- |
@@ -28,8 +29,12 @@ for its value in the chosen environment; a private value is named private and ne
 name without a value in that environment is marked red.
 
 A text of the panel that names a setting ("Settings > Network > API client") has **Open the
-setting** beside it, which opens the settings window at that key - the benchmark's hint, the
-hosts you allow, the private values.
+setting** beside it, which opens the settings window at that key - the benchmark's hint, the hosts
+you allow. A text that names the private values ("API client › Variables") has **Open Variables**,
+which shows the [Variables](#variables) tab: the private values are no setting of the settings
+window. From elsewhere - the network panel's *no value yet* (**Open API client › Variables**), the
+status bar's *The private values (API client › Variables) do not read* - the link opens this panel
+at the Variables tab.
 
 ## Requests as files
 
@@ -37,8 +42,8 @@ Every request is a `.http` file under `.rbrowser/api/`, one request per file, in
 Code REST Client and the JetBrains HTTP Client run as they are; what they do not know is kept in
 `# @rb-*` comment lines. Variables (`{{baseUrl}}`, `{{name}}`) come from
 `.rbrowser/api/http-client.env.json`, which follows the views' environment. Secrets belong in the
-private values (the [Variables](#variables) tab's private rows, or **Settings › Network › API
-client › Private values**) or in `RB_SECRET_*` environment variables - never in a checked-in
+private values (the [Variables](#variables) tab's private rows, or **Set value** of a
+`$secret`) or in `RB_SECRET_*` environment variables - never in a checked-in
 file; every answer, history entry, report and export masks them.
 
 ## Collections and the context menu
@@ -62,8 +67,9 @@ panel's alone: MCP neither changes nor deletes a collection.
 ## Variables
 
 The **Variables** tab edits `.rbrowser/api/http-client.env.json`: **$shared** (values every
-environment has) and each environment as a table of name and value. **Add an environment**,
-rename one in its name box, or remove it. Numbers and true/false stay what they are in the file.
+environment has) and each environment as a table of name and value. A new environment is its
+name and **Create**, or one click on an environment of the project that the file does not have yet;
+**Rename** (the pencil) takes a new name and **OK**; **Remove** takes it out. Numbers and true/false stay what they are in the file.
 
 A row marked **Private** goes to the private values of this machine (`api-client.secrets` in
 `config.local.json`), never into the checked-in file; a private row that holds a value shows
@@ -91,7 +97,8 @@ The badge of a `$secret` says whether it has a value; its value is never shown.
 
 ## Hosts you allow
 
-The first send to a new host asks; the hosts you allowed are kept per project and can be removed
+A send, a collection run or a benchmark to a new host asks *Allow {host} for this project?* and
+runs again after **Allow**; only that click allows a host, MCP cannot. The hosts you allowed are kept per project and can be removed
 in Settings › Network › API client. A redirect to another host needs that host allowed as well, and
 credentials do not follow a redirect to another origin.
 

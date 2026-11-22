@@ -193,7 +193,7 @@ check, the accessibility check and the outline - the Findings panel shows **one*
 
 ## Accessibility (axe)
 
-`⌘ K A` (or `⌘ K K`) runs [axe-core](https://github.com/dequelabs/axe-core) 4.14.0, bundled with
+`⌘ K A` (or `⌘ K K`) runs [axe-core](https://github.com/dequelabs/axe-core) 4.14.1, bundled with
 rBrowser, in every view at once. Each violation becomes a finding per rule and element that names
 the breakpoints it occurs in ("only in mobile"); its severity follows axe's impact (critical and
 serious are errors, moderate a warning, minor information). axe runs in an isolated world for the
@@ -239,6 +239,10 @@ Chrome, then Microsoft Edge, in your user profile and in the machine-wide progra
 one instead: the full path of an existing program, or empty to search. A browser set there is used
 as it is; if it is missing, the run says so rather than taking another. The diagnostics log shows
 `lighthouse: browser <path>` or `lighthouse: no browser found; looked at: …`.
+
+On macOS rBrowser looks for Playwright's Chrome for Testing, then Google Chrome, Microsoft Edge
+and Chromium in `/Applications` and `~/Applications`. **Lighthouse browser** also takes an app
+(`/Applications/Google Chrome.app`).
 
 A failed check names its command and says in a sentence what went wrong, in the status bar, the
 log and MCP answers alike.

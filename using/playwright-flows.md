@@ -171,7 +171,9 @@ Flows run the same way in a project that lives in WSL (`\\wsl.localhost\...`). W
 runs, its temporary files and screenshots are kept on the local drive, in `flows-tmp\<runId>`
 inside rBrowser's local folder (`%LOCALAPPDATA%\rBrowser`, or `data\local` beside a portable
 rBrowser); when the run ends the screenshots are copied into the run's folder and the
-temporary folder is removed.
+temporary folder is removed. On macOS and Linux the temporary folder is
+`~/.local/state/rBrowser/flows-tmp/<runId>`; on macOS flows run from the app bundle's own Node and
+sidecar.
 
 Every run that ends writes one line to rBrowser's log - passed, failed, skipped and the
 duration - and each view that failed or timed out one warning with its label, breakpoint, the
