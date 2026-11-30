@@ -1,7 +1,10 @@
 # Grid and views
 
-rBrowser shows your site in a **grid of views**, one Chromium view per breakpoint, all in one
-window. The toolbar sits above the grid and never covers a view.
+rBrowser shows your site in **views**, one Chromium view per breakpoint, all in one window. A
+project opens them on the [canvas](layouts#canvas), rBrowser's built-in layout mode, which
+places the views itself until you move them; `⌘ L G` or a grid preset as the start preset
+([Layout presets](layouts#layout-presets)) shows them in the **grid** this page describes.
+The toolbar sits above the views and never covers one.
 
 ## The grid comes from the project
 
@@ -62,7 +65,9 @@ as in Chrome - and it changes the CSS width the page sees, so the breakpoint app
 | `Ctrl+Minus` in a page, `⌘ V Down` | `view.page_zoom.out` | One step smaller (down to 25 %) |
 
 `Ctrl+0`, `Ctrl+Plus` and `Ctrl+Minus` act while the focus is in a page; on the canvas board
-`Ctrl+0` stays the canvas zoom. **Ctrl + mouse wheel** over a page zooms it as well.
+`Ctrl+0` stays the canvas zoom. **Ctrl + mouse wheel** over a page zooms it as well. In a
+plugin panel these keys and Ctrl + mouse wheel zoom neither the panel nor rBrowser's interface
+(the [screenshot editor](screenshot-editor) zooms its image with Ctrl + mouse wheel).
 
 **The zoom badge.** A zoomed view shows its level - *110%* - at the right of its label strip;
 its tooltip says that the breakpoint applies differently, and a click sets the page back to
@@ -440,7 +445,7 @@ real size beyond the screen, with its title bar on the screen.
 
 **Its place is remembered.** With **Remember the window's place and size** on, each breakpoint's
 window opens where and as large as it was last closed (kept in `pop-out.json` in rBrowser's local
-folder, never wider than the page). After a restart every view starts in the grid again.
+folder, never wider than the page). After a restart every view starts in the main window again.
 
 The settings are under **Settings › Layout › Pop-out** (user settings):
 

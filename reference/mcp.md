@@ -15,12 +15,12 @@ per view. `views_list` names the views.
 
 | Mode | How | When |
 | --- | --- | --- |
-| **stdio** | `rbrowser.exe mcp` | The client starts it; it forwards to the running rBrowser of the project. Recommended from WSL. Without a running instance it reports an error you can act on. |
+| **stdio** | `rbrowser-mcp mcp` | The client starts the MCP bridge (on Windows rBrowser's copy in `%LOCALAPPDATA%\rBrowser\mcp-bridge\`, so the program folder stays free; `rbrowser.exe mcp` works too); it forwards to the running rBrowser of the project. Recommended from WSL. Without a running instance it reports an error you can act on. |
 | **HTTP** | `http://127.0.0.1:<port>/mcp` with a bearer token | Served by the running app, on this machine only. Port and token are under **Settings › Automation › MCP**. |
 
 ```bash
 # Claude Code in WSL
-claude mcp add rbrowser -- /mnt/c/Tools/rBrowser/rbrowser.exe mcp
+claude mcp add rbrowser -- /mnt/c/Users/<you>/AppData/Local/rBrowser/mcp-bridge/rbrowser-mcp.exe mcp
 # Claude Code on Windows
 claude mcp add --transport http rbrowser http://127.0.0.1:<port>/mcp --header "Authorization: Bearer <token>"
 ```
@@ -51,6 +51,15 @@ reason why not (a person's decision, a window layout, ...) at the end of
 [MCP tools](mcp-tools). A coverage test keeps it that way. Plugins add tools named
 `<prefix>_<tool>` as they arrive; `cookies_copy` and `sitemap_capture` are coming.
 
+Every tool carries MCP's hints - `readOnlyHint`, `destructiveHint`, `idempotentHint`,
+`openWorldHint` - so a client can ask before a tool that removes, overwrites or installs
+something; they are hints, every check stays in rBrowser. A tool refuses arguments it does not
+know. Without `target`, a tool that reads or navigates acts on every view, one that acts in a page
+as a person would (input, emulation, zoom, `screenshot`) on the active view.
+
+A refusal answers `{error, code}`, the code dotted like `view.not_found` or `evaluate.disabled`;
+until 1.0 a code that had another name before also comes with `legacyCode` (`view_not_found`).
+
 ## Prompts and resources
 
 rBrowser's MCP server offers three prompts - **responsive review**, **accessibility triage** and
@@ -60,6 +69,27 @@ rBrowser's MCP server offers three prompts - **responsive review**, **accessibil
 when its own URI is read. Both use the same token and answer limit as the tools, and the config
 resource leaves out every protected key. **Offer prompts** (`mcp.prompts`) and **Offer resources**
 (`mcp.resources`), both on, are in Settings › Automation › MCP.
+
+## What an agent sees
+
+Everything a tool answers goes to the agent and, with it, to **the agent's model provider** -
+the company that runs the model, under its terms, often outside your country. That includes page
+text and snapshots, console messages, network requests, page errors, findings, screenshots and
+the project config (protected keys left out). rBrowser masks tokens and secret headers, but it
+cannot tell a customer's name on a page from test data. **Work with test data** while an agent is
+connected, and keep these switches under **Settings › Security & Privacy** and **Settings ›
+Automation › MCP** as narrow as the task allows:
+
+| Setting | Default | What an agent gets with it |
+| --- | --- | --- |
+| **MCP server** (`mcp.enabled`) | off | Any tool at all |
+| **Allow evaluate** (`mcp.allowEvaluate`) | off | Any value a page script can read, with `evaluate` |
+| **Allow MCP scripts** (`mcp.scripts.enabled`) | off | Many tool calls in one run ([MCP code mode](mcp-code-mode)) |
+| **Collect network requests from the start** (`mcp.collectNetwork`) | off | The requests made before it first asked |
+| **Offer resources** (`mcp.resources`) | on | The latest findings, screenshots and the config without a tool call |
+
+More on what rBrowser keeps and what leaves your computer: [Data protection notes](data-protection),
+[Network connections](network-connections).
 
 ## What an agent cannot do
 

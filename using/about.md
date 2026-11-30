@@ -63,7 +63,9 @@ beyond the platform. See [FAQ: reporting a bug](faq#reporting-a-bug).
 ### Save diagnostics
 
 **Save diagnostics…** writes the ZIP a bug report needs - the logs, the versions, the config with
-its secrets masked and the newest crash dumps. The Save dialog asks where, with
+its secrets masked, the newest crash dumps and `processes.json`, rBrowser's processes running
+from the program folder by role (window, renderer, GPU, sidecar, MCP bridge and the others) with
+their ids and programs, no command lines. The Save dialog asks where, with
 `rbrowser-diagnostics-<date>-<time>.zip` on the Desktop proposed; the line below the button then
 names the path with **Show in folder**. Nothing is sent anywhere. The same button is in
 **Settings › Advanced › Diagnostics**, and the command **Create diagnostics ZIP** (`⌘ , D`) does
@@ -81,7 +83,10 @@ switches the measuring off; nothing leaves the machine.
 ## Licences
 
 rBrowser is free software under **GPL-3.0-or-later**; the plugin SDK templates, the WIT contract
-and the SDK's CI workflow are under **MIT**, so a plugin may use any licence.
+and the SDK's CI workflow are under **MIT**. Plugins run in rBrowser's process, and rBrowser's
+licence grants no additional permission for them: check that a plugin's licence is compatible
+with the GPL. The package's `NOTICE` names the exact CEF and Chromium versions and carries a
+written offer of their LGPL source code.
 
 The tab lists every component rBrowser ships, each with its version and licence:
 
@@ -92,8 +97,10 @@ The tab lists every component rBrowser ships, each with its version and licence:
 
 Type into **Filter by name or licence** to narrow it: `MPL` shows, for example, axe-core. The
 list is generated from the lock files when rBrowser is built, and a test fails when a component
-has no licence. The full licence texts are in the `NOTICE` file and the `licenses\` folder of the
-package.
+has no licence. The full licence texts, with the copyright lines of every Rust crate and npm
+package the package ships, are in `THIRD-PARTY-LICENSES.txt`; `NOTICE` and the `licenses\` folder
+of the package carry the rest. Below the list, the tab shows rBrowser's copyright and that it comes
+without any warranty.
 
 ## For AI agents
 

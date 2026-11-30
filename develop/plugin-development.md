@@ -48,7 +48,11 @@ of the above in a CI job.
   name, or none, shows a puzzle piece;
 - `context_menu`: ids of your `[[commands]]` the page's context menu offers under **Checks**, in
   this order, each run for the view the person right-clicked. Optional; existing commands only,
-  no menu callbacks of your own.
+  no menu callbacks of your own;
+- `follows_url = true` (a `check-plugin` only): your check checks the page `checks_run`'s `url`
+  names itself, reading `$askedUrl` from its context's `args`. Without it, rBrowser skips your
+  check with the reason `url` for every view that shows another page than the one asked for, and
+  never calls it there - declare it only when your check loads that page on its own.
 
 Every command has a default key, usually below `⌘ X`, and either an MCP tool or a reason why it
 has none. A default that is reserved or taken stays unbound; the command remains reachable
@@ -84,7 +88,7 @@ findings at the severity the findings run gives them.
 | `views` | Read the views (id, breakpoint, size, URL, title) |
 | `evaluate` | Run a script in a view (isolated world) |
 | `cdp` | CDP commands of the listed domains (`Browser`, `Target`, `Storage` and a few others never); `cdp = { domains = ["Page"], window_image = true }` also reads a view's window image without a clip (the colour picker's right); `Page.captureScreenshot` at most ten a second |
-| `http` | Fetch `http`/`https` URLs, rate-limited (default 4 per second) |
+| `http` | Fetch `http`/`https` URLs, rate-limited (default 4 per second). Of your own headers only `accept` and `accept-language` go out. The one header the host adds itself is the Basic auth credential a person stored for an environment, only to that environment's exact origin (scheme, host, port; `https`, or `http` only to a loopback address) and never to a redirect target - your plugin never sees it. The answer carries `www-authenticate` and `proxy-authenticate`, so a `401` or `407` can be reported as a page asking for a sign-in instead of being judged as the page |
 | `project-read` | Read `.rbrowser/` and the declared globs - never `config.local.json` |
 | `out-write` | Write below `.rbrowser/out/<plugin-id>/` only |
 | `findings` | Report findings |
@@ -93,6 +97,20 @@ findings at the severity the findings run gives them.
 
 A component that imports more than its manifest grants is refused when it is installed. A call
 without the right fails with `plugins.error.capability_denied`.
+
+### Files larger than one call
+
+`project.read` and `out.write` move at most 8 MiB a call. For larger files - a long full-page
+screenshot, say - two optional interfaces come with the same rights:
+
+| Interface | Capability | What it does |
+| --- | --- | --- |
+| `project-range.read(path, offset, length)` | `project-read` | Reads at most `length` bytes (8 MiB a call at most) of `path` from `offset`, and answers the file's whole length; fewer bytes at its end, none past it. The path is checked as `project.read` checks it. |
+| `out-stream.begin(path)`, `append(bytes)`, `commit()` | `out-write` | Writes a file in parts: `begin` takes `out.write`'s path and opens a hidden file beside it, `append` adds at most 8 MiB a call (the file at most 2 GiB), `commit` renames it over `path` at once - a reader sees the old file or the whole new one, never a part. |
+
+One stream is open at a time per plugin call. A second `begin`, a failed `append` or `commit` and
+the end of the call (returned, failed or stopped by the time limit) drop the uncommitted file, so
+nothing of it stays on disk. A component that imports neither interface needs nothing of them.
 
 ## Panels and page scripts
 
@@ -103,6 +121,12 @@ page:
   `type="button"` and let Enter in a field call it - or apply every change at once.
 - **No storage.** `localStorage` and `sessionStorage` throw when read; a library that reads them
   while it loads needs an in-memory stand-in first.
+- **No page zoom.** Ctrl + wheel and Ctrl + Plus, Minus and 0 never zoom a panel: the panel
+  runtime takes them away from Chromium, which would zoom every window of rBrowser's interface
+  with it. Your panel still gets the wheel event (with `defaultPrevented` set) and can turn it
+  into a zoom of its own, as the screenshot editor does around the pointer. A panel without the
+  runtime is set back to no zoom by rBrowser and flickers for that moment, so take the gestures
+  in the page.
 - **The shared look: Nuxt UI.** Every first-party panel is a Vue 3 app on
   [Nuxt UI](https://ui.nuxt.com) (the Vue plugin, Tailwind compiled, Lucide icons bundled - no web
   fonts, no icon fetches), built from `plugins/<id>/web/src/panel/` with the shared source package
@@ -236,8 +260,16 @@ no `localStorage`.
 ## Limits
 
 Each call runs in a fresh sandbox with a time limit (10 s by default), an instruction budget and
-a memory limit (64 MiB by default), all adjustable in `[limits]` up to fixed ceilings. A plugin
-that fails repeatedly is suspended; rBrowser and other plugins are never affected.
+a memory limit (64 MiB by default), all adjustable in `[limits]` up to fixed ceilings:
+
+| Key | Default | Ceiling |
+| --- | --- | --- |
+| `timeout_milliseconds` | 10000 (10 s) | 30 minutes |
+| `fuel` (instructions) | 2000000000 | 100 times the default (200000000000) |
+| `memory_bytes` | 64 MiB | 512 MiB |
+
+A manifest asking for more is refused. A plugin that fails repeatedly is suspended; rBrowser and
+other plugins are never affected.
 
 ## Signing and trust
 

@@ -5,7 +5,7 @@
 rBrowser is a browser for building responsive websites. It shows **every breakpoint of your
 project at once**, side by side in one window, and keeps them in step: navigate, scroll, click,
 type or hover in one view and every other view does the same. It is written in Rust on Chromium
-and runs on Windows and macOS; Linux follows later.
+and runs on Windows and Linux, with test builds for macOS.
 
 ## Start here
 
@@ -104,3 +104,19 @@ and runs on Windows and macOS; Linux follows later.
 
 The plan by version is `ROADMAP.md` in the repository; what each release changed is in
 `CHANGELOG.md`.
+
+## Privacy, imprint and trademarks
+
+rBrowser sends no telemetry. [Network connections](network-connections) lists every
+connection it makes with the setting that switches it off; [Data protection notes](data-protection)
+says what it keeps on your computer and how to delete it.
+
+Published by DEGOYA.digital: [Imprint](https://degoya.digital/impressum) ·
+[Privacy policy](https://degoya.digital/datenschutz).
+
+Google, Chrome and Android are trademarks of Google LLC. Firefox is a trademark of the Mozilla
+Foundation. Apple, Safari, macOS and iPhone are trademarks of Apple Inc. Microsoft and Windows are
+trademarks of the Microsoft group of companies. Cloudflare is a trademark of Cloudflare, Inc. All
+other product names are trademarks of their owners. They are named here only to say what
+rBrowser works with; rBrowser is an independent project, not affiliated with or endorsed by any
+of them.

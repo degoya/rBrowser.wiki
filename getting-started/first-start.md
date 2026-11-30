@@ -68,7 +68,10 @@ that is not the open project becomes a recent project, and **Open project** star
 Each starts at its default:
 
 - **Theme**: System, Light or Dark (the same as `≡` › App › Theme).
-- **Layout**: Grid or Canvas - the layout the project starts with.
+- **Layout**: Canvas (preselected) or Grid - the layout the project starts with. Either choice
+  makes a preset over every view the project's start preset (`layouts.default`): an existing
+  canvas or grid preset that shows every view, else a new one named `canvas` or `grid` (see
+  [Layout presets](layouts#layout-presets)).
 - **Sync**: on or off for scrolling, clicks, input, keyboard and hover.
 
 Layout and sync belong to a project: they go into the project set up in the step before, or the

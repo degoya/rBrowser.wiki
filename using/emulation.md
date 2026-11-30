@@ -39,7 +39,7 @@ an error naming the breakpoint and the field.
 | `media.colorGamut` | `color-gamut`: `srgb`, `p3` or `rec2020` |
 | `media.mediaType` | `screen` or `print` (print media) |
 | `touch` | Touch events, `navigator.maxTouchPoints` and `pointer: coarse` |
-| `mobile` | A mobile device: meta viewport and overlay scrollbars; follows `touch` when not set |
+| `mobile` | A mobile device: meta viewport and no scrollbars taking layout room (see [Scrollbars](#scrollbars)); follows `touch` when not set |
 | `dpr` | Device pixel ratio, 0.25 to 10; without one, the display's own |
 | `userAgent`, `platform` | The user agent, `navigator.platform` and the client-hints platform |
 | `locale` | `Intl`, `navigator.language` and the `Accept-Language` header |
@@ -50,6 +50,17 @@ an error naming the breakpoint and the field.
 | `orientation` | `portrait` or `landscape`; when it disagrees with width and height, they are swapped |
 | `network` | `offline`, `slow-3g`, `fast-3g`, `4g`, or your own `{ "latencyMs", "downloadKbps", "uploadKbps", "offline" }` |
 | `headers` | Extra request headers (see below) |
+
+### Scrollbars
+
+A view whose breakpoint is mobile - `mobile` set, or `touch` with `mobile` not set, or a device
+preset of a phone or tablet - or that is narrower than **768 CSS px** has no scrollbars that take
+room in the layout, as on a phone: a 375 px wide breakpoint lays its page out across all 375 px.
+A desktop view of 768 px or wider keeps the classic scrollbars of a desktop browser. The width
+decides only about the scrollbars; the user agent, touch and the meta viewport stay as the
+breakpoint sets them.
+
+No screenshot of any view shows a scrollbar - see [Screenshots](screenshots#long-pages).
 
 ## Toolbar
 

@@ -6,8 +6,22 @@
 No. It is a development tool: it shows one site in many sizes and engines at once.
 
 **Does it send anything anywhere?**
-No. There is no telemetry. Logs and crash dumps stay in `%LOCALAPPDATA%\rBrowser\logs`. For a bug
-report, run `rbrowser diagnostics` and attach the ZIP yourself; it contains no secrets.
+There is no telemetry: no usage data, logs or crash dumps leave your computer, and there is no
+account. Logs stay in `%LOCALAPPDATA%\rBrowser\logs`; for a bug report you attach the
+[diagnostics ZIP](#reporting-a-bug) yourself, with its secrets masked. rBrowser does make these
+connections, each with a switch:
+
+- the **update check** at every start, to GitHub - **Check for updates** (`updates.check`) or
+  **Self-update** (`updates.enabled`) under **Settings › General › Updates**;
+- the **plugin catalog's** index on GitHub, when the first-start wizard offers plugins or you
+  install one - **Prefer the plugin catalog** (`plugins.catalog.preferRepository`);
+- the **Chrome Web Store**, only when you install or check an extension - **Install from the
+  Chrome Web Store** (`engines.chromium.extensions.allowWebStore`);
+- downloads you start (WebKit, ffmpeg, adb, cloudflared), the portal in your network and a
+  presentation through Cloudflare, all off until you ask.
+
+Every endpoint, with what goes out, is in [Network connections](network-connections); what
+rBrowser keeps on your computer is in [Data protection notes](data-protection).
 
 **Is the WebKit view Safari?**
 No. It is Playwright's WebKit build, close to Safari's engine but not Safari, and it is labelled
@@ -65,11 +79,16 @@ skipped. See [Workspace trust](workspace-trust) and [Configuration](configuratio
 
 The ZIP holds the logs, the newest crash dumps, the versions of rBrowser, Chromium and the
 other engines, the project config with secrets masked, and the list of plugins
-([Command line](cli)). Nothing is uploaded, ever; you decide what to share.
+([Command line](cli)). Nothing is uploaded, ever; you decide what to share. The logs
+can name the pages you opened and the crash dumps are memory, so neither is free of page data: see
+[Data protection notes](data-protection#the-diagnostics-zip).
 
 **Where are the logs?** In `%LOCALAPPDATA%\rBrowser\logs`: `rbrowser.log` (rotated by size,
-**Settings › Security & Privacy › Logs**) and Chromium's `cef.log`. Raise the detail under
-**Settings › Advanced › Log level**. Tokens, cookies, `Authorization` headers and the values of
+**Settings › Security & Privacy › Logs**) and Chromium's `cef.log`, which keeps to the same size
+and number of files: when it grows past the size - checked at the start and once a minute - its
+end moves to `cef.1.log` and it starts empty. Raise the detail under **Settings › Advanced › Log
+level**: up to **info** Chromium writes only its errors to `cef.log`, from **debug** also its
+warnings. rBrowser logs a warning when the grid is built again more than ten times a second. Tokens, cookies, `Authorization` headers and the values of
 the config's `headers` are written as `***`.
 
 **Many processes or much memory.** rBrowser logs its process count whenever it changes, with

@@ -157,7 +157,8 @@ deletes the MP4 too.
 **MP4 recordings**
 
 An MP4 recording in the folder is one rBrowser's built-in Chromium cannot
-play (it has no H.264 decoder); the panel says so under the video. **Convert to WebM** (the
+play (it has no H.264 decoder, see [Media formats](media-formats)); the panel says so under
+the video. **Convert to WebM** (the
 refresh icon) makes `<breakpoint>.webm` beside it the same way - in the background, with the
 progress in the status bar - and its poster where it has none. The MP4 stays; the view then plays
 the WebM and lists the MP4 under it.

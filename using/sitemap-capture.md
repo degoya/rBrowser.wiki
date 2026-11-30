@@ -8,20 +8,79 @@ keep working in the grid - for a review of a whole site, or to find the one page
 
 1. **Find the pages.** rBrowser reads the site's `robots.txt` for `Sitemap:` lines, else
    `/sitemap.xml` or `/sitemap_index.xml`; sitemap indexes and gzipped sitemaps are followed. You
-   can also give a sitemap URL or file, or a plain list of URLs.
-2. **Choose.** Include and exclude patterns, at most N pages, a sample (one page per URL pattern),
-   by `hreflang` language or by `lastmod` date. URLs of the live sitemap can be **rewritten to an
-   environment** - capture `local` or `staging` with the live site's page list; the path stays.
+   can also give a sitemap URL or file, or a plain list of URLs. For an environment behind
+   [Basic auth](sessions-and-environments#checks-that-fetch-the-page-themselves) these
+   files are read with its stored credentials; without them the capture says the site asks for
+   a sign-in.
+2. **Choose.** On the [start page](#choose-the-pages-in-a-tree): pages and whole areas of the
+   site in a tree, the environment and the views. MCP and the command line choose with include
+   and exclude patterns, at most N pages, a sample (one page per URL pattern), by `hreflang`
+   language or by `lastmod` date, or with a list of URLs. URLs of the live sitemap can be
+   **rewritten to an environment** - capture `local` or `staging` with the live site's page
+   list; the path stays.
 3. **Capture.** Each page loads in render views of their own - browsers without a window, one per
    breakpoint with its emulation, in the session of the breakpoint - waits until the network is
    idle (or for a selector, or a delay), and is captured full page or viewport. The visible grid
    stays usable: the render views are not part of it, take no input, are never synced and are
-   hidden from Playwright and other CDP clients. For a full-page shot the render view is made as
-   tall as the page and then gets its breakpoint's size back, so the shot is the whole page at
-   the breakpoint's width and pixel ratio, mobile breakpoints and pixel ratios of 2 and 3
+   hidden from Playwright and other CDP clients. For a full-page shot the page is first scrolled
+   through once, so lazily loaded images load (up to 4 seconds, as for every
+   [full-page screenshot](screenshots#long-pages); a shot whose images are still loading then
+   is taken anyway, and its PNG records it). Then the page is scrolled one viewport at a time
+   and stitched, with the render view at its breakpoint's size, so the shot is the whole page at
+   the breakpoint's width, height and pixel ratio, mobile breakpoints and pixel ratios of 2 and 3
    included.
 4. **Look at the result.** The [gallery](#the-gallery) - pages by breakpoints, filters by
    breakpoint and status, a large view, and the list of errors (404, timeouts, redirects).
+
+## Choose the pages in a tree
+
+**Capture the sitemap (choose pages and views)** (`⌘ C M`, ≡ › Capture › Sitemap, or **Capture
+the sitemap** in the sitemap bar) opens the start page in rBrowser's pages window. It works in
+two steps:
+
+1. **Finding the pages.** The page finds the project's sitemap from its start URL, with the
+   include and exclude patterns of **Settings › Capture › Sitemap**, and shows the progress;
+   **Cancel** stops it, **Find the pages again** starts over. The page says how many pages it
+   found and where ("1,204 pages found in https://example.com/sitemap.xml"), and when a limit
+   cut the sitemap short.
+2. **Choosing them.** The pages stand as a **tree by path**: the site, then a node per folder of
+   the path (`/de`, `/de/products`, ...), then the pages, each node with the number of pages
+   below it. A page whose path is also a folder of other pages is the folder's first entry; a
+   query string never makes a folder.
+
+- **A checkbox per node** chooses its whole subtree; a node with only some pages chosen shows a
+  partial state. **All** and **None** choose or clear every page - with a search typed in
+  **Search the pages**, only the pages it matches.
+- **Environment** moves the chosen pages to another environment's origin, the path kept; **As
+  found in the sitemap** captures them where they are.
+- **Views**: **All views** or **Visible views only** - the breakpoints the grid shows (see
+  [below](#only-the-visible-views)); each choice names how many breakpoints it takes.
+- **The counter** says what Start does: "12 pages × 3 views = 36 shots". **Start capture** is
+  off until at least one page is chosen.
+
+Start hands the run to the sitemap bar, which shows its progress, and the window closes. A start
+that is refused - a capture already running, pages found too long ago or in another project, an
+environment no longer in the project, no Chromium breakpoint in the views chosen - stays on the
+page with the reason in a sentence, and Start is free again. The page remembers the last choice
+of views and environment in the window; no setting holds it.
+
+The tree draws only the rows on screen, so a sitemap of 10,000 pages stays fluid. It is a
+keyboard tree with one stop in the tab order: Up and Down move, Right and Left open and close,
+Home, End, Page Up and Page Down jump, Space chooses, Enter opens or closes a folder.
+
+rBrowser captures only pages the finding found: the start names its discovery, and a page that
+is not in it is refused. A discovery belongs to the project it was made for; the last four are
+kept. One capture takes at most 100,000 pages.
+
+## Only the visible views
+
+**Capture sitemap (visible views)** (`⌘ C J`, ≡ › Capture › Sitemap) starts at once, over
+the project's sitemap, in the breakpoints the grid shows - those the layout does not hide
+(**Hidden** of the layout, or of the preset chosen) and, in a grid with cells, those in a cell.
+The list is taken when the capture starts and kept in `run.json`; switching the layout during
+the run changes nothing. Firefox and WebKit breakpoints are not captured; with no Chromium
+breakpoint visible the start is refused with that reason. The start page's **Visible views
+only** is the same choice.
 
 A run can be cancelled at any time and **resumed** without capturing a page twice; failed pages
 can be retried. Several pages load at once, throttled per host, and `robots.txt` can be respected.
@@ -45,14 +104,12 @@ whole page has **Page timeout** (`sitemap.timeoutSec`). A shot that fails is ret
 is in the gallery's failure list, in `run.json` and in the log (the page's address without its
 query).
 
-A full-page shot has limits:
-
-- **At most 16384 device pixels tall** - 16384 CSS px at a pixel ratio of 1, 8192 at 2; a taller
-  page is cut there.
-- **At most 64 megapixels** - width × height × pixel ratio², a ratio below 1 counted as 1. A page
-  beyond that fails its shot with that reason.
-- **A frame at the page's height** - when the render view paints none (asked twice, 2 seconds
-  each), the shot fails with that reason rather than saving a picture of the wrong size.
+A full-page shot of a long page is taken as every [full-page screenshot](screenshots#long-pages):
+scrolled one viewport at a time at the breakpoint's height, so `vh` heights are as in the
+browser, and stacked into one PNG of at most 65535 px and 256 megapixels; a longer page is cut
+there. Fixed and sticky elements appear once, at the top. A render view has no window and paints
+only its viewport, so a page it cannot scroll - one whose scripts do not run, for example - fails
+its shot with `full_page.not_scrollable` rather than saving its top again for every section.
 
 ## The gallery
 
@@ -124,12 +181,28 @@ The gallery window shows the shots of the run it shows and no other file of the 
 
 | Keys | Command | MCP |
 | --- | --- | --- |
-| `⌘ C M` | Capture the sitemap | `sitemap_capture` (starts a run, answers its id) |
+| `⌘ C M` | Capture the sitemap: the [start page](#choose-the-pages-in-a-tree) | `sitemap_discover` (finds the pages, captures nothing), `sitemap_capture` (starts a run, answers its id) |
+| `⌘ C J` | Capture sitemap (visible views) | `sitemap_capture` with `views: "visible"` |
 | `⌘ C X` | Cancel the capture | `sitemap_cancel` |
 | `⌘ C I` | Open the sitemap gallery | `sitemap_gallery` |
 | `⌘ P G` | Sitemap capture panel | `sitemap_status` |
 
-From the command line: `rbrowser capture sitemap [<url>] [--breakpoints a,b] [--env staging]
-[--max N] [--compare] [--json]`; `--compare` compares every page with its
-[visual regression](visual-regression) baselines. The settings are under **Settings ›
-Capture › Sitemap**.
+`sitemap_discover` answers a `discoveryId`, every page found in the tree's order and the tree
+(each node with its name, `first` and `count`: its pages are `pages[first..first+count]`, down to
+`depth` levels, 3 by default). `sitemap_capture` with that `discovery` and `urls` captures
+exactly those pages; a URL the discovery did not find is refused. `views: "visible"` takes the
+breakpoints the grid shows; it and `breakpoints` exclude each other.
+
+From the command line: `rbrowser capture sitemap [<url>] [--breakpoints a,b | --visible]
+[--env staging] [--max N] [--compare] [--json]`; `--compare` compares every page with its
+[visual regression](visual-regression) baselines.
+
+- `--list` only finds the pages and prints their URLs, one a line (`--json`: the whole
+  discovery with its tree); nothing is captured. The running rBrowser writes the discovery to
+  `.rbrowser/out/sitemap-discover/<id>.json`. It takes no `--visible`, `--breakpoints`, `--env`,
+  `--compare`, `--session`, `--urls` or `--resume`.
+- `--urls <file>` captures exactly the URLs of a `.txt` file inside the project - one a line,
+  `#` starts a comment, at most 100,000 - each one a page the sitemap names; the running rBrowser
+  reads the file.
+
+The settings are under **Settings › Capture › Sitemap**.

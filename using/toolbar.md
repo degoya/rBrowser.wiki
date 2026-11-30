@@ -178,7 +178,8 @@ the devices and engines beyond the built-in Chromium ([Engines](engines)):
   and **Try again** looks again and adds the one ready device.
 - While **Android devices** (`engines.android.enabled`) is off, the row reads *Android devices
   are off - switch them on in Settings…* and opens that setting.
-- **Download adb** fetches the Android Platform Tools, after your click.
+- **Download adb** opens the bar with Google's terms first; the Android Platform Tools are
+  fetched only after **Accept and download**.
 - **Safari for the active view** and **iOS simulators and devices…** work on macOS; elsewhere
   they are listed greyed with *(macOS only)*.
 

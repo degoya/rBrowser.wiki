@@ -43,6 +43,7 @@ PowerShell needs `.\` in the app folder; cmd does not. Put the folder on your `P
 | `--background` | Opens the window, or hands the URL to the running window, without taking the focus. |
 | `--install-all-bundled-plugins` | Installs every plugin that ships with rBrowser at this start, not only the chosen ones - for a team rollout or a test machine. See [Plugins](plugins#which-plugins-are-installed). |
 | `--no-sandbox` | Runs this start without Chromium's sandbox, for a machine where it does not start. **Settings › Engines › Chromium/CEF › Chromium sandbox** switches it off for good. |
+| `--dev-mcp` | For developers and coding agents testing rBrowser itself: switches the [MCP server](mcp) on for this run only. Accepted only when rBrowser runs from the development copy `%LOCALAPPDATA%\rbrowser-dev` in [portable mode](installation#portable-mode) with a project below `tests/fixtures/` of an rBrowser source checkout; refused otherwise with exit code 2. It writes no setting and grants no [workspace trust](workspace-trust). |
 | `--version` (`-V`) | Prints the version, the commit and the build time. |
 | `--help` (`-h`) | Lists the options, the commands and the exit codes. |
 
@@ -60,7 +61,8 @@ Opens a project and loads the URL in every view.
   project folder; anything else is a URL. Give at most one project folder (`--project` counts).
 - **Which project.** `--project`, else the folder argument, else the first folder from the
   current one upwards that holds `.rbrowser/config.json`. When none is found, rBrowser opens with
-  its default grid, or with your newest recent project when **Open the last project** is on (see
+  its default views on the [canvas](layouts#canvas), or with your newest recent project
+  when **Open the last project** is on (see
   [Recent projects](#recent-projects)).
 - **URLs.** Only `http`, `https` and `file` URLs are opened; anything else ends with exit code 2.
   A URL without a scheme is completed: `http://` for `localhost`, `*.localhost`, `*.test` and IP
@@ -155,7 +157,7 @@ later.
 | --- | --- |
 | `0` | Done: the window was closed (through `rbrowser.com`: the window opened), the call was handed to the project's running rBrowser, or `init` wrote the config. |
 | `1` | Something failed: the browser did not start, a file could not be written. |
-| `2` | The command line is wrong (an unknown option, more than one project folder, a URL that is not `http`, `https` or `file`, `--reload` with a URL, a Linux path whose distribution is unknown), or `rbrowser.exe` was started from the WSL share. |
+| `2` | The command line is wrong (an unknown option, more than one project folder, a URL that is not `http`, `https` or `file`, `--reload` with a URL, a Linux path whose distribution is unknown, `--dev-mcp` outside the development copy and its test projects), or `rbrowser.exe` was started from the WSL share. |
 | `3` | `--reload`: no rBrowser runs for the project. |
 | `4` | The project folder does not exist, or `--reload` found no project. |
 | `5` | `init`: the project has a config already. |
@@ -171,7 +173,7 @@ file yourself.
 
 | In the ZIP | Holds |
 | --- | --- |
-| `logs/` | rBrowser's log files and Chromium's `cef.log` |
+| `logs/` | rBrowser's log files, whole, and the last 5 MiB of each of Chromium's logs (`cef.log`, `cef.1.log`, ...), whose first line says how much was left out |
 | `crashdumps/` | The newest crash dumps (how many: **Settings › Advanced › Diagnostics**) |
 | `versions.json` | rBrowser, CEF and Chromium, Firefox, Node and Playwright where found, the operating system |
 | `config.effective.json` | The project config in effect, with header values and other secrets masked (`***`) |
@@ -194,7 +196,7 @@ exit code 3.
 
 | Command | What it does | Page |
 | --- | --- | --- |
-| `rbrowser mcp [--project <DIR>]` | The stdio front end of the MCP server, for AI clients | [Set up MCP](mcp-setup) |
+| `rbrowser mcp [--project <DIR>]` | The stdio front end of the MCP server, for AI clients; it runs from the program folder. `rbrowser-mcp mcp [--project <DIR>]`, the MCP bridge in every package (on Windows rBrowser's copy in `%LOCALAPPDATA%\rBrowser\mcp-bridge\`), does the same without holding the program folder | [Set up MCP](mcp-setup) |
 | `rbrowser screenshot [--views ...] [--full \| --element <sel> \| --overview] [--delay <s>] [--out <DIR>] [--json]` | Screenshots of the views | [Screenshots](screenshots) |
 | `rbrowser flow list [--json]` | The flows of the project and whether they may run | [Flows](playwright-flows) |
 | `rbrowser flow run <name> [--views ...] [--json]` | Runs a flow in the views; exit code 1 when a view failed | [Flows](playwright-flows) |

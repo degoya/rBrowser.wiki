@@ -1,7 +1,10 @@
 # Accessibility
 
 rBrowser's own interface - toolbar, status bar, activity bar, settings, command palette, the
-panels' side bar and the canvas - is built to WCAG 2.2 AA. The pages you open are checked by the
+panels' side bar and the canvas - targets WCAG 2.2 AA. Every page, route and bar of it is tested
+automatically with axe-core's WCAG 2.2 A and AA rules and keyboard checks; a pass with a screen
+reader (NVDA on Windows) is pending, so what the screen reader section below says is built and
+tested, not yet confirmed with one. The pages you open are checked by the
 [accessibility check](checks#accessibility-axe), not here.
 
 ## Keyboard
@@ -21,6 +24,14 @@ panels' side bar and the canvas - is built to WCAG 2.2 AA. The pages you open ar
 - The [activity bar](toolbar) says once, politely, which activities run when one starts or
   ends (a recording, a flow, a check run, out of sync) - never their ticking time.
 - The status bar's messages are announced: errors at once, everything else politely.
+- An error that appears on a page or a bar after you act - a sitemap search that failed, a
+  refused start, a sign-in problem - is announced at once. When the sitemap start page's search
+  fails or is cancelled, the focus moves to *Find the pages again*.
+- The sign-in bar for a site's or a proxy's Basic auth is a form named by its question; a problem
+  with the answer is announced and marks the field it is about. Your password manager may fill
+  its user name and password.
+- In the sitemap start page's page tree, a row says whether its pages are chosen (checked, not
+  checked, partly); arrows move, Space chooses.
 - Environments and out-of-sync views carry text beside their colour, so nothing depends on colour
   alone.
 
@@ -30,3 +41,10 @@ panels' side bar and the canvas - is built to WCAG 2.2 AA. The pages you open ar
   Visual effects › Animation effects*): transitions and spinners stop.
 - The interface follows the system's display scaling (Windows: *Settings › System › Display ›
   Scale*).
+- The interface grows with the Windows text size (*Settings › Accessibility › Text size*, 100 to
+  225 %): the toolbar, status bar, label strips, breakpoint bars, settings, palette and panels.
+  **Follow the Windows text size** (`ui.followWindowsTextSize`, on by default) switches it off
+  ([Text size](settings-window#text-size)). The pages in the views keep their size.
+- The label strip above a view and the bars under it are smaller than 24 px at 100 % text size.
+  Everything they offer is also in the main menu and the [command palette](command-palette),
+  and `Ctrl+Shift+1` to `Ctrl+Shift+9` set the active view's breakpoint.

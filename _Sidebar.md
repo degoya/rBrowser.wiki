@@ -47,6 +47,7 @@
 - [Bug report](screenshots#bug-report)
 - [Screenshot editor](screenshot-editor)
 - [Video recording](video)
+- [Media formats](media-formats)
 - [Visual regression](visual-regression)
 - [Engine comparison](engines#compare-the-engines)
 - [Sitemap capture](sitemap-capture)
@@ -62,6 +63,8 @@
 - [Container queries](container-queries)
 - [Live CSS](live-css)
 - [Updates](updates)
+- [Network connections](network-connections)
+- [Data protection notes](data-protection)
 - [About and licences](about)
 
 **Reference**

@@ -55,6 +55,7 @@ The recorder writes flows in this format for you: see [Recorder](recorder).
 | --- | --- | --- |
 | `⌘ F R` | `flows.run` | Choose a flow and run it in every view |
 | `⌘ F A` | `flows.run_all` | Run every flow of the project, one after another |
+| `⌘ F G` | `flows.run_all_visible` | Run every flow of the project in the views the grid shows |
 | `⌘ F L` | `flows.rerun_last` | Run the last flow again |
 | `⌘ F X` | `flows.cancel` | Stop the running flow and the flows of **Run all** still waiting |
 | `⌘ F O` | `flows.open_results` | Open the folder with the last results |
@@ -73,7 +74,9 @@ rbrowser flow run login --views mobile,desktop --json
 ```
 
 `flow run` waits for the result and ends with exit code **1** when a view failed - usable in a
-script or a pre-push hook. An AI agent uses the MCP tools `flow_list` and `flow_run`.
+script or a pre-push hook. An AI agent uses the MCP tools `flow_list` and `flow_run`; the
+`target` of `flow_run` is `"all"`, `"visible"`, a view id, a breakpoint id or a list of view ids
+and breakpoint ids (an empty list or an unknown id is an error with the reason).
 
 ### While a flow runs
 
@@ -131,7 +134,12 @@ A view the run names itself - **Run in** one view in the panel, `--views`, a vie
 `⌘ F F` (`panels.flows`), or **Flows** in the panels' side bar, lists the project's flows with
 their descriptions.
 
-- **Run in**: all views, or one view - **Run** next to a flow runs it there.
+- **Run in**: **All views**, **Visible views** (the breakpoints the grid shows when the run
+  starts), **Chosen breakpoints** (ticked in **Breakpoints**), or one view of the grid - **Run**
+  next to a flow and **Run all** run there. The choice is the same as for the
+  [checks](checks#run-the-checks); the panel remembers it, no setting holds it. **All
+  views** leaves a flow its own `// @views`. A chosen breakpoint no view shows is not run, and a
+  notice names it ("Not run: no view shows w1600.").
 - **Run all** runs every flow of the flows folder, one after another. Two flows exported from the
   same recording therefore run the same steps twice in a row.
 - While a flow runs, the panel's header has **Stop** (`flows.cancel`, `⌘ F X`): it ends the run

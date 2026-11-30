@@ -183,12 +183,17 @@ tests and demonstrations), rBrowser downloads `cloudflared` if needed and hands 
 links, with Copy and a QR code, that a customer opens in any browser to watch the page follow you.
 The viewer controls nothing: their input never reaches the grid, and the dev server never sees
 their messages. Hidden paths such as `/admin`, `/.env` and the dev servers' open-in-editor
-endpoints answer 404 and never reach the dev server. **End presentation** (`⌘ S E`, or the
+endpoints answer 404 and never reach the dev server; one that begins with `.` or `__` is hidden in
+every folder too (`/.git` also hides `/sub/.git`). **End presentation** (`⌘ S E`, or the
 activity bar's End) disconnects every viewer and closes the tunnel. It is off by default under
 Settings › Security & Privacy › Portal and pairing (**Present over the internet**,
 `portal.presentation.enabled`); while it is off, the panel says so with **Open the setting**,
 which opens the settings window at that field - switching it on stays your click. MCP can only
 read its state and end it.
+
+**Cloudflare, Inc. is a company in the USA**: the page and your viewers' IP addresses may be
+processed outside the EU, under Cloudflare's terms. Present no real personal data. The tunnel
+and the `cloudflared` download are listed in [Network connections](network-connections).
 
 ## Settings
 
@@ -228,6 +233,10 @@ See [MCP tools](mcp-tools).
 - The portal serves nothing of MCP, the CDP proxy or rBrowser's own interface, and refuses a
   foreign `Host`.
 - Everyone in the network can reach the address, but only a paired device sees the page.
+- The portal speaks **plain `http`**: the page and every form input of a device cross your
+  network unencrypted, readable by anyone who can listen on it. Use a network you trust and test
+  data. The device list holds each device's user agent name and IP address while the portal runs
+  ([Data protection notes](data-protection#the-portal-plain-http-in-your-network)).
 - Each asset origin gets its own port, which forwards only to that origin and only while the shown
   environment lists it. Module scripts and fonts from another port arrive without the device's
   cookie, so the portal also serves such a request (`GET` or `HEAD` only) from the address of a

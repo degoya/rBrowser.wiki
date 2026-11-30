@@ -77,15 +77,15 @@ helper comes from another rBrowser version (install the package again, so both m
 
 *(built, not yet accepted on Windows; step by step in [Set up MCP](mcp-setup))*
 
-Use stdio and point the client at the Windows program; this works over WSL interop in both
-networking modes:
+Use stdio and point the client at rBrowser's MCP bridge on Windows, the copy rBrowser keeps in
+`%LOCALAPPDATA%\rBrowser\mcp-bridge\`; this works over WSL interop in both networking modes:
 
 ```bash
-claude mcp add rbrowser -- /mnt/c/Tools/rBrowser/rbrowser.exe mcp
+claude mcp add rbrowser -- /mnt/c/Users/<you>/AppData/Local/rBrowser/mcp-bridge/rbrowser-mcp.exe mcp
 ```
 
-`rbrowser.exe mcp` forwards to the running rBrowser of the project, so the agent drives the views
-you see. Without a running instance it says so. See [MCP server](mcp).
+The bridge forwards to the running rBrowser of the project, so the agent drives the views you
+see, and never holds the program folder. Without a running instance it says so. See [MCP server](mcp).
 
 ## Playwright in WSL
 

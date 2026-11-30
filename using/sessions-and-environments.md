@@ -73,16 +73,67 @@ current after Save or Remove in either place; the password is never shown. The p
 keeps its Basic auth: `basicAuth.environments`, its entry in Environment compare and the API
 client's environment of the same name follow the new name.
 
-The credentials stay in the **Windows Credential Manager**, bound to this project and the
-environment's exact address (scheme, host and port); they are never written to a project file.
-rBrowser answers only a `Basic` prompt of that address, over https - http only on this machine -,
-never one of another host, a subdomain, another port or a proxy, and once per view, address and
-realm: if the server refuses them, the browser asks you. A password shorter than 4 characters is
-refused, since it could not be masked in the log; the values are masked in the log, error
-messages and the diagnostics ZIP. MCP can neither read nor set them, and `config_set` refuses
-`basicAuth`.
+The credentials are bound to this project and the environment's exact address (scheme, host
+and port); they are never written to a project file. rBrowser answers with them only a `Basic`
+prompt of that address, over https - http only on this machine -, never one of another host, a
+subdomain, another port or a proxy. Environments with the same address share one sign-in, and
+their rows in the settings say so ("Shared with staging, Production - same address"). A password
+shorter than 4 characters is refused, since it could not be masked in the log; the values are
+masked in the log, error messages and the diagnostics ZIP. MCP can neither read nor set them,
+and `config_set` refuses `basicAuth`.
 
-**Limits today:** Windows only; on Linux and macOS (later) nothing is stored.
+#### Where the credentials live
+
+| System | Store | |
+| --- | --- | --- |
+| Windows | **Windows Credential Manager** | |
+| macOS | **macOS Keychain**, a generic password of the service `rbrowser/basic-auth` | macOS may ask whether rBrowser may use the entry, or to unlock a locked keychain; the views wait for your answer. |
+| Linux | The **Secret Service** of the desktop - **GNOME Keyring** or **KWallet** - in its default keyring | The Secret Service must be running. Without one (a server, WSL without D-Bus) **Save** fails with "no secret service is running"; nothing is ever written to a file instead. |
+
+The bar and the settings name the store of your system.
+
+#### Signing in
+
+Chromium's own sign-in dialog is off; every sign-in prompt of a view reaches rBrowser:
+
+- **An environment with stored credentials** listed under Basic auth: the stored user and password
+  answer, in every view, without a question.
+- **Any other prompt** - another site's, a proxy's, an environment without stored credentials, or
+  credentials the server refused - opens rBrowser's **sign-in bar** in the toolbar strip, never in
+  the page. It names the address (**Sign in to https://host:443**, or **Sign in to the proxy …**),
+  the **Realm** and the views **Waiting**; enter **User** and **Password** and choose **Sign in**,
+  or **Cancel** to see the server's own 401 page. A page asking over plain http on another machine
+  says **Sent unencrypted: this address uses plain http.**
+- **One question per address, realm and proxy**: every view waiting for it gets the one answer,
+  and further questions wait behind it (**2 more waiting**). A popup asks in the bar of the view
+  that opened it. The render views of a [sitemap capture](sitemap-capture) use stored
+  credentials only and never ask. A question nobody answers is cancelled after 5 minutes.
+- **Save for environment <id>** appears when the address is an environment's own address (https,
+  or http on this machine): the answer is stored for that environment, as with `⌘ E A`, if its
+  address has not changed meanwhile. Otherwise the answer is used once, for the session, and
+  nothing is stored.
+- **A refused answer** asks again, saying **The server refused the last user or password.** After
+  three refused answers in a row in a view the request ends with the server's 401 page and the
+  status bar says so; reload the view after half a minute to try again.
+
+Each decision - answered from the store, asked, answered, cancelled - is a line in the log at
+INFO with the environment, address, realm and reason, never the user, the password or the page's
+URL, so a diagnostics ZIP shows why a view did or did not sign in.
+
+#### Checks that fetch the page themselves
+
+[Security headers](security-headers), the [SEO check](seo), the
+[PWA check](checks#pwa-check), [HTML validation](checks#html-validation) of a page
+asked for by address, the outline's [link check](devtools-panels#outline) and the
+[sitemap capture](sitemap-capture) - finding the sitemap included - send requests of their
+own beside the views. rBrowser signs those requests in with the stored credentials of
+an environment listed under Basic auth as well, only for that environment's exact address
+(scheme, host and port), over https or, over plain http, only to this machine - never for
+another address or the target of a redirect. The plugin that sends the request never sees the
+credentials.
+
+Without stored credentials these checks say that the page asks for a sign-in (HTTP 401 or 407)
+and judge nothing, instead of judging the sign-in page as the page.
 
 ## Comparing environments
 

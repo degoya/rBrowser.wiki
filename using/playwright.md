@@ -30,7 +30,7 @@ buttons are disabled and say to switch it on. The same commands are in the main 
 
 - **MCP:** the tool `cdp_endpoint` answers with everything a script needs - only while a person
   has switched on **Allow evaluate** (`mcp.allowEvaluate`, Settings › Security & Privacy, off):
-  the token is full control of the page, as `evaluate` is. Off, it answers `evaluate_disabled`
+  the token is full control of the page, as `evaluate` is. Off, it answers `evaluate.disabled`
   and no token.
 
   | Field | What it is |

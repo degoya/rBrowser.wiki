@@ -1,9 +1,10 @@
 # Layouts
 
-The [grid](grid-and-views) comes from the project's `layout`. **Layout presets** keep further
-grids at hand - all breakpoints, only the phones, one large view - and **focus mode** shows a
-single view with a quick switcher. Three further **[layout modes](#layout-modes)** put the views
-in one row, in two parts or freely on a canvas.
+A project opens on the **[canvas](#canvas)**, rBrowser's built-in layout mode: it places the views
+itself until you move one. The [grid](grid-and-views) comes from the project's `layout`.
+**Layout presets** keep further grids at hand - all breakpoints, only the phones, one large view -
+and **focus mode** shows a single view with a quick switcher. The
+**[layout modes](#layout-modes)** put the views in one row, in two parts or freely on the canvas.
 
 ## Layout presets
 
@@ -23,12 +24,19 @@ Name the presets in `.rbrowser/config.json` (**Settings › Layout › Layout pr
 ```
 
 - `presets` are named; their order in the file is the order of the keys `⌘ L 1` to `⌘ L 9`.
-- Each preset has a `mode`: `grid` (the default), `focus`, or one of the
-  [layout modes](#layout-modes) `horizontal`, `split` and `canvas`.
+- Each preset has a `mode`: `canvas`, `grid`, `focus`, or one of the
+  [layout modes](#layout-modes) `horizontal` and `split`. A preset without `mode` is a canvas
+  preset - unless it has a grid of its own (`layout`, as `phones` above), which makes it a grid
+  preset. A config that names a mode keeps it, and rBrowser writes the `mode` of every preset it
+  saves.
 - `layout` is the preset's grid, written like the top-level `layout`; without it the preset uses
   the top-level `layout`.
 - `focus` names the breakpoint a focus preset shows first; without it, the first breakpoint.
-- `default` is the preset rBrowser starts with; without it, the top-level `layout`.
+- `default` is the preset rBrowser starts with. Without it - a new project from `rbrowser init`,
+  a folder without a config - the project opens in the canvas over the views of the top-level
+  `layout`. To start in a grid, make a grid preset the default (`"default": "overview"` above).
+  Switching the mode of the top-level layout with `⌘ L G` and the other mode keys lasts for the
+  session.
 - `hidden` lists the breakpoints whose views the preset leaves closed; choosing it restores that
   selection, `[]` opens every view, and a preset without `hidden` leaves the selection as it is
   ([Add and remove views](grid-and-views#add-and-remove-views)).
@@ -148,9 +156,10 @@ other.
 
 ### Canvas
 
-Every view sits at its own place, with its own zoom, on a canvas larger than the window. A moved
-view **snaps** to the snap grid (8 DIP by default) and to the edges of nearby views. Positions are
-saved when you let go (see [Where the modes keep their fields](#where-the-modes-keep-their-fields)).
+Every view sits at its own place, with its own zoom, on a canvas larger than the window. Until you
+move them - in a new project, say - the canvas lays the views out itself, every view in sight. A
+moved view **snaps** to the snap grid (8 DIP by default) and to the edges of nearby views.
+Positions are saved when you let go (see [Where the modes keep their fields](#where-the-modes-keep-their-fields)).
 
 In the canvas, each view's **label** sits on a board behind the views, and the board takes the
 mouse:

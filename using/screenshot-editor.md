@@ -54,12 +54,14 @@ a changed frame, then discards unsaved changes, then leaves the tool.
 
 Everything works from the keyboard: the arrow keys move the cursor (with Shift 10 px), **Enter**
 sets the first point and **Enter** again the second, **Escape** cancels. `Ctrl+Z` undoes and
-`Ctrl+Y` redoes (100 steps), `Ctrl+S` saves, `+` and `-` zoom, `0` fits the image. With nothing
+`Ctrl+Y` redoes (100 steps), `Ctrl+S` saves, `+` and `-` zoom, `0` fits the image, and
+**Ctrl + mouse wheel** zooms the image around the pointer. With nothing
 to cancel, **Escape** discards unsaved changes, as **Discard changes** does; opening another image
 over unsaved changes asks you to press **Open** a second time.
 
 **Copy to clipboard** puts the edited image, annotations and redactions included, on the
-clipboard as a PNG, ready to paste into a ticket or a chat. Plugin panels may write to the
+clipboard as a PNG, ready to paste into a ticket or a chat (a very large image at its preview's
+size, see [Large images](#large-images)). Plugin panels may write to the
 clipboard, never read from it.
 
 **Redaction is real.** Pixelated, blurred and blacked-out areas are rendered into the pixels of
@@ -75,8 +77,27 @@ original below `.rbrowser/out/`:
 - `<name>.annotations.json` - the annotations. Opening the original again loads them.
 
 A screenshot `.rbrowser/out/screenshots/2026-11-12/mobile.png` gives
-`.rbrowser/out/screenshot-editor/screenshots/2026-11-12/mobile.edited.png`. Images are limited to
-16384 px per edge and 25 megapixels.
+`.rbrowser/out/screenshot-editor/screenshots/2026-11-12/mobile.edited.png`.
+
+## Large images
+
+The editor opens every image a screenshot writes, a long full-page capture included: up to
+65535 px a side and 256 megapixels. An image over that limit does not open; the message names
+the image's size and the limit. An interlaced PNG opens up to 25 megapixels; save a larger one
+again without interlacing.
+
+An image over 16384 px a side or 25 megapixels in all (or one whose PNG is too large for the
+panel) is shown as a preview, scaled down by a whole factor - 1:2, 1:3 or 1:4 - so it stays
+fluid; the status line says so ("shown at 1:2; it is saved at its full size"). You annotate,
+redact and crop the preview as usual, and the annotations stay in the image's own pixels:
+
+- **Save** and the export render the original at full resolution, the annotations and
+  redactions in their places.
+- **Zooming in** past the preview's resolution shows the visible part at full resolution: the
+  panel loads it as tiles of the original, the redactions as they will be saved.
+- **Copy to clipboard** copies at full resolution when the crop (or the whole image) fits 16384 px
+  a side and 25 megapixels; a larger one goes to the clipboard at the preview's resolution, and
+  the status line says so. For the full size of such an image, save and copy the saved file.
 
 ## Settings
 
@@ -99,7 +120,11 @@ Under **Settings › Capture › Screenshot editor** ([reference](settings#scree
   path below `.rbrowser/out/screenshot-editor/`. It answers the path; anything outside is refused
   before a file is written.
 - `shot_list` lists the PNGs the editor opens; `shot_load` reads one in chunks with its size and
-  saved annotations.
+  saved annotations. Both tools take images up to 65535 px a side and 256 megapixels; for one
+  over 16384 px a side or 25 megapixels `shot_load` sends the preview and its `scale`, while
+  annotations stay in the image's own pixels. Such a preview's first answer says `regions: true`;
+  `shot_load` with that answer's `hash` and a `region` (`left`, `top`, `right`, `bottom` in image
+  pixels, at most 16384 a side and 25 megapixels) then sends that part at full resolution.
 
 Opening the editor and copying are keyboard and panel actions only. See
 [MCP tools](mcp-tools).

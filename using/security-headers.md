@@ -22,6 +22,10 @@ one per view. rBrowser reads the headers with one request of its own for the pag
 ones the view holds for the page's own origin. It reads and judges what the server answers; it
 does not probe or attack the server, and it does not check TLS or certificates.
 
+Behind [Basic auth](sessions-and-environments#checks-that-fetch-the-page-themselves) the
+request is signed in with the environment's stored credentials; without them the check says the
+page asks for a sign-in rather than judging the headers of the sign-in page.
+
 ## What it checks
 
 | Rule | Finding |

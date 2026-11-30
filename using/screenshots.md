@@ -24,6 +24,54 @@ The same is in the [page's context menu](grid-and-views#the-pages-context-menu) 
 **Element under the cursor** - the element you right-clicked, no picking - **All views**
 (viewport or full page) and **Overview**.
 
+## Long pages
+
+A full-page screenshot is the whole page as it looks in the browser at the breakpoint's size:
+at the view's width, its real pixel ratio and its own height. A breakpoint without its own pixel
+ratio renders at the screen's - 1.5 at 150 % display scaling - and the image has that many
+pixels: a 1920 px wide view gives a 2880 px wide image there.
+
+**Scrolled and stitched.** The viewport keeps the breakpoint's height, so every `vh` height - a
+`100vh` hero, a `50vh` panel, `svh`, `lvh` and `dvh` alike - is as tall as in the browser.
+rBrowser measures the page at that height, scrolls it **one viewport at a time**, takes each
+section while it is in view and stacks the sections into **one PNG**, with no part repeated or
+missing; the last section holds only the rows that are left. **Fixed and sticky elements** - a
+header, a cookie bar, a chat button - appear **once, at the top**: from the second section on,
+rBrowser hides what is fixed or stuck at that moment, and afterwards puts every element back as
+it was, also when the capture fails or is cancelled. A page that rBrowser's scripts cannot
+scroll is taken beyond the viewport instead, still at the breakpoint's height; in
+[sitemap capture](sitemap-capture), whose views have no window, such a page fails its shot
+with `full_page.not_scrollable` instead of showing its top again and again.
+
+The image has limits: **at most 65535 px tall and 256 megapixels**. A longer page is cut there;
+the screenshot ends at that height, a warning names the view and the height ("mobile: the page
+is longer than one image may hold - the screenshot ends after 65535 px."), MCP's answer says
+`truncated: true` with the page's whole height, and the PNG records the cut. The **overview
+image** shows the top 16384 rows of each view's full page and marks a longer one the same way.
+
+**Lazily loaded images.** Before a full-page screenshot rBrowser scrolls the page through once,
+one viewport at a time down to its end, so images with `loading="lazy"` and the images a script
+loads when they come into sight (an `IntersectionObserver`) load like they would for a reader.
+The view goes back to where you had scrolled it, and the other views do not follow the
+scrolling: sync leaves them alone.
+
+**The page settles first.** After the way back rBrowser lets the page settle before it takes
+the shot: it waits until the page is quiet, puts finite animations - a reveal on scroll, a
+fade-in - at their final look, and waits for the images, the source a `<picture>` or `srcset`
+chose and CSS background images. The images and the settling get up to **4 seconds** in all;
+then the page is measured, once, for its sections. An image still loading after the 4 seconds
+does not stop the screenshot; it is taken as the page is, and MCP's answer says
+`imagesPending: true`, and the PNG records it. A viewport or element screenshot is taken as the page stands, without
+scrolling.
+
+The same holds for every way to a full page: the menus, `⌘ C F`, `rbrowser screenshot --full`,
+MCP `screenshot` with `fullPage`, [sitemap capture](sitemap-capture) and
+[visual regression](visual-regression).
+
+**No scrollbars.** No screenshot shows a scrollbar - viewport, full page, element,
+[sitemap capture](sitemap-capture) or MCP - whether the view is a desktop view with classic
+scrollbars or a mobile one ([Emulation](emulation#scrollbars)).
+
 ## Without cookie banners and animations
 
 A cookie banner covers half of a mobile screenshot, and a carousel that moved on makes two
@@ -99,7 +147,10 @@ the viewport's top-left corner, one view - and `padding`), `overview`, `delayMs`
 `save`, and `hideBanners` and `freezeAnimations`, which override the settings for one call
 (`visual_compare`, `visual_baseline_update`, `sitemap_capture` and `env_compare` take them
 too). With `save: false` it answers the images themselves instead of paths, all views together
-at most **Largest answer** (`mcp.maxAnswerBytes`). See [MCP tools](mcp-tools).
+at most **Largest answer** (`mcp.maxAnswerBytes`). Every full-page answer names the page's height
+at the breakpoint's height, `pageHeight` (CSS px), marks a cut page with `truncated: true` and
+images still loading after the deadline with `imagesPending: true` (see
+[Long pages](#long-pages)). See [MCP tools](mcp-tools).
 
 ## Settings
 

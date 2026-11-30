@@ -40,8 +40,9 @@ or environment; `script_run` cannot call itself. It runs in a fresh WebAssembly 
 | `mcp.scripts.maxCalls` | 200 | inner `rb.*` calls per run |
 | `mcp.scripts.maxResultBytes` | 65536 | the answer; longer is cut with a note |
 
-A failing inner call throws in the script (`err.code`, `err.tool`); an uncaught error comes back
-with its name, code and line. Codes: `scripts_disabled`, `script.syntax`, `script.timeout`,
+A failing inner call throws in the script (`err.code`, `err.tool`, and until 1.0 `err.legacyCode`
+for a code that had another name before); an uncaught error comes back with its name, code and
+line. Codes: `script.disabled`, `script.syntax`, `script.timeout`,
 `script.call_limit`, `script.recursion`, `script.memory`, `script.error`.
 
 ## Programmatic tool calling with the Messages API

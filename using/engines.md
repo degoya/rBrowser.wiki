@@ -82,8 +82,7 @@ the same.
   again with its last page. Firefox quitting with its last window counts as closed, too. MCP's
   `views_list` answers `externalWindow: open` or `closed` per external view.
 - **A crash restarts the window** with its last page, at most three times in a row, while
-  **Restart after a crash** (`engines.external.restartOnCrash`, on; `autoRestart` before 0.8 still
-  reads) is on; off leaves the tile at **engine stopped** with **Restart**. A start that fails
+  **Restart after a crash** (`engines.external.restartOnCrash`, on) is on; off leaves the tile at **engine stopped** with **Restart**. A start that fails
   names its reason at the tile, with **Restart**; nothing retries on its own.
 - **A view that failed to start says why** in its label strip - *Firefox: failed: <reason>*, cut
   to 48 characters, the whole reason in the tooltip. A click on that piece, or **Retry** in the
@@ -174,8 +173,9 @@ Android device as a view** (`⌘ V ;`, or ≡ › **Devices & engines › Add An
 end of the toolbar's **+** menu, [Devices and engines](toolbar#devices-and-engines)) adds Chrome on a USB-connected Android device to the grid at the device's own size. The
 device follows the grid's navigations, and screenshots work on it. rBrowser uses an installed
 `adb` - from **ADB path** (`engines.android.adbPath`), `PATH`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`
-or the usual SDK folders; without one, **Tools: download adb** (`⌘ X S`) downloads Google's
-Platform Tools after a notice that names version, size and licence. The menu row
+or the usual SDK folders; without one, **Tools: download adb** (`⌘ X S`) shows a bar with the
+version, size, source and licence of Google's Platform Tools and a link to Google's terms, and
+downloads them only after **Accept and download**; Cancel or Escape downloads nothing. The menu row
 **Download adb** (≡ › Devices & engines) does the same. The device's DevTools port is
 forwarded to `127.0.0.1` only, and MCP lists the devices with `android_devices`. The device's own
 image in the cell and replaying clicks and keys on the device are still to come.

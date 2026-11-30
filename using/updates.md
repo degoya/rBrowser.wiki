@@ -16,6 +16,9 @@ rBrowser keeps itself up to date from its signed
   next start. Your own files in the program folder, the `portable` marker and the `data` folder
   are never touched.
 - `rbrowser-updater.exe` beside `rbrowser.exe` does the switch; keep it in the folder.
+- An MCP client connected through the bridge `rbrowser-mcp` may stay connected: on Windows it
+  runs rBrowser's copy outside the program folder, which the new version brings up to date at its
+  start ([Set up MCP](mcp-setup#while-a-client-is-connected)).
 - With other rBrowser windows open (other projects), Install and restart waits: the status bar
   says to close them, and its **Install and restart** button tries again. With **Install updates
   automatically** at *When rBrowser closes*, the last window to close installs the update.
@@ -50,6 +53,7 @@ None of these settings can be changed by an AI agent over MCP.
 | Installed with | What rBrowser shows |
 | --- | --- |
 | The ZIP (a folder) | Install and restart |
+| The Windows MSI | The release page, to download and run the new MSI, which replaces the old version; rBrowser never installs over the MSI's files itself |
 | Scoop | `scoop update rbrowser` |
 | winget | `winget upgrade degoya.rBrowser` |
 | Homebrew (the cask, running from Homebrew's own folder) | `brew upgrade rbrowser` |
@@ -73,8 +77,13 @@ engine** (`updates.cefAgeWarning`, on) switches the notice off.
 ## When an update fails
 
 The status bar names the reason (no connection, a refused release, a failed download, no space,
-a folder that cannot be written). A refused release is never installed. If a switch could not be
-taken back, recover by hand: close rBrowser, move each entry of `.failed-<version>` aside and each
+a folder that cannot be written). A refused release is never installed. When the old version
+does not end or the folder cannot be switched because something still runs from it, the reason
+names what, by role and program - most often an MCP client registered with `rbrowser.exe mcp`,
+which runs from the program folder for its session
+([Set up MCP](mcp-setup#while-a-client-is-connected)). End that client session,
+or register the bridge `rbrowser-mcp` instead, and choose **Install and restart** again. If a
+switch could not be taken back, recover by hand: close rBrowser, move each entry of `.failed-<version>` aside and each
 entry of `.previous` back into the program folder (or unpack the previous ZIP over it), then
 delete `%LOCALAPPDATA%\rBrowser\update\journal.json` (`data\local\update\journal.json` in
 [portable mode](installation#portable-mode)).

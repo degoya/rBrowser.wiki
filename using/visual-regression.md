@@ -10,7 +10,15 @@ breakpoints changed, with a diff image.
 | --- | --- | --- |
 | `⌘ C B` | `visual.baseline_update` | Save every view of the current page as its baseline |
 | `⌘ C R` | `visual.compare` | Compare every view with its baseline |
+| `⌘ C C` | `visual.compare_visible` | Compare the views the grid shows with their baselines |
 | `⌘ C G` | `visual.lfs_setup` | Set up Git LFS for the baselines (below) |
+
+The Findings panel has a **Visual regression** row with **Compare** and **Update baselines** and
+its own **Run in**: **All views**, **Visible views** (the breakpoints the grid shows when the run
+starts) or **Chosen breakpoints** - the same choice as for the
+[checks](checks#run-the-checks), remembered on its own. Only the views of that choice are
+captured; the baselines of every other breakpoint stay as they are. A chosen breakpoint no view
+shows is named in a notice rather than skipped silently.
 
 A comparison ends with a notice - "2 of 6 view(s) differ from their baselines" - and the folder
 of the diff images (below the screenshot folder, `visual/<run>/<page>/<breakpoint>-diff.png`).
@@ -38,8 +46,10 @@ frozen - so a carousel that moved on is no longer a difference
 and comparing. A baseline saved **before** this preparation existed, or with it switched off, may
 still show a banner or another animation frame: save it again with `⌘ C B`.
 
-AI agents use `visual_baseline_update` and `visual_compare`; both take `hideBanners` and
-`freezeAnimations` to override the settings for one call. Setting up Git LFS is left to you.
+AI agents use `visual_baseline_update` and `visual_compare`; both take `target` - `"all"`,
+`"visible"`, a view id, a breakpoint id or a list of view ids and breakpoint ids - and
+`hideBanners` and `freezeAnimations` to override the settings for one call. The answer names
+the breakpoints no view shows (`notShown`). Setting up Git LFS is left to you.
 
 ## Where baselines live
 
@@ -87,4 +97,6 @@ Under **Settings › Capture › Visual regression** (project or local):
 ## Limits
 
 - Only the grid's Chromium views are compared for now (like [screenshots](screenshots)).
+- A full-page baseline of a long page is one stitched image of at most 65535 px and 256
+  megapixels ([long pages](screenshots#long-pages)).
 - Compare baselines only with baselines from the same kind of machine; a CI runner keeps its own.

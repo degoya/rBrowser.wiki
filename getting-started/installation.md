@@ -15,13 +15,54 @@
 
 ## Install
 
-The package is portable: no installer and no administrator rights.
+Each release has two Windows downloads on rBrowser's
+[releases](https://github.com/degoya/rBrowser/releases) page, both listed in its `SHA256SUMS`:
+the portable ZIP below, and the [installer](#the-msi-installer)
+`rbrowser-<version>-windows-x64.msi`. Neither needs administrator rights.
+
+The ZIP is portable: no installer.
 
 1. Unpack the whole `rbrowser-<version>-windows-x64.zip` into a folder of your own, e.g.
    `C:\Tools\rbrowser-<version>-windows-x64`. Do not start `rbrowser.exe` from inside the ZIP,
    and do not put it on a WSL share (`\\wsl.localhost\...`): the browser sandbox refuses both.
 2. Start `rbrowser.exe`. At the first start the [setup wizard](first-start)
    opens.
+
+**Replacing the folder by hand.** Close every rBrowser window first. On Windows, rBrowser's
+Chromium child processes still running a few seconds after it ends are ended with it, so nothing
+of rBrowser itself keeps the folder in use. An MCP client set up with the bridge `rbrowser-mcp`
+([Set up MCP](mcp-setup)) runs rBrowser's copy of it in
+`%LOCALAPPDATA%\rBrowser\mcp-bridge\`, so it may stay connected while you replace the folder; keep
+`rbrowser-mcp.exe` in the new folder, because rBrowser brings its copy up to date from there at
+every start. In [portable mode](#portable-mode) the copy lies in `data\local\mcp-bridge\` inside
+the folder: keep `data\` and replace the rest. A client registered with `rbrowser.exe mcp` or
+`rbrowser.com mcp` runs from the program folder and holds it for the whole of its session: end
+those client sessions before you delete or overwrite the folder. The
+[self-update](updates) names what still holds the folder.
+
+To check the download, keep `SHA256SUMS` from the same release beside the ZIP and run
+`sha256sum -c --ignore-missing SHA256SUMS` (Git Bash or WSL). Two builds of one commit give the
+same ZIP, byte for byte.
+
+### The MSI installer
+
+`rbrowser-<version>-windows-x64.msi` installs the same files as the ZIP **for your user only**,
+without administrator rights: the program goes to `%LOCALAPPDATA%\Programs\rBrowser`, with an
+**rBrowser** entry in your Start menu. Double-click it, or from a terminal:
+
+```powershell
+msiexec /i rbrowser-<version>-windows-x64.msi        # add /qn for a silent install
+msiexec /x rbrowser-<version>-windows-x64.msi        # uninstall
+```
+
+- **Updates.** An installed rBrowser offers a new version as a download and never replaces the
+  installer's files itself; install the new MSI and it replaces the old version (see
+  [Updates](updates)). A newer version already installed refuses an older MSI.
+- **Uninstalling** (Windows **Settings › Apps**, or `msiexec /x`) removes only what the MSI
+  installed. Your settings (`%APPDATA%\rBrowser`), logs, browser profiles and downloaded tools
+  (`%LOCALAPPDATA%\rBrowser`) stay; delete those folders yourself to remove them too.
+- **Unsigned**, like the ZIP: Windows SmartScreen may warn before it starts, see
+  [Windows SmartScreen](#windows-smartscreen).
 
 ### From a terminal
 
@@ -46,7 +87,7 @@ variables, **Edit › New**, paste the folder, and open a new terminal. See
 | `rbrowser.exe`, `rbrowser.dll` | rBrowser: Chromium's sandboxed start-up program with rBrowser's icon and version, and the app itself |
 | `rbrowser-updater.exe` | Installs an update and starts the new version ([Updates](updates)) |
 | `rbrowser.com` | The console twin for PowerShell and cmd: `rbrowser ...` in a terminal waits for a command and shows its output |
-| `libcef.dll`, `*.pak`, `*.dat`, `*.bin`, `locales\` | The Chromium runtime (CEF) |
+| `libcef.dll`, `*.pak`, `*.dat`, `*.bin`, `locales\` | The Chromium runtime (CEF), with its English, German, Spanish and French language files |
 | `ui\` | The shell UI: toolbar, settings, dialogs |
 | `node\node.exe` | The pinned Node runtime, with its `LICENSE` |
 | `sidecar\` | The Node sidecar (`dist\main.js` and Playwright's `playwright-core`), which runs WebKit, flows and Lighthouse; started only when one of them is needed |
@@ -54,7 +95,7 @@ variables, **Edit › New**, paste the folder, and open a new terminal. See
 | `crash_reporter.cfg` | Keeps crash dumps on this machine; nothing is uploaded |
 | `README.txt` | Start, SmartScreen, portable mode, diagnostics |
 | `VERSION.txt` | The version, the commit and the bundled CEF and Node versions |
-| `LICENSE`, `NOTICE`, `licenses\chromium-credits.html` | rBrowser's licence (GPL-3.0-or-later), the bundled third-party software and its licences, Chromium's credits |
+| `LICENSE`, `NOTICE`, `THIRD-PARTY-LICENSES.txt`, `licenses\chromium-credits.html` | rBrowser's licence (GPL-3.0-or-later), the bundled third-party software, the full licence texts of every shipped component, Chromium's credits |
 | `CHANGELOG.md` | What changed |
 
 The `rbrowser-wsl` helper is not in the package yet. WebKit is not in it either: you
@@ -63,9 +104,9 @@ download it once, see below.
 ### Windows SmartScreen
 
 The builds are **unsigned**. On first start Windows Defender SmartScreen may say *"Windows
-protected your PC"*. Choose **More info › Run anyway** — only for a ZIP you downloaded from
-rBrowser's [releases](https://github.com/degoya/rBrowser/releases). Windows remembers the decision
-for this file.
+protected your PC"*. Choose **More info › Run anyway** — only for a ZIP or MSI you downloaded
+from rBrowser's [releases](https://github.com/degoya/rBrowser/releases). Windows remembers the
+decision for this file.
 
 Code signing is **prepared but switched off**: the packaging can sign `rbrowser.exe`,
 `rbrowser.dll` and the CEF libraries with an Authenticode certificate (SHA-256, with a timestamp),
@@ -199,7 +240,8 @@ rbrowser.exe --project \\wsl.localhost\Ubuntu\home\me\my-site http://localhost:5
 
 All commands and options: [Command line](cli).
 
-- **No config yet.** A folder without `.rbrowser/config.json` opens with the default grid. Run
+- **No config yet.** A folder without `.rbrowser/config.json` opens its default views on the
+  [canvas](layouts#canvas). Run
   `rbrowser init --url <your site>` in it, or **Find CSS breakpoints** (`⌘ B A`) in the window:
   the [breakpoint analyser](breakpoint-analyzer) reads your site's CSS and proposes
   breakpoints.

@@ -83,6 +83,10 @@ the session; **Mocks on at start** (`network-panel.mocksEnabled`) decides the st
 one file per view, with the response bodies the views still hold (at most 1 MiB each;
 **Bodies in HAR exports**, `network-panel.harBodies`).
 
+A HAR file keeps every request's **full address, query string included, unmasked** - a token or
+an e-mail address in a URL stays readable - and the bodies can hold personal data. Read it before
+you share it ([Data protection notes](data-protection#har-files)).
+
 **Import HAR** takes a `.har` file below `.rbrowser/` and turns it into replay mocks, one rule per
 method and URL. It needs a trusted workspace.
 

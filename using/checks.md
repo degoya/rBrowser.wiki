@@ -9,6 +9,7 @@ element. One run checks every view at once.
 | Keys | Command | What it does |
 | --- | --- | --- |
 | `⌘ K K` | `checks.run_all` | Run every check plugin in every view |
+| `⌘ K 3` | `checks.run_visible` | Run every check plugin in the views the grid shows |
 | `⌘ K Q` | `checks.cancel` | Cancel the check run in progress |
 | `⌘ P F` | `panels.findings` | Show the Findings panel |
 
@@ -22,6 +23,29 @@ occurs in ("only in mobile, tablet") and a **Help** link to the rule's page. **S
 element is highlighted in every view where it occurs. **Run checks** in the panel starts a new
 run.
 
+**A check you start shows its result.** Running a check from the command palette, a menu (the
+page's **Checks ›** entries included) or its shortcut - one check plugin such as "Validate the
+HTML of every view" (`⌘ K V`), or a run of every check (`⌘ K K`, `⌘ K 3`) - opens the Findings
+panel, unfolding docked panels that were folded to their rail or hidden; panels in their own
+window open there. When a check plugin's command ends, the status bar names how many findings
+this run found ("Validate the HTML of every view: 3 findings", "...: nothing found" for none). An
+AI agent's `checks_run` leaves the panels as they are.
+
+**Run in** beside it chooses the views of a run:
+
+- **All views** - every view of the grid;
+- **Visible views** - the views of the breakpoints the grid shows when the run starts, those the
+  layout does not hide (**Hidden** of the layout, or of the preset chosen) and, in a grid with
+  cells, those in a cell;
+- **Chosen breakpoints** - the views of the breakpoints you tick in **Breakpoints**; **Run
+  checks** is off until at least one is ticked.
+
+The views are taken once, when the run starts. The panel remembers the last choice; no setting
+holds it. A finished run names the views it checked ("Checked: mobile, tablet"), so a view left
+out never reads as passed; a chosen breakpoint no view shows is not run and a notice names it
+("Not run: no view shows w1600."). The same choice is at [visual regression](visual-regression),
+the [Flows panel](playwright-flows#flows-panel) and the [Lighthouse panel](#lighthouse).
+
 A single plugin's own check (its command, such as the SEO or responsive images check) run over
 the same views adds to the last run: only that plugin's findings, failures and skipped views are
 replaced, every other plugin's findings stay in the list, and the progress details show that
@@ -34,7 +58,8 @@ again without a full run:
   for the plugin chosen there.
 - In the unfolded details, a checkbox per check and **Run selected again** for the ticked ones.
 
-The run goes over the last run's views and page. Each check's result is merged into the last run:
+The run goes over the last run's views and page - the views of the run shown, not the current
+**Run in** choice. Each check's result is merged into the last run:
 its findings and its rows of the progress details are replaced, every other check's findings and
 rows stay. A run of every check, over other views or of another page replaces the last run.
 The controls are there only after a run and not while one is in progress. An AI agent does the same with
@@ -80,13 +105,30 @@ not a clean one: its findings are unknown, so the run's `findings.json` lists it
 skipped, running ones are dropped, and the findings of the checks that finished stay. The status
 bar says when a run starts, when it is done (with its duration and the number of findings) and
 when it was cancelled. A plugin that fails says so in a sentence with the view and the reason
-("The check plugin a11y-axe failed in mobile: … Its findings are missing."), and the same goes
-to the log.
+("The check plugin a11y-axe failed in mobile: … Its findings are missing." - a reason without
+a closing period gets one), and the same goes to the log.
 
-An AI agent runs the same with the MCP tool `checks_run` and gets the findings as the answer,
-with each plugin × view job (done with its count, failed with its code and the parameters of its
-sentence, skipped with the reason), the skipped views and whether the run was cancelled; `checks_cancel` cancels the run in
-progress. There is no tool for the progress of a running check; the panel shows it.
+An AI agent runs the same with the MCP tool `checks_run` and gets the findings as the answer.
+Its `target` is `"all"` (the default), `"visible"`, a view id, a breakpoint id, or a list of view
+ids and breakpoint ids; an empty list or an unknown id is an error with the reason. The answer
+names the views checked (`views`) and the chosen breakpoints no view shows (`notShown`), and
+holds each plugin × view job (done with its count, failed with its code and the parameters of its
+sentence, skipped with the reason), the skipped views and whether the run was cancelled;
+`checks_cancel` cancels the run in progress.
+
+**A page by its address.** With `url` the run checks that page instead of the views' own: SEO,
+[Security headers](security-headers), Lighthouse and [HTML validation](#html-validation)
+follow it. Every other check reads only the page its view shows - a check plugin of your own or a
+third party's too, unless its manifest declares that it follows `url`
+([Plugin development](plugin-development#the-manifest)): for a view that shows another
+page (compared without fragment, sign-in, default port and a trailing `/`) it is **skipped** with
+`reason: "url"` ("This check reads only the page its view shows, not ...").
+An address with a user name or password (`https://user:pw@host/`) is refused before anything
+runs: set the environment's [Basic auth](sessions-and-environments#basic-auth) credentials
+(`⌘ E A`) instead. A view that shows such an address is checked without them, so no finding, run
+file, export or answer names the password. A check that cannot
+read the page asked for is skipped the same way with its own reason (in the answer and in
+`findings.json`) - never done with the findings of the view's page. There is no tool for the progress of a running check; the panel shows it.
 
 The [page's context menu](grid-and-views#the-pages-context-menu) has a **Checks ›** entry:
 **Run all checks** for every view, then one entry per check plugin - SEO, Lighthouse,
@@ -191,6 +233,10 @@ are [skipped for the engine](#while-the-checks-run).
 When two plugins find the same problem at the same element - a missing alt text found by the SEO
 check, the accessibility check and the outline - the Findings panel shows **one** finding.
 
+Besides the plugins, rBrowser reports one rule itself while you browse:
+`media.unsupported-format`, an Info finding for a video or audio the views cannot play - see
+[Media formats](media-formats).
+
 ## Accessibility (axe)
 
 `⌘ K A` (or `⌘ K K`) runs [axe-core](https://github.com/dequelabs/axe-core) 4.14.1, bundled with
@@ -222,9 +268,14 @@ after another. Lighthouse runs in a headless browser of its own, so your views d
 Failed audits (a score below 0.9) become findings per breakpoint; audits that name elements give
 one finding per element.
 
+`⌘ K 4` (`plugin.lighthouse.run_visible`, **Run Lighthouse in the visible views**) measures only
+the Chromium breakpoints the grid shows when the run starts.
+
 The **Lighthouse** panel (`⌘ X P`) shows a card per breakpoint with a score tile per category (0
 to 100, coloured by its rating) and the change since the last run as an arrow; **Run** and
-**Cancel** are in its header. **Open the page** opens the measured page (only an `http` or
+**Cancel** are in its header, and **Run in** beside them - **All views**, **Visible views** or
+**Chosen breakpoints**, as [in the Findings panel](#run-the-checks). The panel keeps the choice of
+its last run, and a run names the breakpoints it measured ("Measured: mobile, desktop"). **Open the page** opens the measured page (only an `http` or
 `https` address) where **Open links in** (`ui.openLinksIn`) says - your browser by default. The HTML and JSON reports
 are saved in `.rbrowser/out/lighthouse/<run>/<breakpoint>.html` and `.json`; the panel opens
 them ([below](#opening-a-report)), lists every run ([History](#history)) and compares two
@@ -261,8 +312,9 @@ processes=…)`) and the tree's end (`the sidecar's process tree ended`, with `l
 window** (`lighthouse.reportWindow`, [below](#opening-a-report)) and **Runs kept**
 (`lighthouse.keepRuns`, [History](#history)) ([reference](settings#lighthouse)).
 
-**MCP:** `lighthouse_run` (optional `breakpoints`, `categories`, `url`) answers the scores and the
-report paths; a `url` must be on a site the views show unless **Lighthouse on any address**
+**MCP:** `lighthouse_run` (optional `breakpoints`, or `target`: `"visible"`, a view id, a
+breakpoint id or a list of view ids and breakpoint ids; `categories`, `url`) answers the scores
+and the report paths; a `url` must be on a site the views show unless **Lighthouse on any address**
 (`plugins.lighthouseAnyUrl`) is on ([Plugins](plugins#what-a-plugin-may-do));
 `lighthouse_status` the run going on and the last scores; `lighthouse_cancel` stops it.
 `lighthouse_reports` works with the saved runs:
@@ -395,7 +447,10 @@ file's detail. The export has no tool - `coverage_get` answers the data.
 Is the page an installable web app? `⌘ K M` checks the page of every view: the web app manifest it
 links, its icons, the start URL, the service worker and Chromium's own installability verdict.
 Each URL is fetched once - only from the page's own origin, at most four requests a second - and
-its findings appear in every view that shows it.
+its findings appear in every view that shows it. Behind
+[Basic auth](sessions-and-environments#checks-that-fetch-the-page-themselves) those requests
+are signed in with the environment's stored credentials; without them the check says the page
+asks for a sign-in.
 
 | Keys | Command | What it does |
 | --- | --- | --- |
@@ -477,6 +532,28 @@ Is the page's markup valid HTML? `⌘ K V` (or `⌘ K K`) validates one of two *
 
 A source of more than 1 MiB is not validated, and the check says so. Views showing the same
 source are validated once, and each finding names the views and breakpoints it was found in.
+
+**When a view has no source as served.** The source as served is what the view still holds of
+the page. If the browser no longer holds it, the check takes the page's body from the view's own
+network log when that log has it - only for a page that loaded with a `2xx` status, and never by
+sending a second request. Otherwise the check's failure in the Findings panel says why, ending
+with "Its findings are missing.":
+
+| The view | The check says | What helps |
+| --- | --- | --- |
+| Shows a sign-in instead of the page (HTTP 401 or 407) | The server asks for a sign-in, so there is no source to validate | Store the environment's [Basic auth](sessions-and-environments#basic-auth) credentials (`⌘ E A`), let the view reload, run the check again. The sign-in page's body is never validated in the page's place. |
+| Has not finished loading | The page is not loaded yet | Wait until it has, then run the check again |
+| No longer holds the page as the server sent it | The view no longer holds the page | Reload the view and run the check again. If the server forbids keeping the page (`Cache-Control: no-store`), first switch on **Collect network requests from the start** (`mcp.collectNetwork`, **Settings › Automation › MCP**) or set **Source** to **Rendered DOM** |
+| Anything else | No source as served, with the browser's own words as the detail | - |
+
+**A page asked for by address.** When an AI agent's `checks_run` names another page in `url`
+than the views show ([above](#while-the-checks-run)), HTML validation fetches that page itself -
+its source as served, redirects followed, signed in with the environment's
+[Basic auth](sessions-and-environments#checks-that-fetch-the-page-themselves) - and
+validates it as the source as served, whatever **Source** says; each finding names that address.
+When the page cannot be read - the address is refused, the server still asks for a sign-in,
+answers an error status or no HTML, or the source is larger than 1 MiB - the check is skipped
+with that reason; it never validates the view's own page in its place.
 
 | Keys | Command | What it does |
 | --- | --- | --- |

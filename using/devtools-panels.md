@@ -115,9 +115,11 @@ panel, or with `⌘ P Z` (and the toolbar switch, when it is on).
 
 Only you unfold them. Asking for a panel - its menu entry, its shortcut or the command palette
 (Videos, Findings, Recorder, Flows, any plugin panel) - opens folded or hidden docked panels at
-their size, at that panel. A panel opened by something else while they are folded - a check's
-findings, a plugin command - stays folded, and a dot marks its icon in the rail (and the toolbar
-switch, when it is on). Moving the dock to another side keeps the fold.
+their size, at that panel, and so does a check you start from the palette, a menu or its shortcut:
+its findings open (see [Checks](checks#run-the-checks)). A panel opened by something else
+while they are folded - a check an AI agent runs over MCP, another plugin command - stays folded,
+and a dot marks its icon in the rail (and the toolbar switch, when it is on). Moving the dock to
+another side keeps the fold.
 
 **Their own window** stays a choice (**Own window**, `⌘ P ↑`, or `panels.dock` set to
 `floating`); it never opens by itself at the start - panels left in their window start as the rail
@@ -280,7 +282,10 @@ in this section."
 **Check links** in the Links tab requests each link of the current page once (`HEAD`, then `GET`
 if the server refuses `HEAD`; redirects followed), at most `outline.linkCheck.rps` requests a
 second, and stops starting new ones after `outline.linkCheck.timeoutMs`. Links to this machine or
-the local network from a public site are not requested.
+the local network from a public site are not requested. A link to the address of an environment
+behind [Basic auth](sessions-and-environments#checks-that-fetch-the-page-themselves) is
+requested with its stored credentials; without them the link is reported as asking for a
+sign-in, not as broken.
 
 **Checks:**
 

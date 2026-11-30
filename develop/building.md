@@ -31,9 +31,41 @@ Raising the `cef` crate raises Chromium; that is how rBrowser follows Chromium r
 
 ```bash
 scripts/check.sh --full            # fmt, shellcheck, script tests, secrets, links, deny, clippy, tests, Windows clippy
-scripts/package-windows.sh         # artifacts/windows/rbrowser-<version>-windows-x64.zip
+scripts/package-windows.sh         # artifacts/windows/rbrowser-<version>-windows-x64.zip and SHA256SUMS
+scripts/package-windows.sh --msi   # also the per-user MSI (WiX 5, on Windows only)
 scripts/run-windows.sh             # copy to %LOCALAPPDATA% and start - never run from \\wsl.localhost
+scripts/e2e-windows.sh --package <zip>   # the end-to-end run of K1 to K12 against a package
 ```
+
+The ZIP is reproducible: its members are sorted and dated to the commit's time, so two builds of
+one commit write the same SHA-256. Only the CEF language files `en-US`, `de`, `es` and `fr` ship.
+The MSI is built on Windows only, with WiX 5 pinned exactly (`RB_WIX_VERSION` in
+`scripts/lib/tool-versions.sh`; WiX 5 because WiX 6 and later require accepting a maintenance-fee
+EULA). `scripts/package-msi.sh <package ZIP or folder> <out.msi>` builds it from a package; the
+public CI's Windows runner does that from the ZIP (`scripts/ci-tools.sh wix` installs WiX and its
+UI extension), installs the MSI per user, runs `rbrowser.com --version` and uninstalls it again,
+and the release publishes it beside the ZIP, listed in `SHA256SUMS`. In WSL,
+`scripts/package-msi.sh --sources-only` writes the MSI's WiX sources without building it.
+
+### End-to-end run
+
+`scripts/e2e-windows.sh` checks the acceptance criteria K1 to K12, the scroll sync fixture and the
+milestone smokes against a Windows package. It never builds: it unpacks the package (`--package
+<zip>`, or an app folder with `--app <dir>`) into `%LOCALAPPDATA%\rbrowser-e2e` in portable mode
+and drives it as a client does - MCP through `rbrowser.com mcp`, CDP through the token proxy. The
+cases are TypeScript in `tests/e2e/`.
+
+| Option | Effect |
+| --- | --- |
+| `--only K4,K10` | runs only these criteria (`K1`-`K12`, `SYNC`, `M7`, `M9`-`M12`) |
+| `--list` | prints the plan, starts nothing |
+| `--report <file>` | the report path; default `artifacts/e2e/report.json`, with `report.md` beside it |
+| `--keep` | leaves the last app running for a look |
+| `--allow-missing firefox` | skips the criterion of an engine that is not installed, instead of failing it |
+| `--native` | runs in Git Bash on Windows, without WSL |
+
+The report holds every criterion's value, threshold, duration and log. Exit code 0: every
+criterion passed; 1: one failed; 2: the run could not start.
 
 If C: is mounted read-only in WSL, run the Windows twin on the host instead:
 

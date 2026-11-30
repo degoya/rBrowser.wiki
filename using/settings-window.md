@@ -300,8 +300,9 @@ Not yet:
 - The React and Vue DevTools panels keep their size.
 - On Linux and macOS rBrowser stays at 100 %.
 
-Tip: Ctrl+Plus and Ctrl+wheel never zoom rBrowser's own toolbar or panels; the text size is the
-one way to make them larger.
+Tip: Ctrl+Plus, Ctrl+Minus, Ctrl+0 and Ctrl+wheel never zoom rBrowser's own interface - the
+toolbar, the plugin panels and windows such as the sitemap gallery included; the text size is
+the one way to make them larger.
 
 ## Settings › Keyboard Shortcuts
 

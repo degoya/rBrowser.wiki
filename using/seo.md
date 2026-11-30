@@ -19,6 +19,10 @@ check ([Checks and findings](checks)).
 `.rbrowser/out/seo/<run>/report.html` and `report.json`: the pages, the findings, and the image
 list with each image's alt text.
 
+Behind [Basic auth](sessions-and-environments#checks-that-fetch-the-page-themselves) the
+check's own requests are signed in with the environment's stored credentials; without them it
+says the page asks for a sign-in rather than judging the sign-in page.
+
 ## What it checks
 
 Every page is read three times: the **raw response** (status, redirects, headers), the **raw
