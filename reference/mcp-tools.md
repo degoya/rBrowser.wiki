@@ -1168,7 +1168,7 @@ Remove an extension installed from the Chrome Web Store (id: the extension id or
 
 ### `flow_list`
 
-The project's flows (.rbrowser/flows/*.ts: Playwright scripts with page, view, expect, env and step injected) with description and views, whether the workspace is trusted (flows run only then), the run going on with each view's status, and the last run's result file.
+The project's flows (.rbrowser/flows/*.ts: Playwright scripts whose default export gets { page, view, expect, env, step }; a file without one has them as globals) with description and views, whether the workspace is trusted (flows run only then), the run going on with each view's status, and the last run's result file.
 
 - **Target:** none - acts on the project's flows
 - **Command:** `panels.flows` (Flows: show the flows and their results)

@@ -8,31 +8,37 @@ rBrowser; you install nothing.
 ## Write a flow
 
 Flows live in `.rbrowser/flows/<name>.ts` (**Flows folder**, `automation.flows.dir`; it must stay
-inside `.rbrowser/flows`). A flow is TypeScript **without imports**: rBrowser injects what it
-needs.
+inside `.rbrowser/flows`). A flow is TypeScript **without imports**, written as a module: its
+default export is an async function that gets what it needs in one object - so your project's
+ESLint and TypeScript see no top-level `await` and no unknown name.
 
 ```ts
 // @description Log in and land on the dashboard
 // @views mobile,desktop
 // @timeout 60000
-await step('open', async () => {
-  await page.goto(`${env}/login`);
-});
-await step('log in', async () => {
-  await page.getByLabel('E-mail').fill('test@example.com');
-  await page.getByRole('button', { name: 'Sign in' }).click();
-});
-await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-if (view.width < 768) await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
+export default async ({ page, view, expect, env, step }) => {
+  await step('open', async () => {
+    await page.goto(`${env}/login`);
+  });
+  await step('log in', async () => {
+    await page.getByLabel('E-mail').fill('test@example.com');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+  });
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+  if (view.width < 768) await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
+};
 ```
 
-| Global | What it is |
+| Parameter | What it is |
 | --- | --- |
 | `page` | Playwright's `Page` of this view |
 | `expect` | Playwright's `expect` |
 | `view` | The view: `id`, `label`, `width`, `height`, `engine`, `breakpoint` |
 | `env` | The active environment's URL, else the project's start URL |
 | `step(name, fn)` | A named step; the result names the step that failed |
+
+A file without `export default` - the statements at the top level, the five names as globals -
+runs as well.
 
 The head comments are optional: `@description` for the list, `@views` (view ids, breakpoint ids or
 labels) to run in some views only, `@timeout` in milliseconds over **Flow timeout**,
