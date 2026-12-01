@@ -2349,7 +2349,7 @@ Cancels the Lighthouse run going on and every queued breakpoint; answers how man
 
 ### `lighthouse_reports`
 
-The Lighthouse runs on disk and their reports. action list (the default) answers every run, newest first, with its start time, breakpoints, scores and report paths below .rbrowser/out/lighthouse/; open shows a report in rBrowser's report window (run: YYYYMMDD-HHMMSS, else the newest; breakpoint, else the target view's or the active view's), only in a trusted project; compare answers two runs of one breakpoint (runs: two run ids, else the two newest) with the scores and the metrics FCP, LCP, TBT, CLS and Speed Index, each with its change. Deleting runs is not offered. *(plugin: Lighthouse)*
+The Lighthouse runs on disk and their reports. action list (the default) answers every run, newest first, with its start time, breakpoints, scores and report paths below .rbrowser/out/lighthouse/; open shows a report in rBrowser's report window (run: YYYYMMDD-HHMMSS, or YYYYMMDD-HHMMSS-v<view> for a run of the checks, else the newest; breakpoint, else the target view's or the active view's), only in a trusted project; compare answers two runs of one breakpoint (runs: two run ids, else the two newest) with the scores and the metrics FCP, LCP, TBT, CLS and Speed Index, each with its change. Deleting runs is not offered. *(plugin: Lighthouse)*
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `plugin.lighthouse.open_report` (Open the Lighthouse report) *(plugin: Lighthouse)*

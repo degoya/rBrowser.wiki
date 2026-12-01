@@ -135,6 +135,12 @@ credentials.
 Without stored credentials these checks say that the page asks for a sign-in (HTTP 401 or 407)
 and judge nothing, instead of judging the sign-in page as the page.
 
+[Lighthouse](checks#lighthouse) measures in a headless browser of its own. rBrowser hands
+that browser the stored credentials of the page's exact address by the same rules, and the browser
+answers only that server's sign-in question with them: another address, or a proxy that asks,
+gets nothing. The credentials appear in no report, log or plugin. Without stored credentials the
+Lighthouse check says that the page asks for a sign-in.
+
 ## Comparing environments
 
 > **Built for 0.8, not accepted on Windows yet.** A panel for the results, a colour frame per

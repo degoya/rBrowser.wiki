@@ -62,7 +62,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `ui.activityBar.show.plugins` | **Plugin progress in the activity bar** - A plugin call that reports its progress has an entry in the activity bar: the plugin, how far it is and Cancel. When off, it shows only as its indicator in the toolbar. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.plugins` |
 | `ui.activityBar.show.forcedStates` | **Forced states in the activity bar** - Pseudo-class states forced on an element have an entry in the activity bar: the states, the views and Reset. When off, its compact form in the toolbar alone shows them. | On or off | `true` | User | - | `rbrowser://settings/ui.activityBar.show.forcedStates` |
 | `ui.titleBar.showVersion` | **Version in the title bar** - The main window's title shows rBrowser's version after its name, as About shows it. | On or off | `true` | User | - | `rbrowser://settings/ui.titleBar.showVersion` |
-| `ui.titleBar.showCredit` | **Credit in the title bar** - The main window's title ends in the credit line "made with Love by Alexander Herling/DEGOYA.digital". When off, the title ends with the product and its version. | On or off | `true` | User | - | `rbrowser://settings/ui.titleBar.showCredit` |
+| `ui.titleBar.showCredit` | **Credit in the title bar** - The main window's title ends in the credit line "made with ❤ by Alexander Herling / DEGOYA.digital". When off, the title ends with the product and its version. | On or off | `true` | User | - | `rbrowser://settings/ui.titleBar.showCredit` |
 
 ### Settings window
 

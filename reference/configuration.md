@@ -558,7 +558,7 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `ui.firstRunWizard` | boolean | `true` | General › Start behaviour | The setup wizard opens by itself at the very first start, and a project folder without a config says "Set up project" once in the status bar. Off: neither, and the command that opens the wizard refuses - for a team that rolls out its own setup. |
 | `ui.titleBar` | object |  |  | What the main window's title shows after the project and the product: the version and the credit line. |
 | `ui.titleBar.showVersion` | boolean | `true` | General › Appearance | The main window's title shows rBrowser's version after its name, as About shows it. |
-| `ui.titleBar.showCredit` | boolean | `true` | General › Appearance | The main window's title ends in the credit line "made with Love by Alexander Herling/DEGOYA.digital". |
+| `ui.titleBar.showCredit` | boolean | `true` | General › Appearance | The main window's title ends in the credit line "made with ❤ by Alexander Herling / DEGOYA.digital". |
 | `ui.notifications` | object |  |  | Layout > Status bar: an action's error at the top as well. |
 | `ui.notifications.errorToast` | boolean | `true` | Layout › Status bar | The error of an action you started - adding a device, starting a view, a menu row or a toolbar button that failed - shows at the top of the window as well, in the toolbar's strip, never over the views, with the message's buttons (Settings, Retry, Download). Off: the status bar alone. |
 | `recentProjects` | array of string | `[]` | General › Recent projects (protected from MCP) | General > recent projects, newest first (absolute paths). |

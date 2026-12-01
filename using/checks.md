@@ -280,8 +280,13 @@ its last run, and a run names the breakpoints it measured ("Measured: mobile, de
 are saved in `.rbrowser/out/lighthouse/<run>/<breakpoint>.html` and `.json`; the panel opens
 them ([below](#opening-a-report)), lists every run ([History](#history)) and compares two
 ([Comparing two runs](#comparing-two-runs)). In a `⌘ K K` run Lighthouse measures each Chromium
-view without saving reports. The scores of the newest run of a page also stand under every view
-that shows it, in the [Lighthouse bar](grid-and-views#the-lighthouse-bar).
+view and saves each view's measurement as a run of its own (`<run>-v<view>`), listed in the
+history beside the others; its findings go to the checks run. The scores of the newest run of a
+page also stand under every view that shows it, in the
+[Lighthouse bar](grid-and-views#the-lighthouse-bar). A breakpoint without its own pixel
+ratio is measured at 1. A page Lighthouse cannot load is a failure of the check with its reason
+(the network error or HTTP status), and a page behind a sign-in says so - see
+[Basic auth](sessions-and-environments#checks-that-fetch-the-page-themselves).
 
 **Needs:** the Node runtime (**Settings › Engines › Node runtime**) and a Chromium-based browser
 for Lighthouse to run in. rBrowser looks for Playwright's Chromium, then an installed Google

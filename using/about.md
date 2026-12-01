@@ -28,7 +28,7 @@ The tab shows what you need for a bug report:
 ### The version in the title bar
 
 The main window's title, in the title bar and the taskbar, names the build that runs:
-`<project> - rBrowser <version> - made with Love by Alexander Herling/DEGOYA.digital`, without
+`<project> - rBrowser <version> - made with ❤ by Alexander Herling / DEGOYA.digital`, without
 the project part while no project is open. Two settings under **Settings › General ›
 Appearance** switch the parts off, at once:
 
