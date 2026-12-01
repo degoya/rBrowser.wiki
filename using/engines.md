@@ -28,6 +28,9 @@ rBrowser packages, and rBrowser warns at start-up when its build is older than s
 [Grid and views](grid-and-views#sandbox) for the rare machine where it does not start.
 Unpacked Chrome extensions load into the Chromium views: see [Chrome extensions](extensions).
 
+To play H.264, AAC or HEVC, you can let rBrowser run on a CEF you built yourself with those
+codecs: see [Own CEF runtime](own-cef-runtime).
+
 ## External windows: in the cell
 
 Firefox and WebKit cannot be embedded in rBrowser's process like Chromium, so each of their views

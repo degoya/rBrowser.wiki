@@ -65,8 +65,8 @@ read. It comes from browsing, not from a check run, so it is not written as a ru
 
 rBrowser's own [video recordings](video) are always WebM, so they play in the views.
 
-## Outlook
+## Your own CEF build
 
-A build of rBrowser with the proprietary codecs is planned. With it, H.264, AAC and HEVC play in
-the Chromium views, and the notice stops by itself: rBrowser asks the build what it plays before
-it names a format as missing.
+You can build the pinned CEF yourself with H.264, AAC and HEVC and let rBrowser run on it: see
+[Own CEF runtime](own-cef-runtime). The notice stops by itself then, because rBrowser asks
+the build what it plays before it names a format as missing.

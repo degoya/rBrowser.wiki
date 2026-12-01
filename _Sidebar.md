@@ -48,6 +48,7 @@
 - [Screenshot editor](screenshot-editor)
 - [Video recording](video)
 - [Media formats](media-formats)
+- [Own CEF runtime](own-cef-runtime)
 - [Visual regression](visual-regression)
 - [Engine comparison](engines#compare-the-engines)
 - [Sitemap capture](sitemap-capture)
