@@ -3462,7 +3462,7 @@ These commands are not reachable over MCP, each for the reason given.
 | `layout.minimap.toggle` (Show or hide the canvas minimap) | display only: the minimap in the toolbar |
 | `layout.zoom_to_fit` (Zoom to fit: every view in sight) | ui-only: fits every view into the window; on the canvas MCP canvas_zoom "fit" runs it, the other modes have no hand zoom an agent sets |
 | `mcp.copy_config` (Show the Claude Code line for MCP) | ui-only: a line for the person's agent configuration |
-| `mcp.setup` (Connect an AI agent over MCP…) | ui-only: a person connects an AI client and confirms every file it writes |
+| `mcp.setup` (Connect an AI agent over MCP…) | a person's dialog: a person connects an AI client and confirms every file it writes |
 | `mcp.toggle` (Switch the MCP server on or off) | protected: MCP cannot switch itself |
 | `page_api.toggle` (Switch the page API on or off) | settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools |
 | `page_api.toggle_ua_suffix` (Switch the rBrowser user-agent suffix on or off) | settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools |

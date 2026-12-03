@@ -19,6 +19,9 @@ An untrusted project still shows your site in its grid:
 | | Request headers (`emulation.headers`, `breakpoints[].headers`) from `config.json` **and** `config.local.json` |
 | | Extension recommendations (`extensions`, see [Chrome extensions](extensions)) |
 | | The network overrides `network.ignoreCertificateErrors`, `network.proxy` and `network.hostResolverRules`, from `config.json` and `config.local.json` |
+| | API client requests (`.rbrowser/api/`: requests, collections, environments, load scenarios) |
+| | Allowed hosts of the API client and the load test (`api-client.allowedHosts`, `load-test.allowedHosts`) from a `config.local.json` |
+| | Portal asset origins (`environments[].assetOrigins`) |
 
 Plugins hold back too: in an untrusted project the [storage panel](devtools-panels#storage)
 applies no pinned values, as a repository could commit `.rbrowser/out/storage-panel/pins.json`.
@@ -29,6 +32,13 @@ commit it like any other file.
 Trust never lifts the local-only rule: even in a trusted project, `network.ignoreCertificateErrors`
 and `network.proxy` count only from `config.local.json`; in `config.json` they are ignored with a
 warning. `network.hostResolverRules` counts from either file once the project is trusted.
+
+An asset origin must be on this machine (`localhost`, `127.0.0.1` or `[::1]`); one elsewhere is
+dropped when the project loads, with a warning naming it.
+
+The API client and the load test check the trust from the project's files right before they send
+a request or start a run, so a request a pull just added never goes out in a project you trusted
+before it arrived.
 
 Headers you set live (with [emulation](emulation), `emulation.set`) are sent in an untrusted
 project as well; only the headers from the project's files wait for trust.
@@ -45,13 +55,15 @@ The dialog opens in the settings window. Open it from the badge, with `⌘ , T`
 
 It shows the project folder, its status and the list of **protected parts**, each with its kind
 (Flow, Snippet, Project plugin, Mock, Page script, Request headers, Extension recommendations,
-Ignore certificate errors, Proxy, Host resolver rules) and its path. Then:
+Ignore certificate errors, Proxy, Host resolver rules, API client request, Allowed hosts, Portal
+asset origins) and its path. Then:
 
 For each **project plugin** the dialog also lists the rights its manifest declares - before you
 trust anything. The rights that give a plugin the most power carry a **Risky** badge with the
 reason in words (not only a colour):
 
 - `evaluate`: runs scripts in the views, with full control of the page, its requests and cookies;
+- page scripts: scripts the plugin injects into every view, with the page's content in reach;
 - DevTools protocol domains that control the page or read its traffic (`DOM`, `Debugger`,
   `Fetch`, `Input`, `Network`, `Page`, `Runtime`);
 - `network-rules`: mocks, blocks or rewrites every request of the views;
@@ -78,6 +90,9 @@ file lock, so two rBrowser windows deciding at once lose nothing.
 
 - A change to a protected part - a new or edited flow, a different header, a new proxy - changes
   the hash, so rBrowser asks again and the project is restricted until you decide.
+- Your own changes keep the decision: a request you save, import or move in the API client, a
+  scenario of the load test, a host you allow, an asset origin you add. The same change made by
+  an MCP client, another tool or a pull asks again.
 - A change to breakpoints, the layout or environments, reordering breakpoints or reformatting
   `config.json` changes nothing: no new question.
 

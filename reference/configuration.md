@@ -133,7 +133,7 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `environments[].url` | string, required |  |  | The origin (path is kept when switching): an absolute `http`/`https` URL. |
 | `environments[].color` | string |  |  | The border colour of the views, `#rrggbb`. |
 | `environments[].reloadIntervalSec` | integer |  |  | The interval reload of this environment in seconds, over `reload.intervalSec`; 0 is off. |
-| `environments[].assetOrigins` | array of string |  |  | Further `http` origins the page loads its assets from - a Vite dev server beside a PHP app (`http://localhost:5173`): origins only, no path. The portal forwards them for a device while this environment is shown. |
+| `environments[].assetOrigins` | array of string |  |  | Further `http` origins the page loads its assets from - a Vite dev server beside a PHP app (`http://localhost:5173`): origins only, no path, on this machine (`localhost`, `127.0.0.1`, `[::1]`). The portal forwards them for a device while this environment is shown, in a trusted workspace only. |
 | `basicAuth` | object |  |  | The environments behind HTTP Basic auth; their credentials never live here. |
 | `basicAuth.environments` | array of string | `[]` | Project › Environments (protected from MCP) | The ids of the environments behind Basic auth. Their credentials are set with `environment.auth` and kept in the credential store, never here. The settings window offers the project's environments (`x-options`). |
 | `sessions` | array of string | `[]` | Project › Sessions | Named sessions; `default` always exists, shared by every Chromium view without one. |

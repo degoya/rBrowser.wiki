@@ -37,6 +37,7 @@
 - [Command palette](command-palette)
 - [Settings window](settings-window)
 - [Accessibility](accessibility)
+- [Security](security)
 - [Workspace trust](workspace-trust)
 - [Breakpoint analyser](breakpoint-analyzer)
 - [Plugins](plugins)

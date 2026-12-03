@@ -169,6 +169,11 @@ first start. Either:
 macOS remembers the decision. Only do this for a build from rBrowser's releases; `SHA256SUMS` in
 the release lists the checksum of every file (`shasum -a 256 -c SHA256SUMS` on a Mac).
 
+**No keychain prompt.** rBrowser keeps the key that encrypts its browser profile's cookies in the
+profile, not in the login keychain, so macOS asks for no keychain password at the start or after
+an update. Only [Basic auth](sessions-and-environments#basic-auth) credentials go to the
+Keychain, when you save one.
+
 **Updates.** rBrowser does not replace itself on macOS: when a new version is out it says so and
 **Open the download page** opens its release page; install the new DMG or ZIP over the old app.
 Installed with Homebrew: `brew upgrade rbrowser`. See [Updates](updates).

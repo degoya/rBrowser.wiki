@@ -192,6 +192,14 @@ reading the views, running a script in a view, fetching URLs at a limited rate, 
 `.rbrowser/`, writing to `.rbrowser/out/<plugin>/`, or reporting findings. **Settings › Plugins**
 shows each plugin's rights, version and health, and switches it on or off.
 
+**Page scripts** a plugin injects into every view count as a right of their own: the trust dialog
+and the catalogue's review show them marked **Risky**, and an update that adds them is never
+installed by itself.
+
+**Reading `.rbrowser/`** never reaches `config.local.json` or the login states in
+`.rbrowser/out/state/`. Of `.rbrowser/out/` a plugin reads its own folder; another plugin's output
+only when its manifest names it with a glob that starts with `.rbrowser/out/`.
+
 **The consent probe** (the right `consent-probe`, used by the [consent check](consent-check))
 has rBrowser load a page in a fresh, temporary session of its own and report its requests,
 cookie names and storage keys - never a view's session, never a cookie value. It loads only

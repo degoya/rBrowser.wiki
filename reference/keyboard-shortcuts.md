@@ -432,7 +432,7 @@ enabled.
 | Give the CDP proxy a new token | `cdp.rotate_token` | `⌘ , O` | none (protected: token management via UI) |
 | Create diagnostics ZIP | `diagnostics.create` | `⌘ , D` | `diagnostics` |
 | Show the Claude Code line for MCP | `mcp.copy_config` | `⌘ , C` | none (ui-only: a line for the person's agent configuration) |
-| Connect an AI agent over MCP… | `mcp.setup` | `⌘ , N` | none (ui-only: a person connects an AI client and confirms every file it writes) |
+| Connect an AI agent over MCP… | `mcp.setup` | `⌘ , N` | none (a person's dialog: a person connects an AI client and confirms every file it writes) |
 | Switch the MCP server on or off | `mcp.toggle` | `⌘ , M` | none (protected: MCP cannot switch itself) |
 | Open a recent project | `project.open_recent` | `⌘ , P` | `project_open` |
 | Open settings | `settings.open` | `⌘ , ,` | none (ui-only) |
