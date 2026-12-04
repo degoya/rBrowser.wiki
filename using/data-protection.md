@@ -51,13 +51,17 @@ e-mail address or a search term stays. Read a HAR file before you share it. See
 
 ## The diagnostics ZIP
 
-The ZIP for a bug report holds the logs, the newest crash dumps, the versions, the project config,
+The ZIP for a bug report holds the logs, the versions, the project config,
 the list of plugins and `processes.json` (rBrowser's processes by role, id and program, without
 their command lines). Tokens, passwords, `Authorization` and `Cookie` lines, `Bearer`, `Basic`
 and `Digest` values, the user and password in an address and the config's header values are
-masked. **Not masked**: the addresses of pages in the logs, and the crash dumps, which are memory.
-**Crash dumps in the diagnostics ZIP** (`logs.crashDumpsInBundle`, 3, **Settings › Advanced ›
-Diagnostics**) at 0 leaves them out. Nothing is uploaded; open the ZIP before you attach it.
+masked. **Not masked**: the addresses of pages in the logs.
+
+**Crash dumps** go in only when you tick **Include crash dumps** beside **Save diagnostics**
+(**Settings › Advanced › Diagnostics**) for that one ZIP, or pass `rbrowser diagnostics
+--with-crash-dumps`; an MCP client's ZIP never holds one. A dump is memory and can hold passwords,
+cookies and tokens. **Crash dumps in the diagnostics ZIP** (`logs.crashDumpsInBundle`, 3) caps how
+many of the newest are taken. Nothing is uploaded; open the ZIP before you attach it.
 
 ## The portal: plain HTTP in your network
 

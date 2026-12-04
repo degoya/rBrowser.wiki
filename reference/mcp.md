@@ -104,8 +104,8 @@ More on what rBrowser keeps and what leaves your computer: [Data protection note
   `javascript:` or the browser's own pages. The address bar and the command line keep the wider
   list: a person chose those. A recorder step an agent adds, updates or plays is held to the
   same rule.
-- Run rBrowser's shortcuts on Windows with the keys it presses in a view (`press_key`): they
-  reach the page only. It may change the shortcut of a display or UI command, never of a command
+- Run rBrowser's shortcuts with the keys it presses in a view (`press_key`): they reach the page
+  only. It may change the shortcut of a display or UI command, never of a command
   only a person runs.
 - Read or set Basic auth credentials or a login state ([Sessions and environments](sessions-and-environments#basic-auth)).
 - Get the CDP endpoint's token without being authenticated.

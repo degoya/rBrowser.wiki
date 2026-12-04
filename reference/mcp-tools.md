@@ -818,7 +818,7 @@ Open DevTools for one view; mode docked-bottom, docked-right or window (default 
 
 ### `diagnostics`
 
-Write the diagnostics ZIP (logs, crash dumps, versions, the masked config) into the diagnostics folder and answer its path. Nothing is sent anywhere.
+Write the diagnostics ZIP (logs, versions, the masked config; never crash dumps, which hold memory) into the diagnostics folder and answer its path. Nothing is sent anywhere.
 
 - **Target:** none - acts on the app
 - **Command:** `diagnostics.create` (Create diagnostics ZIP)

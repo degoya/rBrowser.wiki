@@ -1188,7 +1188,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | Key | Setting | Values | Default | Scopes | Notes | Deep link |
 | --- | --- | --- | --- | --- | --- | --- |
 | `performance.counters` | **Timing counters** - Record how long sync replays, plugin calls and the window's requests take. The MCP tool app_perf and the diagnostics ZIP show the figures. | On or off | `true` | User | - | `rbrowser://settings/performance.counters` |
-| `logs.crashDumpsInBundle` | **Crash dumps in the diagnostics ZIP** - How many of the newest crash dumps the diagnostics ZIP includes. 0 includes none. Dumps can hold page content. | A whole number from 0 to 20 | `3` | User | - | `rbrowser://settings/logs.crashDumpsInBundle` |
+| `logs.crashDumpsInBundle` | **Crash dumps in the diagnostics ZIP** - The most crash dumps a diagnostics ZIP takes when you tick Include crash dumps. 0 takes none. | A whole number from 0 to 20 | `3` | User | - | `rbrowser://settings/logs.crashDumpsInBundle` |
 
 ### Log level
 

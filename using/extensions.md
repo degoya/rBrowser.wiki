@@ -22,8 +22,13 @@ Extensions run their code in every page of every Chromium view. Add only extensi
 - an extension that asks for the **`debugger`** permission is refused - it could drive every view
   as DevTools do.
 
-The folder is **referenced where it is**, not copied. Extensions load when rBrowser starts, so a
-new one takes effect at the **next start** of rBrowser; the notice says so.
+When you add a folder, rBrowser records a **digest of its files**; a folder with a link in it, or
+with more than 5000 entries or 64 MiB, is refused. Chromium loads **rBrowser's copy** of the folder,
+made at the start and checked against that digest - never the folder itself. If a file in the
+folder changed since you added it (a `git pull`, an edit), the extension is not loaded and a
+notice asks you to add the folder again (`⌘ X O`, or `⌘ X A` for a recommended one); the list in
+`extension_list` names the reason. Extensions load when rBrowser starts, so a new one takes effect
+at the **next start** of rBrowser; the notice says so.
 
 Your list lives in your user settings: **Settings › Engines › Chromium/CEF › Unpacked
 extensions** (`engines.chromium.extensions.unpacked`), each entry with its `path` and `enabled`.

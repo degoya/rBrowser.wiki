@@ -192,6 +192,13 @@ reading the views, running a script in a view, fetching URLs at a limited rate, 
 `.rbrowser/`, writing to `.rbrowser/out/<plugin>/`, or reporting findings. **Settings › Plugins**
 shows each plugin's rights, version and health, and switches it on or off.
 
+**First-party ids are rBrowser's.** A plugin with the id of one of rBrowser's own plugins
+(`api-client`, `load-test`, `form-autofill`, ...) loads from your plugin folder or a project, and
+installs from the catalogue, only when rBrowser's release key signed it; otherwise it is refused
+with `plugins.error.first_party_id`. Only a first-party plugin's panel acts for you in the API
+client and the load test; another plugin's panel has an MCP client's rights there. A panel cannot
+open network connections, WebRTC included, and navigates only to its own files.
+
 **Page scripts** a plugin injects into every view count as a right of their own: the trust dialog
 and the catalogue's review show them marked **Risky**, and an update that adds them is never
 installed by itself.

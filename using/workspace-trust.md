@@ -95,6 +95,10 @@ file lock, so two rBrowser windows deciding at once lose nothing.
   an MCP client, another tool or a pull asks again.
 - A change to breakpoints, the layout or environments, reordering breakpoints or reformatting
   `config.json` changes nothing: no new question.
+- The decision also records the project's **own origins** - those of `startUrl` and the
+  environments. Plugins reach these on your network and the load test sends to them without
+  asking; an origin a pull brings later is not one until you trust the project again (revoke,
+  then trust). One you enter yourself in the settings window is recorded at once.
 
 ## Links in protected folders
 

@@ -98,7 +98,8 @@ The badge of a `$secret` says whether it has a value; its value is never shown.
 ## Hosts you allow
 
 A send, a collection run or a benchmark to a new host asks *Allow {host} for this project?* and
-runs again after **Allow**; only that click allows a host, MCP cannot. The hosts you allowed are kept per project and can be removed
+runs again after **Allow**; only that click in rBrowser's own API client panel allows a host - MCP
+cannot, and neither can another plugin's panel. The hosts you allowed are kept per project and can be removed
 in Settings › Network › API client. A redirect to another host needs that host allowed as well, and
 credentials do not follow a redirect to another origin.
 

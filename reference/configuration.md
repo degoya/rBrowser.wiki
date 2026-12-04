@@ -787,7 +787,7 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `logs.level` | one of `"error"`, `"warn"`, `"info"`, `"debug"`, `"trace"` | `"info"` | Advanced › Log level (protected from MCP) | The level of the log file: `error`, `warn`, `info`, `debug` or `trace` (`RUST_LOG`, when set, wins). |
 | `logs.maxFileSizeMb` | integer | `10` | Security & Privacy › Logs | The size in MiB at which the log file rotates. |
 | `logs.maxFiles` | integer | `5` | Security & Privacy › Logs | The log files kept, the current one included. |
-| `logs.crashDumpsInBundle` | integer | `3` | Advanced › Diagnostics | The newest crash dumps the diagnostics bundle takes; 0 takes none. |
+| `logs.crashDumpsInBundle` | integer | `3` | Advanced › Diagnostics | The most crash dumps a diagnostics ZIP takes when the person asks for them; 0 takes none. |
 | `plugins` | object |  |  | Settings > Plugins; every key that widens a plugin is protected from MCP. |
 | `plugins.disabled` | array of string | `[]` | Plugins › Installed plugins (protected from MCP) | The ids of the plugins switched off. The settings window offers the installed plugins by name (`x-options`). |
 | `plugins.trustedKeys` | array of object | `[]` | Plugins › Installed plugins (protected from MCP) | The signing keys trusted on first use (pinned by fingerprint). |

@@ -6,9 +6,10 @@ per second, p50/p95/p99, failures and a chart, **Stop** in the panel and the act
 JSON/HTML report per run that you can compare with another. It comes with the first-party plugin
 `load-test`.
 
-**Only test systems you own or may test.** A run targets only the project's own sites
-(`startUrl`, environments) and this machine unless you confirm that a host is yours or yours to
-test; it starts only when you click **Start** on its summary (target, users, rate, duration), every
+**Only test systems you own or may test.** A run targets only the project's own sites - the
+`startUrl` and environments your trust decision recorded - and this machine unless you confirm
+that a host is yours or yours to test; it starts only when you click **Start** on its summary in
+rBrowser's own load test panel (target, users, rate, duration), every
 request names itself as "rBrowser load test" in its `User-Agent`, and closing rBrowser ends it.
 
 A step sends a request saved in the [API client](api-client). While none is saved, the
