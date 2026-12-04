@@ -43,7 +43,7 @@ everything else reaches the page, DevTools or Windows untouched.
 | `F` | Flows & Recorder | - |
 | `V` | View | `⌘ V B`/`F` back/forward, `⌘ V A` address bar, `⌘ V N` navigate, `⌘ V Z`/`I`/`O` zoom, `⌘ V ]`/`[` next/previous view, `⌘ V C` colour scheme, `⌘ V M` reduced motion, `⌘ V E` emulation settings, `⌘ V R` reset the view's emulation, `⌘ V 1`…`9` breakpoint 1-9 for the active view, `⌘ V S` a free size for the active view, `⌘ V U` update engines (download WebKit), `⌘ V P` command palette |
 | `X` | Plugins | `⌘ X L` list plugins, `⌘ X I` install, `⌘ X E`/`D` enable/disable, ... |
-| `,` | Settings | `⌘ , ,` settings, `⌘ , K` shortcuts, `⌘ , R` reload config, `⌘ , D` diagnostics ZIP, `⌘ , P` recent project, `⌘ , T`/`G`/`V` show, grant or revoke workspace trust, `⌘ , A` About rBrowser |
+| `,` | Settings | `⌘ , ,` settings, `⌘ , K` shortcuts, `⌘ , R` reload config, `⌘ , D` diagnostics ZIP, `⌘ , F` open a project folder, `⌘ , B` set up a new project, `⌘ , P` recent project, `⌘ , T`/`G`/`V` show, grant or revoke workspace trust, `⌘ , A` About rBrowser |
 
 The groups without a command yet fill up with later versions. A plugin's commands go to the
 group its manifest names, `⌘ X` by default. A few of the later ones:

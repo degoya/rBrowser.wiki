@@ -3512,6 +3512,8 @@ These commands are not reachable over MCP, each for the reason given.
 | `portal.present.start` (Present the page over the internet with a one-time link (Cloudflare Quick Tunnel)) | human-only: shares the site on the internet |
 | `portal.show_qr` (Show a new pairing QR code for the portal) | protected: shows the one-time pairing code to a person; portal_devices answers the address |
 | `portal.toggle` (Start or stop the portal for devices in the LAN) | protected: a LAN listener is a human's decision; MCP cannot start the portal, portal_stop stops it |
+| `project.new` (Set up a new project in a folder) | ui-only: the person picks the folder in the native dialog; project_open opens a recent project |
+| `project.open` (Open a project folder) | ui-only: the person picks the folder in the native dialog; project_open opens a recent project |
 | `recorder.check` (Add a check step for an element) | ui-only: the element under the person's pointer; an agent writes its checks into the flow |
 | `recorder.delete` (Delete a recording) | protected: deleting project files is the person's; an agent never deletes a recording |
 | `recorder.pick_element` (Pick the step's element in the view) | ui-only: the person clicks the element; recorder_step_add takes a point (x, y) and names the element there |

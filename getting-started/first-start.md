@@ -63,6 +63,22 @@ The views and the config are shown exactly as they will be written. **Write conf
 writes `.rbrowser/config.json` and goes on; **Continue without a project** writes nothing. A folder
 that is not the open project becomes a recent project, and **Open project** starts rBrowser on it.
 
+### Open or set up a project from the app
+
+Started from the Finder, the Dock or the Start menu, rBrowser has no project; the settings stored in
+a project (Layout, Breakpoints and the like) say **No project is open** and cannot be changed.
+Without a terminal:
+
+- **Open a project folder** (`≡` › App, the command palette, `Ctrl+Shift+Space , F`; on macOS
+  **File › Open Project…**) asks for a folder. A folder with `.rbrowser/config.json`
+  opens in rBrowser; any other folder becomes a new project: the wizard's project step opens with
+  that folder chosen (with the wizard switched off, the folder opens as a project without a
+  config, which its settings write).
+- **Set up a new project in a folder** (`≡` › App, the palette, `Ctrl+Shift+Space , B`; on macOS
+  **File › New Project…**) opens the wizard's project step.
+
+Both are yours alone: an AI agent over MCP opens a project from the recent ones (`project_open`).
+
 ## Basics
 
 Each starts at its default:

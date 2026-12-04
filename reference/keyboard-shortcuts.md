@@ -434,6 +434,8 @@ enabled.
 | Show the Claude Code line for MCP | `mcp.copy_config` | `⌘ , C` | none (ui-only: a line for the person's agent configuration) |
 | Connect an AI agent over MCP… | `mcp.setup` | `⌘ , N` | none (a person's dialog: a person connects an AI client and confirms every file it writes) |
 | Switch the MCP server on or off | `mcp.toggle` | `⌘ , M` | none (protected: MCP cannot switch itself) |
+| Set up a new project in a folder | `project.new` | `⌘ , B` | none (ui-only: the person picks the folder in the native dialog; project_open opens a recent project) |
+| Open a project folder | `project.open` | `⌘ , F` | none (ui-only: the person picks the folder in the native dialog; project_open opens a recent project) |
 | Open a recent project | `project.open_recent` | `⌘ , P` | `project_open` |
 | Open settings | `settings.open` | `⌘ , ,` | none (ui-only) |
 | Open the plugin list | `settings.open_plugins` | `⌘ , X` | `plugins_list` |

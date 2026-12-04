@@ -142,7 +142,7 @@ shortcut:
    - **Plugins & extensions** - list, catalogue, install, enable, disable, remove, resume,
      updates, trust a key; **Extensions ›**; **ffmpeg ›**
    - **App** - Settings, Settings › Plugins, keyboard shortcuts; **rBrowser theme ›** (System /
-     Light / Dark); **Workspace trust ›**; recent projects; reload the configuration; **MCP ›**
+     Light / Dark); **Workspace trust ›**; open a project folder, set up a new project, recent projects; reload the configuration; **MCP ›**
      (**Connect an AI agent over MCP...**, on/off, copy the client configuration); **CDP endpoint ›** (copy, new token); diagnostics
      ZIP; Handbook; About
 
