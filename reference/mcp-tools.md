@@ -324,7 +324,7 @@ Open the view of a hidden breakpoint again (breakpoint: its id, or "all"): it le
 | --- | --- | --- | --- |
 | `breakpoint` | string | yes | A hidden breakpoint id, or `"all"` for every hidden one. |
 | `x` | number | no | Canvas: where the view goes, in canvas DIP (both or neither); elsewhere ignored. |
-| `y` | number | no | - |
+| `y` | number | no | Canvas: the vertical position that goes with `x`, in canvas DIP (both or neither). |
 
 ### `view_add_size`
 
@@ -341,7 +341,7 @@ Add a view of a new size (width, height, dpr optional) or of a device preset (de
 | `name` | string | no | The breakpoint's id (letters, digits, `-`, `_`, `.`); `size-<width>x<height>` or the device's id when absent. |
 | `dpr` | number | no | A device pixel ratio, above 0 and at most 10; not with `device`. |
 | `x` | number | no | Canvas: where the view goes, in canvas DIP (both or neither). |
-| `y` | number | no | - |
+| `y` | number | no | Canvas: the vertical position that goes with `x`, in canvas DIP (both or neither). |
 
 ### `view_page_zoom`
 
@@ -607,7 +607,7 @@ Change the emulation of the targeted views live: fields as in a breakpoint's emu
 
 ### `environment_set`
 
-Switch to an environment of the config (its base URL in every view).
+Switch every view to an environment of the config (`environments` in .rbrowser/config.json): each view keeps its path and moves from the current environment's base URL to this one's, the window frame takes the environment's color, and the choice holds for the project until changed. An id the config does not list is refused. To see the views settle, read views_list.
 
 - **Target:** none - acts on the project's environments
 - **Command:** `environments.select` (Choose environment), `environments.switch.1` (Environment 1), `environments.switch.2` (Environment 2), `environments.switch.3` (Environment 3), `environments.switch.4` (Environment 4), `environments.switch.5` (Environment 5), `environments.switch.6` (Environment 6), `environments.switch.7` (Environment 7), `environments.switch.8` (Environment 8), `environments.switch.9` (Environment 9)
@@ -1228,7 +1228,7 @@ The HTTP debugger's breakpoints over every Chromium view. action list (default) 
 | `action` | `"list"` or `"add"` or `"remove"` or `"enable"` | no | `list` (default), `add`, `remove` or `enable`. |
 | `id` | string | no | The breakpoint's id (remove, enable; optional for add). |
 | `urlPattern` | string | no | The URL glob (`*` any characters, `?` one), or a regular expression with `regex`. |
-| `regex` | boolean | no | - |
+| `regex` | boolean | no | `urlPattern` is a regular expression instead of a glob; a glob when absent. |
 | `method` | string | no | `GET`, `POST`, ...; any when absent. |
 | `resourceType` | string | no | CDP's resource type (`XHR`, `Fetch`, `Document`, ...); any when absent. |
 | `stage` | string | no | `request` (default) or `response`. |

@@ -6,8 +6,9 @@ same mouse and keyboard events a person would cause - so `:hover` styles, focus 
 actions work as they should, and the page sees `isTrusted` events. Firefox and WebKit windows
 take part too (see [Engines](engines)).
 
-The view you work in is the **active view**; it leads, the others follow. A click on a view's
-label strip makes it the active view, the leader. With **A click into a view makes it active**
+The view you work in is the **active view**; it leads, the others follow. Until you choose one,
+the first view of the grid leads. A click on a view's label strip makes it the active view, the
+leader. With **A click into a view makes it active**
 (`sync.activateOnFocus`, off by default) a click into the page does the same. The clicks and keys
 sync replays in the other views never take the lead.
 
