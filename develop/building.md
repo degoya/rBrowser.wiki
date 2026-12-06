@@ -99,15 +99,21 @@ measurement carries `// wall-clock: allow (<reason>)` on the assertion's line or
 ## Continuous integration
 
 The development repository runs no CI of its own: `scripts/check.sh --full` on a workstation is
-the gate. The workflows run in the public repository
+the gate of a branch. The workflows run in the public repository
 [github.com/degoya/rBrowser](https://github.com/degoya/rBrowser) on what is exported there: a
 `ci/` branch before a release and the release tag. They call the same `scripts/` as a
 workstation, so a runner checks nothing differently.
 
+A release's gate is GitHub's: `scripts/public-ci.sh ci/X.Y.Z` exports the release commit, starts
+`ci.yml` and `e2e.yml` on it and waits for both; the workstation runs only
+`scripts/check.sh --preflight`, the export dry runs and the git steps. When GitHub cannot be the
+gate, the local route `--local` of the release procedure runs `scripts/check.sh --full` and
+`scripts/package-windows.sh` instead.
+
 | Workflow | When | What it runs |
 | --- | --- | --- |
 | `ci.yml` | every push and pull request; by hand with `platforms` = `all`, `linux`, `windows` or `macos` | `check.sh --preflight`, `check.sh --rust` on Ubuntu and natively on Windows, `check.sh --windows` and a `release-test` package through cargo-xwin, the plugins unsigned; on a `ci/` branch or with `macos` also the macOS test bundles for Apple Silicon and Intel |
-| `e2e.yml` | pushes and pull requests that touch the app, its front ends or the tests | `scripts/e2e-windows.sh --native` on a Windows runner with Firefox; the report and the runner's screenshots as artifacts |
+| `e2e.yml` | pushes and pull requests that touch the app, its front ends or the tests; started by `scripts/public-ci.sh` on a release candidate | `scripts/e2e-windows.sh --native` on a Windows runner with Firefox; the report and the runner's screenshots as artifacts |
 | `release.yml` | a `vX.Y.Z` tag | the signed plugins, `package-windows.sh`, `SHA256SUMS` with a Sigstore signature, the GitHub release from the version's `CHANGELOG.md` section |
 | `advisories.yml` | weekly | `scripts/advisories.sh`: `cargo deny check advisories` and `npm audit --omit=dev` in every npm package |
 
