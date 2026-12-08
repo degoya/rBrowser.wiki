@@ -98,7 +98,10 @@ to someone else; the full list with the reasons is at the end of
 - DevTools keys;
 - text editing (`Ctrl+A/C/V/X/Z/Y`, `Ctrl+Shift+←` …) and Windows keys (`Win+…`, `Alt+Tab`);
 - `Alt+<letter>`, which pages use as `accesskey`;
-- `Ctrl+Alt+<key>`, which is AltGr on German, French and Spanish keyboards (`@`, `€`, `{`, `}` …).
+- `Ctrl+Alt+<key>`, which is AltGr on German, French and Spanish keyboards (`@`, `€`, `{`, `}` …);
+- on Linux, the desktop's keys as well: `Super` with any key, `Alt+F1` to `Alt+F10`, `Ctrl` with
+  any function key (KDE's and Xfce's desktop and workspace keys among them), `Ctrl+Alt+T`,
+  `Ctrl+Alt+L`.
 
 The editor names the reason when it refuses a key, for example *"Browser: new tab"* for
 `Ctrl+T`. One reserved key has an exception in one place: `Ctrl+0` (the browser's zoom reset)

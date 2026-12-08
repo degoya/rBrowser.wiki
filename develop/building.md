@@ -35,6 +35,8 @@ scripts/package-windows.sh         # artifacts/windows/rbrowser-<version>-window
 scripts/package-windows.sh --msi   # also the per-user MSI (WiX 5, on Windows only)
 scripts/run-windows.sh             # copy to %LOCALAPPDATA% and start - never run from \\wsl.localhost
 scripts/e2e-windows.sh --package <zip>   # the end-to-end run of K1 to K12 against a package
+scripts/package-linux.sh --deb --rpm     # on Linux: the tarball, deb and rpm into artifacts/linux/
+scripts/e2e-linux.sh --package <tar.gz>  # on Linux: the same end-to-end run against the tarball
 ```
 
 The ZIP is reproducible: its members are sorted and dated to the commit's time, so two builds of
@@ -66,6 +68,25 @@ cases are TypeScript in `tests/e2e/`.
 
 The report holds every criterion's value, threshold, duration and log. Exit code 0: every
 criterion passed; 1: one failed; 2: the run could not start.
+
+`scripts/e2e-linux.sh` runs the same cases on Linux against the tarball of
+`scripts/package-linux.sh` (`--package <tar.gz>`, or `--app <dir>`), staged in portable mode in
+`~/.cache/rbrowser-e2e` (`$XDG_CACHE_HOME` when set). Everything runs on the one machine: K6
+watches the project with the app's own inotify watcher, K7 is `rbrowser mcp`. It takes the same
+`--only`, `--list`, `--report`, `--keep` and `--allow-missing` (`firefox`, `webkit`), and these
+of its own:
+
+| Option | Effect |
+| --- | --- |
+| `--xvfb` | runs under Xvfb (`xvfb-run`) even with a display; without `DISPLAY` and `WAYLAND_DISPLAY` it does so anyway, and `--keep` is refused there |
+| `--setuid-sandbox` | makes the staged `chrome-sandbox` root's and setuid with `sudo` when the user namespaces are not available |
+| `--install-webkit` | installs WebKit with the package's sidecar into `$XDG_STATE_HOME/rBrowser/ms-playwright` (else `~/.local/state/...`) first, as **Update engines** does; its system libraries are the machine's (`npx playwright install-deps webkit`) |
+| `--dev-plugins` | for a package with unsigned plugins: the run's settings switch `plugins.developmentMode` on |
+
+Chromium's sandbox must be able to start, as the app checks it. Where AppArmor restricts the user
+namespaces (Ubuntu 23.10 and later) and the staged helper is not setuid, the run stops before it
+starts the app and names the two ways: `--setuid-sandbox`, or lifting the restriction until the
+next boot with `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`.
 
 If C: is mounted read-only in WSL, run the Windows twin on the host instead:
 
@@ -112,8 +133,8 @@ gate, the local route `--local` of the release procedure runs `scripts/check.sh 
 
 | Workflow | When | What it runs |
 | --- | --- | --- |
-| `ci.yml` | every push and pull request; by hand with `platforms` = `all`, `linux`, `windows` or `macos` | `check.sh --preflight`, `check.sh --rust` on Ubuntu and natively on Windows, `check.sh --windows` and a `release-test` package through cargo-xwin, the plugins unsigned; on a `ci/` branch or with `macos` also the macOS test bundles for Apple Silicon and Intel |
-| `e2e.yml` | pushes and pull requests that touch the app, its front ends or the tests; started by `scripts/public-ci.sh` on a release candidate | `scripts/e2e-windows.sh --native` on a Windows runner with Firefox; the report and the runner's screenshots as artifacts |
+| `ci.yml` | every push and pull request; by hand with `platforms` = `all`, `linux`, `windows` or `macos` | `check.sh --preflight`, `check.sh --rust` on Ubuntu and natively on Windows, `check.sh --windows` and a `release-test` package through cargo-xwin, the plugins unsigned; the Linux tarball, deb and rpm built natively, the deb installed and removed on Ubuntu, the rpm on Fedora; on a `ci/` branch or with `macos` also the macOS test bundles for Apple Silicon and Intel |
+| `e2e.yml` | pushes and pull requests that touch the app, its front ends or the tests; started by `scripts/public-ci.sh` on a release candidate | `scripts/e2e-windows.sh --native` on a Windows runner with Firefox, and `scripts/e2e-linux.sh` against the natively built Linux tarball on Ubuntu under Xvfb with Firefox and WebKit's system libraries; the reports and the runners' screenshots as artifacts |
 | `release.yml` | a `vX.Y.Z` tag | the signed plugins, `package-windows.sh`, `SHA256SUMS` with a Sigstore signature, the GitHub release from the version's `CHANGELOG.md` section |
 | `advisories.yml` | weekly | `scripts/advisories.sh`: `cargo deny check advisories` and `npm audit --omit=dev` in every npm package |
 

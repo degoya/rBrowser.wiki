@@ -123,6 +123,7 @@ lists it in `processes.json`.
 | The bridge ends at once with exit code 3 | No running rBrowser for this project, or its MCP server is off: start rBrowser with the project and switch the server on (`⌘ , M`) |
 | The bridge names several instances | More than one project is open and none matches the folder: pass `--project` |
 | The client was set up from the wrong folder | Pass `--project <folder>` in the client's command line |
+| An HTTP client gets `401 Unauthorized` | Its token is missing or not the current one: copy port and token again from `⌘ , C`, or register the stdio bridge, which needs no token |
 | `evaluate` is refused | Switch on **Allow evaluate** yourself |
 
 See also [WSL setup](wsl-setup) and [FAQ and troubleshooting](faq).

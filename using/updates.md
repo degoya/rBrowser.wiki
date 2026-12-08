@@ -57,8 +57,10 @@ None of these settings can be changed by an AI agent over MCP.
 | Scoop | `scoop update rbrowser` |
 | winget | `winget upgrade degoya.rBrowser` |
 | Homebrew (the cask, running from Homebrew's own folder) | `brew upgrade rbrowser` |
+| The Linux deb package | `sudo apt update && sudo apt install --only-upgrade rbrowser` |
+| The Linux rpm package | `sudo dnf upgrade rbrowser` |
 | The macOS app (DMG or ZIP) | **Open the download page**: the release page, to install the new DMG or ZIP over the app; it never installs and restarts by itself |
-| Anything else (a build from source, a folder rBrowser may not write) | The release page, to download by hand |
+| Anything else (the Linux archive, a build from source, a folder rBrowser may not write) | The release page, to download by hand |
 
 ## The old-engine notice
 

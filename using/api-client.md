@@ -61,8 +61,22 @@ click on a collection opens its menu too:
 **Delete** asks first, in the column; a collection's question names how many requests go with it.
 Renaming a request changes its title; its file name stays. A name that is already there is
 refused, and so is a move that would put a collection's subfolders deeper than four levels.
-**New request here** opens an empty editor with that collection chosen. These actions are the
-panel's alone: MCP neither changes nor deletes a collection.
+**New request here** opens an empty editor with that collection chosen. The menu does not block
+the rest of the panel while it is open.
+
+**The same actions as commands.** Each entry is also a command - in the
+[command palette](command-palette) and on a shortcut of the plugins group (`⌘ X`): **Open**
+`⌘ X Enter`, **Duplicate** `⌘ X 2`, **Rename** `⌘ X F2`, **Move** `⌘ X Right`, **Delete**
+`⌘ X Delete`, **New request** `⌘ X Insert`, **New collection** `⌘ X 0`, **Export** `⌘ X Down`. A
+command opens the panel and acts on the tree's current row: the one focused or right-clicked
+last, else the request open in the editor. On a request, **New request**, **New collection**
+and **Export** take its collection. An action the row's menu does not offer (a collection
+opened or moved) is refused with a warning that names it, and **Delete** still asks first. Every
+shortcut can be changed in Settings › Keyboard Shortcuts; the full list is in
+[Keyboard shortcuts](keyboard-shortcuts#plugins-x).
+
+These actions are the panel's alone: they have no MCP tool, and MCP neither changes nor deletes
+a collection.
 
 ## Variables
 

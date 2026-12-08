@@ -3471,6 +3471,14 @@ These commands are not reachable over MCP, each for the reason given.
 | `plugin.api_client.panel` (Show the API client) *(plugin: API client)* | ui-only: opens the API client panel |
 | `plugin.api_client.run_collection` (Run the API client's saved requests with their checks) *(plugin: API client)* | ui-only: runs the collections in the API client panel; MCP runs them with api_run_collection |
 | `plugin.api_client.send` (Send the API client's request) *(plugin: API client)* | ui-only: sends the request open in the API client panel; MCP runs saved requests with api_run |
+| `plugin.api_client.tree_delete` (Delete the request or collection chosen in the API client) *(plugin: API client)* | ui-only: deletes the chosen request or collection after the panel asks; MCP deletes nothing |
+| `plugin.api_client.tree_duplicate` (Duplicate the request or collection chosen in the API client) *(plugin: API client)* | ui-only: duplicates the chosen request or collection in the API client panel; MCP writes no collection |
+| `plugin.api_client.tree_export` (Export the collection chosen in the API client) *(plugin: API client)* | ui-only: shows the chosen collection in the API client panel's Export tab; MCP exports nothing |
+| `plugin.api_client.tree_move` (Move the request chosen in the API client to another collection) *(plugin: API client)* | ui-only: moves the chosen request to another collection in the API client panel; MCP writes no collection |
+| `plugin.api_client.tree_new_folder` (New collection in the one chosen in the API client) *(plugin: API client)* | ui-only: makes a collection in the chosen one in the API client panel; MCP writes no collection |
+| `plugin.api_client.tree_new_request` (New request in the collection chosen in the API client) *(plugin: API client)* | ui-only: starts a new request in the chosen collection in the API client panel; MCP writes no request |
+| `plugin.api_client.tree_open` (Open the request chosen in the API client's collections) *(plugin: API client)* | ui-only: opens the chosen request in the API client panel; MCP reads it with api_collections |
+| `plugin.api_client.tree_rename` (Rename the request or collection chosen in the API client) *(plugin: API client)* | ui-only: renames the chosen request or collection in the API client panel; MCP writes no collection |
 | `plugin.color_picker.panel` (Show the colour picker panel) *(plugin: Colour picker)* | ui-only: the colour picker panel; its data are color_sample, color_contrast, color_palette and color_measure_text |
 | `plugin.console.panel` (Show the shared console) *(plugin: Console)* | ui-only: opens the console panel |
 | `plugin.coverage.export` (Export the coverage) *(plugin: Coverage)* | file export; the data comes from coverage_get |

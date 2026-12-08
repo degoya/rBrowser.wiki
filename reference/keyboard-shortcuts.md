@@ -402,6 +402,14 @@ enabled.
 | Extensions: manage | `extensions.manage` | `⌘ X M` | none (opens the settings window only; extension_list reads the extensions) |
 | Extensions: remove a Chrome Web Store extension | `extensions.remove` | `⌘ X X` | `extension_remove` |
 | MCP code mode settings | `mcp.run_script` | `⌘ X J` | `script_run` |
+| Delete the request or collection chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_delete` | `⌘ X Delete` | none (ui-only: deletes the chosen request or collection after the panel asks; MCP deletes nothing) |
+| Duplicate the request or collection chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_duplicate` | `⌘ X 2` | none (ui-only: duplicates the chosen request or collection in the API client panel; MCP writes no collection) |
+| Export the collection chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_export` | `⌘ X Down` | none (ui-only: shows the chosen collection in the API client panel's Export tab; MCP exports nothing) |
+| Move the request chosen in the API client to another collection *(plugin: API client)* | `plugin.api_client.tree_move` | `⌘ X Right` | none (ui-only: moves the chosen request to another collection in the API client panel; MCP writes no collection) |
+| New collection in the one chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_new_folder` | `⌘ X 0` | none (ui-only: makes a collection in the chosen one in the API client panel; MCP writes no collection) |
+| New request in the collection chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_new_request` | `⌘ X Insert` | none (ui-only: starts a new request in the chosen collection in the API client panel; MCP writes no request) |
+| Open the request chosen in the API client's collections *(plugin: API client)* | `plugin.api_client.tree_open` | `⌘ X Enter` | none (ui-only: opens the chosen request in the API client panel; MCP reads it with api_collections) |
+| Rename the request or collection chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_rename` | `⌘ X F2` | none (ui-only: renames the chosen request or collection in the API client panel; MCP writes no collection) |
 | Archive the finished todos *(plugin: Todo)* | `plugin.todo.archive` | `⌘ X V` | `todo_archive` |
 | Add a todo *(plugin: Todo)* | `plugin.todo.new` | `⌘ X N` | none (ui-only: opens the todo panel at a new task; todo_add adds one) |
 | Show the todos *(plugin: Todo)* | `plugin.todo.panel` | `⌘ X T` | none (ui-only: opens the todo panel; todo_list reads the files) |
@@ -693,6 +701,12 @@ rBrowser never binds these, and the shortcut editor refuses them with the reason
 | `Ctrl+F1` | Linux desktop: switch to a virtual desktop (KDE) |
 | `Ctrl+F2` | Linux desktop: switch to a virtual desktop (KDE) |
 | `Ctrl+F3` | Linux desktop: switch to a virtual desktop (KDE) |
+| `Ctrl+F6` | Linux desktop: switch to a workspace (Xfce); window overview or show the desktop (KDE) |
+| `Ctrl+F7` | Linux desktop: switch to a workspace (Xfce); window overview or show the desktop (KDE) |
+| `Ctrl+F9` | Linux desktop: switch to a workspace (Xfce); window overview or show the desktop (KDE) |
+| `Ctrl+F10` | Linux desktop: switch to a workspace (Xfce); window overview or show the desktop (KDE) |
+| `Ctrl+F11` | Linux desktop: switch to a workspace (Xfce); window overview or show the desktop (KDE) |
+| `Ctrl+F12` | Linux desktop: switch to a workspace (Xfce); window overview or show the desktop (KDE) |
 | `Ctrl+Alt+T` | Linux desktop: open a terminal |
 | `Ctrl+Alt+L` | Linux desktop: lock the screen |
 | `Ctrl+Alt+Delete` | Linux desktop: log out or power off |

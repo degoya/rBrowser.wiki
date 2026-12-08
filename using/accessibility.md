@@ -1,10 +1,12 @@
 # Accessibility
 
 rBrowser's own interface - toolbar, status bar, activity bar, settings, command palette, the
-panels' side bar and the canvas - targets WCAG 2.2 AA. Every page, route and bar of it is tested
-automatically with axe-core's WCAG 2.2 A and AA rules and keyboard checks; a pass with a screen
-reader (NVDA on Windows) is pending, so what the screen reader section below says is built and
-tested, not yet confirmed with one. The pages you open are checked by the
+panels' side bar, the canvas and every first-party plugin panel - targets WCAG 2.2 AA. Every
+page, route, bar and setup wizard step of it and every first-party panel is tested automatically,
+in the dark and the light theme, with axe-core's WCAG 2.2 A and AA rules and keyboard checks; the
+shell's pages and the panels are also checked in Chromium for contrast and target size. A pass
+with a screen reader (NVDA on Windows) is pending, so what the screen reader section below says
+is built and tested, not yet confirmed with one. The pages you open are checked by the
 [accessibility check](checks#accessibility-axe), not here.
 
 ## Keyboard
@@ -15,6 +17,8 @@ tested, not yet confirmed with one. The pages you open are checked by the
   ([Keyboard shortcuts](keyboard-shortcuts)); a second `Ctrl+Shift+Space` opens the
   [command palette](command-palette), which reaches every command by name.
 - **Esc** closes a bar, a dialog or the palette and puts the focus back where it was.
+- No control holds the focus: Tab always moves on. While a modal dialog, a select or a menu is
+  open, what it covers is out of reach of the keyboard and the mouse until it closes.
 - Scrolling code views (the JSON panel, the config preview, the bug report and export previews)
   are Tab stops, so the arrow keys scroll them.
 
@@ -44,7 +48,9 @@ tested, not yet confirmed with one. The pages you open are checked by the
 - The interface grows with the Windows text size (*Settings › Accessibility › Text size*, 100 to
   225 %): the toolbar, status bar, label strips, breakpoint bars, settings, palette and panels.
   **Follow the Windows text size** (`ui.followWindowsTextSize`, on by default) switches it off
-  ([Text size](settings-window#text-size)). The pages in the views keep their size.
+  ([Text size](settings-window#text-size)). The pages in the views keep their size. At
+  200 % every control of the toolbar and the panels stays reachable; a toolbar row too narrow for
+  its controls gives them to its overflow menu.
 - The label strip above a view and the bars under it are smaller than 24 px at 100 % text size.
   Everything they offer is also in the main menu and the [command palette](command-palette),
   and `Ctrl+Shift+1` to `Ctrl+Shift+9` set the active view's breakpoint.

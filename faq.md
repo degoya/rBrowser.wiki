@@ -33,7 +33,8 @@ profile is never touched.
 
 **Linux or macOS?**
 macOS 13 or later (Apple Silicon and Intel) is in every release; see
-[Installation](installation#macos). Linux comes later.
+[Installation](installation#macos). Linux x64 comes as an archive and as deb and
+rpm packages; see [Installation](installation#linux).
 
 ## Installation
 

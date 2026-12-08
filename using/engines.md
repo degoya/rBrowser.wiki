@@ -146,8 +146,10 @@ WebKit is not in the package; you download it once:
 
 1. Run **Update engines (download WebKit)**: `⌘ V U`, or from the command palette.
 2. rBrowser downloads the WebKit build that its bundled Playwright names into
-   `%LOCALAPPDATA%\rBrowser\ms-playwright`. The status bar shows the progress in steps of a
-   quarter; a second run says it is installed already.
+   `%LOCALAPPDATA%\rBrowser\ms-playwright` on Windows and
+   `$XDG_STATE_HOME/rBrowser/ms-playwright` (else `~/.local/state/rBrowser/ms-playwright`) on
+   Linux and macOS. The status bar shows the progress in steps of a quarter; a second run says it is
+   installed already.
 
 **Settings › Engines › WebKit/Playwright › Playwright browsers folder**
 (`engines.playwrightBrowsersPath`) chooses another folder - an absolute path; MCP cannot change
@@ -164,10 +166,16 @@ features (reduced data, reduced transparency, colour gamut), network throttling,
 scale and CPU throttling; a change of the time zone recreates the view's context.
 
 On macOS, **Update engines** downloads the WebKit build for your Mac (macOS 14 or newer, Intel or
-Apple silicon) into `~/.local/state/rBrowser/ms-playwright`, checked against its own SHA-256 pin.
+Apple silicon), checked against its own SHA-256 pin.
 Each WebKit view on macOS stays a window of its own: macOS does not let rBrowser show another
 app's window inside its cell, and the cell's tooltip says so. The engine menu lists **WebKit
 (Playwright)** and **Safari** as two engines: WebKit is Playwright's build, not Safari.
+
+On Linux x64, **Update engines** downloads the build Playwright makes for your distribution
+(Ubuntu 22.04, 24.04 or 26.04 and their derivatives, Debian 12 or 13; any other distribution takes
+the Ubuntu 24.04 build), each checked against its own SHA-256 pin. WebKit needs its system
+libraries, which rBrowser does not check: Playwright's `install-deps webkit` installs them. Each
+WebKit view on Linux is a window of its own.
 
 ## Android devices
 
@@ -258,7 +266,8 @@ replays clicks as taps. MCP `ios_devices` lists the simulators and devices.
 ## The Node sidecar
 
 WebKit, flows and Lighthouse run in Playwright, which needs Node. rBrowser therefore ships a
-pinned **Node runtime** (`node\node.exe`) and a small Node program, the **sidecar**
+pinned **Node runtime** (`node\node.exe`; `node/bin/node` on Linux, in
+`rBrowser.app/Contents/Resources` on macOS) and a small Node program, the **sidecar**
 (`sidecar\`), and talks to it over its standard input and output - it opens no network port.
 Chromium, Firefox, sync, MCP and screenshots work without it.
 
@@ -268,6 +277,11 @@ Chromium, Firefox, sync, MCP and screenshots work without it.
   and the next one starts the sidecar again after a growing delay. After five crashes or failed
   starts in a row rBrowser stops trying and says so; **Restart the Node sidecar** (`⌘ R S`)
   starts it again by hand.
+- **A missing runtime is no crash.** When the Node runtime or the sidecar is missing from the
+  package, the Node path is wrong, its major version does not match or there is no folder for the
+  Playwright browsers, WebKit views, flows and Lighthouse name that cause on every try, with no
+  delay and no crash count. Once the cause is fixed, the next request starts the sidecar - no
+  **Restart the Node sidecar** needed.
 - **Your own Node.** **Settings › Engines › Node runtime › Node runtime** (`engines.nodePath`)
   points rBrowser at another `node.exe`, an absolute path. It must have the major version
   rBrowser is built for; otherwise the message says *"Node 26 expected, 24.x found"*. Clear the

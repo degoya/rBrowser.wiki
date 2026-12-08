@@ -451,7 +451,9 @@ label and it shows that page.
 - **React**: the React DevTools frontend as you know it - components, props, hooks and the
   profiler.
 - **Vue**, in tabs. **Components**: the tree with the selected component's state; selecting a
-  component highlights it in the page, and **Scroll to component** brings it into view. Then one
+  component highlights it in the page, and **Scroll to component** brings it into view. The tree
+  is one Tab stop: the arrow keys, Home and End move, Right opens a row or moves into it, Left
+  closes it or moves to its parent, Enter or Space selects. Then one
   tab per inspector the page's plugins register with the kit - **Pinia** with each store's state
   and getters, the router's **Routes** - and **Router**: the current route with its params, query,
   matched records and meta, and every route. **Timeline** lists mouse, keyboard, component, Pinia

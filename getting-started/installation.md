@@ -207,34 +207,60 @@ and **Close Window** (`Cmd+W`), which act on the window in front.
 for a bug report, as on Windows.
 
 The app bundle carries its own pinned Node runtime and the sidecar (`rBrowser.app/Contents/Resources`),
-so WebKit views, flows and Lighthouse run as on Windows. WebKit, Playwright's build, goes to
-`~/.local/state/rBrowser/ms-playwright`.
+so WebKit views, flows and Lighthouse run as on Windows; Node.js need not be installed. WebKit,
+Playwright's build, is downloaded once with **Update engines** into
+`$XDG_STATE_HOME/rBrowser/ms-playwright` (else `~/.local/state/rBrowser/ms-playwright`); each
+WebKit view opens as a window of its own (see [Engines](engines#webkit)).
 
 ## Linux
 
 rBrowser for Linux x64 comes as an archive, `rbrowser-<version>-linux-x64.tar.gz`, and as deb and
-rpm packages. The packages install into `/usr/lib/rbrowser` with a menu entry and the Chromium
-sandbox set up; from the archive, unpack it anywhere and start `./rbrowser` (or `./rbrowser open
-<project>`) in a graphical session (X11, or Wayland through XWayland).
+rpm packages (`rbrowser-<version>-linux-x64.deb`, `.rpm`). The packages install into
+`/usr/lib/rbrowser`, link `rbrowser` into `/usr/bin` and add a menu entry, with the Chromium
+sandbox set up:
 
-**The Chromium sandbox.** Chromium runs pages in a sandbox: the kernel's user namespaces or the
-setuid helper `chrome-sandbox` beside the program. Ubuntu 23.10 and later restrict the namespaces;
-there, and on any system without them, rBrowser stops with a message (in a dialog when started
-from the desktop) unless the helper is root's and setuid. The packages do that; for the archive,
-once: `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`. `--no-sandbox` (or
-`engines.chromium.sandbox` off) starts without it, at your own risk.
+```bash
+sudo apt install ./rbrowser-<version>-linux-x64.deb   # Ubuntu, Debian
+sudo dnf install ./rbrowser-<version>-linux-x64.rpm   # Fedora
+```
+
+From the archive, unpack it anywhere and start `./rbrowser` (or `./rbrowser open <project>`) in a
+graphical session (X11, or Wayland through XWayland).
+
+**The Chromium sandbox.** Chromium runs pages in a sandbox: the kernel's unprivileged user
+namespaces or the setuid helper `chrome-sandbox` beside the program. rBrowser checks before
+Chromium starts:
+
+- **No user namespaces at all** and no setuid helper: rBrowser stops with a message (in a dialog
+  when started from the desktop) that names the commands below.
+- **Ubuntu 23.10 and later, Ubuntu 24.04 included**, restrict the namespaces with AppArmor. With
+  no setuid helper rBrowser starts anyway and notes it in its log; Chromium then starts only if an
+  AppArmor profile allows `rbrowser`.
+
+The deb and rpm install the helper root's and setuid, so both cases are covered. For the archive,
+once, in its folder: `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`.
+`--no-sandbox` (or `engines.chromium.sandbox` off) starts without the sandbox, at your own risk.
 
 **What the system needs:** Chromium's libraries - on Ubuntu and Debian `libnss3 libgbm1
 libxkbcommon0 libasound2t64 libatk-bridge2.0-0t64 libcups2t64 libxcomposite1 libxdamage1
 libxrandr2 libpango-1.0-0 libcairo2`, on Fedora `nss mesa-libgbm libxkbcommon alsa-lib
 at-spi2-atk cups-libs libXcomposite libXdamage libXrandr pango cairo`. Firefox views use the
 installed Firefox; the Snap edition may not reach rBrowser's profile folder, the Flatpak edition
-is not supported. Settings live in `~/.config/rbrowser/`, logs, profiles and WebKit in
-`~/.local/state/rBrowser/`.
+is not supported. WebKit views: **Update engines** downloads the WebKit build Playwright makes for
+the distribution - Ubuntu 22.04, 24.04 or 26.04 (and their derivatives), Debian 12 or 13; any other
+distribution takes the Ubuntu 24.04 build - into `$XDG_STATE_HOME/rBrowser/ms-playwright` (else
+`~/.local/state/rBrowser/ms-playwright`). WebKit needs its own system libraries, which rBrowser
+does not check: Playwright's `install-deps webkit` installs them. Settings live in
+`~/.config/rbrowser/`, logs and profiles in `~/.local/state/rBrowser/`.
 
-**Not on Linux yet:** Firefox and WebKit inside the grid cells (they open as windows of their
-own), the right mouse button on a label strip, the middle-button pan of the canvas, the title bar
-in rBrowser's theme, video recording.
+**Updates.** Installed from the deb or rpm, the update notice shows the package manager's command
+(`sudo apt update && sudo apt install --only-upgrade rbrowser`, `sudo dnf upgrade rbrowser`); the
+archive does not replace itself - rBrowser says when a new release is out and offers its release
+page (see [Updates](updates#package-managers-and-other-installations)).
+
+**Not on Linux yet:** Firefox and WebKit inside the grid cells (their views open as windows of
+their own), the right mouse button on a label strip, the middle-button pan of the canvas, the
+title bar in rBrowser's theme, video recording.
 
 ## Open a project
 
