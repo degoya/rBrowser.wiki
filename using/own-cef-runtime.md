@@ -16,7 +16,7 @@ Available on Windows x64, macOS and Linux x64 (see [Linux](own-cef-runtime#linux
 
 - **Exactly the pinned CEF version.** rBrowser's code is compiled against one CEF build. Settings
   › Engines › Chromium › Own CEF runtime shows the version under the field, for example
-  `158.0.6+g23f1736+chromium-158.0.8127.89`; About › Engines shows the same. Your build's
+  `158.0.7+g8900448+chromium-158.0.8127.108`; About › Engines shows the same. Your build's
   `include/cef_version.h` must name this `CEF_VERSION` exactly. After an rBrowser update with a
   new CEF, build the new version: until then rBrowser runs its bundled CEF and says why.
 - **A complete binary distribution.** The folder you pick is the root of a CEF binary
@@ -39,7 +39,7 @@ rBrowser needs.
 eight on a current desktop, longer on a laptop. Later builds of the same checkout are faster.
 
 The version: the part before `+chromium` of the pinned version names the CEF release
-(`158.0.6`), the part after `+g` its commit (`23f1736`). Use the CEF branch of that Chromium
+(`158.0.7`), the part after `+g` its commit (`8900448`). Use the CEF branch of that Chromium
 release (the CEF documentation lists the branch of each version) and check out that commit.
 
 ### Windows x64
@@ -62,12 +62,12 @@ release (the CEF documentation lists the branch of each version) and check out t
 
    ```bat
    python3 automate-git.py --download-dir=%USERPROFILE%\cef\chromium_git --depot-tools-dir=%USERPROFILE%\cef\depot_tools ^
-     --branch=<branch> --checkout=23f1736 --x64-build --no-debug-build --minimal-distrib ^
+     --branch=<branch> --checkout=8900448 --x64-build --no-debug-build --minimal-distrib ^
      --force-clean
    ```
 
 4. The distribution lies in `%USERPROFILE%\cef\chromium_git\chromium\src\cef\binary_distrib\`, a folder
-   named `cef_binary_158.0.6+g23f1736+chromium-158.0.8127.89_windows64_minimal` (also packed as
+   named `cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_windows64_minimal` (also packed as
    an archive beside it). Pick that folder in rBrowser.
 
 ### macOS
@@ -85,12 +85,12 @@ release (the CEF documentation lists the branch of each version) and check out t
 
    ```sh
    python3 automate-git.py --download-dir=~/cef/chromium_git --depot-tools-dir=~/cef/depot_tools \
-     --branch=<branch> --checkout=23f1736 --arm64-build --no-debug-build --minimal-distrib \
+     --branch=<branch> --checkout=8900448 --arm64-build --no-debug-build --minimal-distrib \
      --force-clean
    ```
 
 4. The distribution lies in `~/cef/chromium_git/chromium/src/cef/binary_distrib/`, a folder named
-   `cef_binary_158.0.6+g23f1736+chromium-158.0.8127.89_macosarm64_minimal` (or `macosx64`). Pick
+   `cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_macosarm64_minimal` (or `macosx64`). Pick
    that folder in rBrowser.
 
 ## Use it
@@ -172,9 +172,9 @@ The steps follow CEF's own *Automated Build Setup* for Linux. Plan for:
 | System | Ubuntu 22.04 or 24.04 x64 (what Chromium's `install-build-deps.sh` supports), Python 3, git |
 
 1. Find the version rBrowser expects (the notice, or the About page), for example
-   `158.0.6+g23f1736+chromium-158.0.8127.89`. The parts you need:
+   `158.0.7+g8900448+chromium-158.0.8127.108`. The parts you need:
    - the CEF branch, the third number of the Chromium version: `8127`;
-   - the CEF commit, after `+g`: `23f1736`.
+   - the CEF commit, after `+g`: `8900448`.
 2. Make a working folder and fetch CEF's build script:
 
    ```bash
@@ -191,7 +191,7 @@ The steps follow CEF's own *Automated Build Setup* for Linux. Plan for:
    python3 automate-git.py \
      --download-dir="$HOME/code/cef/chromium_git" \
      --depot-tools-dir="$HOME/code/cef/depot_tools" \
-     --branch=8127 --checkout=23f1736 \
+     --branch=8127 --checkout=8900448 \
      --x64-build --minimal-distrib --no-debug-build \
      --build-target=cefsimple
    ```
