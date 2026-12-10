@@ -225,7 +225,11 @@ carry `"$pages": true` or `"$pages": false`, which the host takes out of the ans
   plugin.
 
 The first-party overlay plugins answer it in their page script's start request: overlays,
-container queries, simulators, image overlay, rulers and guides, and Live CSS.
+container queries, simulators, image overlay, rulers and guides, and Live CSS. The colour picker
+does too: its start request and every answer that ends the last thing a view shows of it - a
+pipette, an element choice, long lines or the palette's marks - say `false`. A component lives
+for one call, so it keeps what is shown in a file of its own under `.rbrowser/out/` (the colour
+picker's `pages.json`) and says `true` whenever it cannot read it.
 
 ### Overlays: one host, `rbPlugin.layers`
 

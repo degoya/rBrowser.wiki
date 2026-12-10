@@ -116,4 +116,6 @@ More on what rBrowser keeps and what leaves your computer: [Data protection note
 
 Many calls in one, under the same limits: [MCP code mode](mcp-code-mode) (`script_run`, off
 by default; `script_tools` finds the tools a script needs, and a trusted project's saved scripts
-`.rbrowser/scripts/<name>.js` are tools `script_<name>`).
+`.rbrowser/scripts/<name>.js` are tools `script_<name>`). `script_tools({ saved: true })` says
+which saved scripts are offered and why one is not, as the list in **Settings › Security &
+Privacy** does.

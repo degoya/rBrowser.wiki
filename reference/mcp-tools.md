@@ -1504,7 +1504,7 @@ Run a short JavaScript that calls rBrowser's tools and answers only what it retu
 
 ### `script_tools`
 
-Find rBrowser tools for an MCP code-mode script: answers the rb.* signatures (name, signature, short description, params with their types, optional ones with ?) of the tools whose name or description match the words of query, best first, at most 20 (more: how many did not fit); names gives tools by exact name first. Every tool of this session, plugins' included, except script_run and saved scripts. Also callable in a script as rb.script_tools({ query }). Example: { "query": "cookies" }
+Find rBrowser tools for an MCP code-mode script: answers the rb.* signatures (name, signature, short description, params with their types, optional ones with ?) of the tools whose name or description match the words of query, best first, at most 20 (more: how many did not fit); names gives tools by exact name first. Every tool of this session, plugins' included, except script_run and saved scripts. saved: true also answers the project's saved scripts (.rbrowser/scripts/<name>.js): name, path and state - offered, disabled (code mode off), untrusted (workspace not trusted), invalid (with reason) or conflict (with the tool that has the name) - never a script's description or schema. Also callable in a script as rb.script_tools({ query }). Example: { "query": "cookies" }
 
 - **Target:** none - acts on the session's tool list
 - **Command:** none - a read: the rb.* signatures of the session's tools for a code-mode script; no command searches them
@@ -1513,6 +1513,7 @@ Find rBrowser tools for an MCP code-mode script: answers the rb.* signatures (na
 | --- | --- | --- | --- |
 | `query` | string | no | Words to look for in the tools' names and descriptions (`screenshot`, `cookies copy`). |
 | `names` | array of string | no | Exact tool names whose signatures to answer, before the query's hits. |
+| `saved` | boolean | no | Also answer the project's saved scripts with their state (offered, disabled, untrusted, invalid with its reason, conflict with the tool): why a `script_<name>` is missing. |
 
 ## sitemap
 

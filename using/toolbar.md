@@ -178,7 +178,7 @@ the devices and engines beyond the built-in Chromium ([Engines](engines)):
   **No device - how to connect…**, which opens [Connect a device](engines#connect-a-device),
   and **Try again** looks again and adds the one ready device.
 - While **Android devices** (`engines.android.enabled`) is off, the row reads *Android devices
-  are off - switch them on in Settings…* and opens that setting.
+  are off - switch them on in Settings › Engines › Android devices…* and opens that setting.
 - **Download adb** opens the bar with Google's terms first; the Android Platform Tools are
   fetched only after **Accept and download**.
 - **Safari for the active view** and **iOS simulators and devices…** work on macOS; elsewhere
@@ -279,8 +279,9 @@ the tooltip holds the whole text when it is longer. A message about a setting ha
 its field, highlighted and focused; a message about an area - the sitemap capture, the
 environment comparison, visual regression, captures - opens that section on its tab, ringed (the
 sitemap capture's at **Settings › Capture › Sitemap**). A message whose text names a settings
-path ("Settings > Engines > Android") has the button too, also when that text is the reason of a
-failure - in the status bar, its history, the [error toast](#errors-at-the-top) and MCP
+path has the button too - "Settings › Engines › Node runtime", or a path that starts with a
+category's name, such as "Engines › Safari" or "Capture › Sitemap" - also when that text is the
+reason of a failure - in the status bar, its history, the [error toast](#errors-at-the-top) and MCP
 `status_messages`. A message shows the sentence of an error,
 never its internal code ("The sitemap capture did not start: a sitemap capture is already
 running"). The close button dismisses the message.

@@ -37,7 +37,8 @@ page in the page's own colours, and the view flickers at every read.
 
 **Display colours.** On a colour-managed display (a colour profile in Windows) the window image
 holds the colours as your display shows them, which can differ a little from the page's CSS
-colour. A value taken that way says so in the panel; `clip` takes the page's own colours.
+colour. A value taken that way says so in the panel, with **Open the setting** beside it for
+**Pipette reads**; `clip` takes the page's own colours.
 
 At the start the loupe shows at the centre of the active view; the other views show it once the
 pointer enters them. It takes one small screenshot where the pointer comes to rest, only in the
@@ -99,6 +100,17 @@ shortest and longest comfortable line (45, 75), the mark limit (80) and **Pipett
   lets a person click the element; `clear` removes the marks.
 
 See [MCP tools](mcp-tools).
+
+## Page scripts only while needed
+
+The colour picker's scripts in the page - the pipette and its loupe, the element choice, the
+line marks and the palette's marks - are in a view's documents only while one of these is shown
+in some view. Once nothing of it is shown - the pipette ended (Esc, a click, or a second **Pick
+from the page**), no element is being chosen, and the line marks and the palette's marks are
+cleared - they leave every view, and new documents get none; the next pick, choice, measure or
+mark brings them back into every view, the pages already loaded included. The plugin keeps what
+is shown in `.rbrowser/out/color-picker/pages.json`; when it cannot read that file, or no project
+is open, the scripts stay in every view.
 
 ## Limits today
 

@@ -282,7 +282,8 @@ Chromium, Firefox, sync, MCP and screenshots work without it.
 - **A missing runtime is no crash.** When the Node runtime or the sidecar is missing from the
   package, the Node path is wrong, its major version does not match or there is no folder for the
   Playwright browsers, WebKit views, flows and Lighthouse name that cause on every try, with no
-  delay and no crash count. Once the cause is fixed, the next request starts the sidecar - no
+  delay and no crash count; a message about the Node path names **Settings › Engines › Node
+  runtime**, and its **Setting** button opens it. Once the cause is fixed, the next request starts the sidecar - no
   **Restart the Node sidecar** needed.
 - **Your own Node.** **Settings › Engines › Node runtime › Node runtime** (`engines.nodePath`)
   points rBrowser at another `node.exe`, an absolute path. It must have the major version

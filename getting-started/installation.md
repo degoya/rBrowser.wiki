@@ -239,7 +239,8 @@ Chromium starts:
 
 The deb and rpm install the helper root's and setuid, so both cases are covered. For the archive,
 once, in its folder: `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`.
-`--no-sandbox` (or `engines.chromium.sandbox` off) starts without the sandbox, at your own risk.
+`--no-sandbox` (or **Settings › Engines › Chromium/CEF › Chromium sandbox** off,
+`engines.chromium.sandbox`) starts without the sandbox, at your own risk.
 
 **What the system needs:** Chromium's libraries - on Ubuntu and Debian `libnss3 libgbm1
 libxkbcommon0 libasound2t64 libatk-bridge2.0-0t64 libcups2t64 libxcomposite1 libxdamage1

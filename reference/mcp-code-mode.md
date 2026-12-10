@@ -73,11 +73,6 @@ a request of the MCP server. A script has no `fetch`, `require`, `import`, timer
 network or environment; `script_run` cannot call itself. It runs in a fresh WebAssembly sandbox
 per run.
 
-The log (`rbrowser.log`) has one entry per run: the tool (`script_run` or `script_<name>`), its
-duration and outcome (`ok` or the failure's code), and below it the inner calls, each with its
-tool, duration and outcome - the first 50 by name, the rest counted. It names no arguments,
-answers or messages, which may hold page text or secrets.
-
 | Setting | Default | Limit |
 | --- | --- | --- |
 | `mcp.scripts.timeoutMs` | 30000 | the run, tool calls included |
@@ -91,6 +86,20 @@ call as `args.invalid` (`legacyCode` `invalid_arguments`), which the script can 
 refusal names the tool and the script's line. A tool name of anything but lower-case letters,
 digits and `_`, or longer than 128 characters, is refused as `tool.not_found`. Codes: `script.disabled`, `script.syntax`, `script.timeout`,
 `script.call_limit`, `script.recursion`, `script.memory`, `script.stack`, `script.error`.
+
+### See what a run did
+
+Each run is one entry: the tool (`script_run` or `script_<name>`), its duration and outcome
+(`ok` or the failure's code), and below it the inner calls, each with its tool, duration and
+outcome - the first 50 by name, the rest counted. A run refused before it started (code mode
+off, arguments not taken, a saved script untrusted or not there) is an entry too, with its code
+and no calls. The entries name no arguments, answers or messages, which may hold page text or
+secrets.
+
+- **Check connection** in **Settings › Automation › MCP** shows **Recent script runs**: the last
+  20 runs since rBrowser started, newest first, each with its tool, **OK** or **Failed** with the
+  code, the duration, how long ago and how many inner calls. Open a run to see its inner calls.
+- The log (`rbrowser.log`) has the same entry for every run.
 
 ## Saved scripts
 
@@ -158,8 +167,40 @@ trust from the project's files before and after reading it, so a run always runs
 trusted.
 
 A file that is not a valid saved script - no head, a head that is not JSON or lacks a field, a
-syntax error in the body, too long, a name that is taken - is not offered, and the log names the
-file and the reason.
+syntax error in the body, too long, a name that is taken - is not offered; the log and the list
+below name the file and the reason.
+
+### See which scripts are offered
+
+With a project open, **Settings › Security & Privacy › Evaluate** lists the saved scripts under
+**Saved scripts folder**: each file with its state as a badge.
+
+| State | Meaning |
+| --- | --- |
+| **Offered** | Listed as `script_<name>` |
+| **Off** | Code mode is off (`mcp.scripts.enabled`) |
+| **Not trusted** | The workspace is not trusted |
+| **Invalid** | The file is no valid saved script; the reason is written below it |
+| **Name taken** | A core or plugin tool has the name already; the tool is named, rename the file |
+
+The list follows the folder by itself while the page is open: a file added or deleted shows
+within a second or two. With code mode off it says so, with a link to the setting; in an
+untrusted workspace a **Show workspace trust** button opens the trust dialog, where only a
+person decides. A folder outside `.rbrowser/scripts` is named instead of a list. **Open MCP
+scripts folder** below the list opens the folder.
+
+An agent asks for the same list with `script_tools`:
+
+```json
+{ "saved": true }
+```
+
+Beside the search's answer comes `saved`: `enabled`, `trusted` and `scripts`, each with its
+`name`, `path` (relative to the project) and `state` - `offered`, `disabled`, `untrusted`,
+`invalid` with its `reason`, or `conflict` with the `tool` that has the name. So an agent learns
+why its `script_<name>` is missing. Neither the list nor the answer carries a script's
+description or schema; in a workspace nobody trusted not even an invalid file's reason, which
+the list shows once the workspace is trusted. A reason is cut at 240 characters.
 
 **Changes need no restart.** rBrowser looks at the folder and the trust decisions at most once a
 second while a client asks; a new, changed or deleted file, or trust given or revoked, changes

@@ -70,7 +70,8 @@ client's file in the project (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.to
 `.pi/mcp.json`) and the connection for every project (the command to copy, or the client's user
 file after you tick it, with a backup). Both use stdio through the bridge `rbrowser-mcp mcp` (its
 copy outside the program folder on Windows), so no token is written anywhere; without a project
-in the client's folder it connects to the one running rBrowser. **Check connection** shows whether a client reached rBrowser.
+in the client's folder it connects to the one running rBrowser. **Check connection** shows whether a client reached rBrowser,
+and below it the last runs of [MCP code mode](mcp-code-mode#see-what-a-run-did).
 
 ## 3. Try it
 

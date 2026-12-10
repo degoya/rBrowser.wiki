@@ -135,7 +135,8 @@ rBrowser then runs its bundled CEF, and a notice names the reason and the versio
 
 - your build is another CEF version - after an rBrowser update, build the new pinned version;
 - a file of the runtime is missing, or the folder is no longer there;
-- a file of the runtime changed since you confirmed it - confirm again in the settings;
+- a file of the runtime changed since you confirmed it - confirm again in **Settings › Engines ›
+  Chromium/CEF › Own CEF runtime** (the notice's **Setting** button opens it);
 - another user can change the folder of your build (macOS, Linux) - build below your home folder;
 - the copy has to be renewed while another rBrowser window runs from it - close every window and
   start again;
