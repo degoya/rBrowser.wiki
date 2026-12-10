@@ -15,7 +15,7 @@ An untrusted project still shows your site in its grid:
 | Layout | Snippets (`.rbrowser/snippets/`) |
 | Environments | Project plugins (`.rbrowser/plugins/`) |
 | Emulation, without request headers | Mocks (`.rbrowser/mocks/`) |
-| | Page scripts (`.rbrowser/scripts/`) |
+| | Page scripts and saved MCP scripts (`.rbrowser/scripts/`, see [MCP code mode](mcp-code-mode#saved-scripts)) |
 | | Request headers (`emulation.headers`, `breakpoints[].headers`) from `config.json` **and** `config.local.json` |
 | | Extension recommendations (`extensions`, see [Chrome extensions](extensions)) |
 | | The network overrides `network.ignoreCertificateErrors`, `network.proxy` and `network.hostResolverRules`, from `config.json` and `config.local.json` |
@@ -38,7 +38,9 @@ dropped when the project loads, with a warning naming it.
 
 The API client and the load test check the trust from the project's files right before they send
 a request or start a run, so a request a pull just added never goes out in a project you trusted
-before it arrived.
+before it arrived. MCP's saved scripts are held the same way: the tool list offers them only
+while the project's files are as you trusted them, and every run checks again
+([MCP code mode](mcp-code-mode#when-they-are-offered)).
 
 Headers you set live (with [emulation](emulation), `emulation.set`) are sent in an untrusted
 project as well; only the headers from the project's files wait for trust.

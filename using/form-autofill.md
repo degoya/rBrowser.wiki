@@ -93,7 +93,10 @@ A field the strategy does not apply to gets a valid value.
 ```
 
 In a valid fill the profile replaces the generated values of the fields it names; a password is
-always generated, never taken from a profile.
+always generated, never taken from a profile. A fill with a profile that is neither in the
+settings nor among the [presets](#presets-from-a-form) fails, and the panel's status line links to
+the list: **Open the setting** opens **Settings › DevTools & Debugging › Form autofill ›
+Profiles**.
 
 **Seed** (`form-autofill.seed`): the same seed fills the same values. `0` (default) takes a new
 seed for every fill; the panel and the MCP answer name the seed used, so you can repeat a run.

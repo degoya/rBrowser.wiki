@@ -1083,6 +1083,7 @@ window's order. The key is the name in the config files and the name the MCP too
 | `mcp.scripts.timeoutMs` | **Script time limit** - How long one MCP script may run, its tool calls included, in milliseconds. | A whole number from 1000 to 590000 | `30000` | User | protected | `rbrowser://settings/mcp.scripts.timeoutMs` |
 | `mcp.scripts.maxCalls` | **Script tool calls** - The most tool calls one MCP script may make. | A whole number from 1 to 10000 | `200` | User | protected | `rbrowser://settings/mcp.scripts.maxCalls` |
 | `mcp.scripts.maxResultBytes` | **Largest script answer** - The largest answer of an MCP script, in bytes. Longer answers are cut. | A whole number from 1024 to 16777216 | `65536` | User | protected | `rbrowser://settings/mcp.scripts.maxResultBytes` |
+| `mcp.scripts.dir` | **Saved scripts folder** - Where the project's saved MCP scripts live: .rbrowser/scripts or a folder inside it, which workspace trust covers. | Text | `".rbrowser/scripts"` | User | protected | `rbrowser://settings/mcp.scripts.dir` |
 
 ### Portal and pairing
 

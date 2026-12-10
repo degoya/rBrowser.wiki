@@ -112,6 +112,7 @@ there while that plugin is enabled.
 | [`recorder_step_update`](#recorder_step_update) | recorder | - | - | - |
 | [`recorder_stop`](#recorder_stop) | recorder | - | `recorder.pause`, `recorder.stop` | - |
 | [`script_run`](#script_run) | scripts | all | `mcp.run_script` | yes |
+| [`script_tools`](#script_tools) | scripts | - | - | - |
 | [`sitemap_cancel`](#sitemap_cancel) | sitemap | - | `sitemap.cancel` | - |
 | [`sitemap_capture`](#sitemap_capture) | sitemap | - | `sitemap.capture`, `sitemap.capture_visible` | - |
 | [`sitemap_discover`](#sitemap_discover) | sitemap | - | - | - |
@@ -1493,13 +1494,25 @@ Run a short JavaScript that calls rBrowser's tools and answers only what it retu
 
 - **Target:** `"all"` (default), a view id or a breakpoint id
 - **Command:** `mcp.run_script` (MCP code mode settings)
-- **Guarded:** Off until a person switches on the setting mcp.scripts.enabled (code script.disabled); every rb.* call inside runs through the same router and guards as a direct call, script_run itself is refused there (script.recursion), and a run is bounded by mcp.scripts.timeoutMs and mcp.scripts.maxCalls in a sandbox without file system, network or process.
+- **Guarded:** Off until a person switches on the setting mcp.scripts.enabled (code script.disabled); every rb.* call inside runs through the same router and guards as a direct call, script_run itself is refused there (script.recursion), and a run is bounded by mcp.scripts.timeoutMs and mcp.scripts.maxCalls in a sandbox without file system, network or process; calls started together run at most 8 at once, each counted. The project's saved scripts (script_<name>) run the same way, only in a workspace a person trusted (scripts.untrusted) and never inside a script.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `code` | string | yes | The script: the body of an async function with the parameters `args` and `target`; `return` gives the answer. At most 64 KiB. |
 | `args` | any | no | Any JSON value; the script gets it as `args` (default `{}`). |
 | `target` | integer or string | no | `"all"` (default), a view id or a breakpoint id. The script gets it as `target` and passes it on to the tools it calls. |
+
+### `script_tools`
+
+Find rBrowser tools for an MCP code-mode script: answers the rb.* signatures (name, signature, short description, params with their types, optional ones with ?) of the tools whose name or description match the words of query, best first, at most 20 (more: how many did not fit); names gives tools by exact name first. Every tool of this session, plugins' included, except script_run and saved scripts. Also callable in a script as rb.script_tools({ query }). Example: { "query": "cookies" }
+
+- **Target:** none - acts on the session's tool list
+- **Command:** none - a read: the rb.* signatures of the session's tools for a code-mode script; no command searches them
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `query` | string | no | Words to look for in the tools' names and descriptions (`screenshot`, `cookies copy`). |
+| `names` | array of string | no | Exact tool names whose signatures to answer, before the query's hits. |
 
 ## sitemap
 
@@ -3462,6 +3475,7 @@ These commands are not reachable over MCP, each for the reason given.
 | `layout.minimap.toggle` (Show or hide the canvas minimap) | display only: the minimap in the toolbar |
 | `layout.zoom_to_fit` (Zoom to fit: every view in sight) | ui-only: fits every view into the window; on the canvas MCP canvas_zoom "fit" runs it, the other modes have no hand zoom an agent sets |
 | `mcp.copy_config` (Show the Claude Code line for MCP) | ui-only: a line for the person's agent configuration |
+| `mcp.open_scripts_folder` (Open MCP scripts folder) | opens the file manager; tools/list names each saved script's file |
 | `mcp.setup` (Connect an AI agent over MCP…) | a person's dialog: a person connects an AI client and confirms every file it writes |
 | `mcp.toggle` (Switch the MCP server on or off) | protected: MCP cannot switch itself |
 | `page_api.toggle` (Switch the page API on or off) | settings: MCP sets bus.enabled, pageApi.enabled and pageApi.uaSuffix with the settings tools |

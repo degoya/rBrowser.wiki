@@ -209,6 +209,24 @@ throws reports its stack. A request (`rbPlugin.send`) that gets no answer within
 plugin that hangs is suspended. Keep one request in flight per view and ask nothing while there
 is nothing to show.
 
+**Page scripts only while needed.** By default your page scripts run in every document of every
+view. A plugin that draws only now and then - an overlay, a draft - can keep them out while
+nothing of it is shown: any answer of its component that is a JSON object (`@page` included) may
+carry `"$pages": true` or `"$pages": false`, which the host takes out of the answer like `$post`.
+
+- `false` removes the scripts from every view as switching the plugin off would: `onStop` runs in
+  the documents that have them, new documents get none, and the posts to the pages in that same
+  answer are dropped.
+- A post to the pages (`"all"` or a view), a change of the plugin's settings, or `true` brings
+  them back into every view, the current documents included. The posts that woke the plugin
+  reach each view's script on its first call to the host (a request, an event or a log line), so
+  a script should ask its component for the state when it starts.
+- The answer is for all views at once: say `false` only when no view shows anything of your
+  plugin.
+
+The first-party overlay plugins answer it in their page script's start request: overlays,
+container queries, simulators, image overlay, rulers and guides, and Live CSS.
+
 ### Overlays: one host, `rbPlugin.layers`
 
 Everything a page script draws over the page goes into the page's one `<rbrowser-layers>`

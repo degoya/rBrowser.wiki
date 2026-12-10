@@ -84,7 +84,7 @@ Automation › MCP** as narrow as the task allows:
 | --- | --- | --- |
 | **MCP server** (`mcp.enabled`) | off | Any tool at all |
 | **Allow evaluate** (`mcp.allowEvaluate`) | off | Any value a page script can read, with `evaluate` |
-| **Allow MCP scripts** (`mcp.scripts.enabled`) | off | Many tool calls in one run ([MCP code mode](mcp-code-mode)) |
+| **Allow MCP scripts** (`mcp.scripts.enabled`) | off | Many tool calls in one run, and in a trusted project its saved scripts as tools ([MCP code mode](mcp-code-mode)) |
 | **Collect network requests from the start** (`mcp.collectNetwork`) | off | The requests made before it first asked |
 | **Offer resources** (`mcp.resources`) | on | The latest findings, screenshots and the config without a tool call |
 
@@ -115,4 +115,5 @@ More on what rBrowser keeps and what leaves your computer: [Data protection note
 - Get the CDP endpoint's token without being authenticated.
 
 Many calls in one, under the same limits: [MCP code mode](mcp-code-mode) (`script_run`, off
-by default).
+by default; `script_tools` finds the tools a script needs, and a trusted project's saved scripts
+`.rbrowser/scripts/<name>.js` are tools `script_<name>`).

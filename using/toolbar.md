@@ -143,7 +143,8 @@ shortcut:
      updates, trust a key; **Extensions ›**; **ffmpeg ›**
    - **App** - Settings, Settings › Plugins, keyboard shortcuts; **rBrowser theme ›** (System /
      Light / Dark); **Workspace trust ›**; open a project folder, set up a new project, recent projects; reload the configuration; **MCP ›**
-     (**Connect an AI agent over MCP...**, on/off, copy the client configuration); **CDP endpoint ›** (copy, new token); diagnostics
+     (**Connect an AI agent over MCP...**, on/off, copy the client configuration, **MCP code mode
+     settings**, **Open MCP scripts folder**); **CDP endpoint ›** (copy, new token); diagnostics
      ZIP; Handbook; About
 
 Each row shows its shortcut: a direct one (`Ctrl+Shift+1`) right-aligned, a leader chord

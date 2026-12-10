@@ -401,6 +401,7 @@ enabled.
 | Extensions: load an unpacked extension | `extensions.load_unpacked` | `⌘ X O` | none (protected: loads an extension's code into every view; only the person adds one) |
 | Extensions: manage | `extensions.manage` | `⌘ X M` | none (opens the settings window only; extension_list reads the extensions) |
 | Extensions: remove a Chrome Web Store extension | `extensions.remove` | `⌘ X X` | `extension_remove` |
+| Open MCP scripts folder | `mcp.open_scripts_folder` | `⌘ X Y` | none (opens the file manager; tools/list names each saved script's file) |
 | MCP code mode settings | `mcp.run_script` | `⌘ X J` | `script_run` |
 | Delete the request or collection chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_delete` | `⌘ X Delete` | none (ui-only: deletes the chosen request or collection after the panel asks; MCP deletes nothing) |
 | Duplicate the request or collection chosen in the API client *(plugin: API client)* | `plugin.api_client.tree_duplicate` | `⌘ X 2` | none (ui-only: duplicates the chosen request or collection in the API client panel; MCP writes no collection) |

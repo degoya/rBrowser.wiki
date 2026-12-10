@@ -103,6 +103,12 @@ starts may keep running after it; the log names the cause.
 update rBrowser ([Updates](updates)). The hint shows only while updates are not checked at
 the start, and can be switched off under **Settings › General › Updates**.
 
+**A red bar says "rBrowser's core is not reachable".** A page of rBrowser's own interface - the
+toolbar, the status bar, the settings - has no connection to the core, so its buttons and
+shortcuts do nothing. The bar sits at the top of that page, and the log has the line
+`rBrowser shell: the core is not reachable`. Restart rBrowser; if the bar comes back, attach a
+diagnostics ZIP to your report.
+
 ## Sync
 
 **One view shows "desynced".**
@@ -133,6 +139,34 @@ Files**; if the helper cannot start, switch on the polling fallback. See
 **Playwright from WSL cannot connect.**
 In NAT mode Windows' `127.0.0.1` is not reachable from WSL. Ask the MCP tool `cdp_endpoint` for
 the address; it sets up a tunnel and includes the token. See [Playwright](playwright#playwright-from-wsl).
+
+## macOS
+
+**Clicks or keys do nothing in the main window.**
+rBrowser logs how macOS hands on the input of its main window, so a diagnostics ZIP shows where
+a click or a key press ends. To collect it:
+
+1. Start rBrowser with your project and wait three seconds.
+2. Click a toolbar button three times, press a key twice and click once into a view.
+3. Open the settings and click a switch there once.
+4. Quit rBrowser, then run
+   `/Applications/rBrowser.app/Contents/MacOS/rbrowser diagnostics --out ~/Desktop/rbrowser-diag.zip`
+   and attach the ZIP to your report ([Reporting a bug](#reporting-a-bug)).
+
+The lines are tagged `rbrowser::mac_input` and are written at the default log level, a fixed
+number per start so the log stays small:
+
+- the first 30 clicks and key presses: the window macOS gives each to, the key and the main
+  window, the view a click hits and the view that has the keyboard focus before and after;
+- the first 40 changes of the key window (the window that gets the keys);
+- for the first 32 views, the rectangle rBrowser gives the view's window over the main window
+  beside the one Chromium reports;
+- every window with its view tree, 1.5 seconds after the main window shows and after the layout
+  changes, at most four times.
+
+They name no key, address or page content. A window title appears only for rBrowser's own
+windows, cut to 60 characters; any other window shows `<foreign>`. The logs are
+in `~/.local/state/rBrowser/logs/`.
 
 ## Shortcuts
 
