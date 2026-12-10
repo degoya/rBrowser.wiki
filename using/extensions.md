@@ -62,7 +62,8 @@ another rBrowser window too.
 **Updates.** `⌘ X C` asks the Web Store for every installed extension's version and downloads
 only a newer one. An update is never installed by itself: a **bar over the toolbar** names the
 extension and both versions, and only **Update** installs it; **Not now** or **Escape** declines,
-and so does no answer within ten minutes. The same bar asks before an MCP client's install
+and so does no answer within ten minutes. The bar takes the keyboard focus when it opens and,
+once answered, gives it back to where it was. The same bar asks before an MCP client's install
 (below). **Check for extension updates at start** (`engines.chromium.extensions.checkUpdatesAtStart`,
 off) runs the check at every start.
 

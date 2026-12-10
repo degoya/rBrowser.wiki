@@ -55,7 +55,10 @@ The ZIP for a bug report holds the logs, the versions, the project config,
 the list of plugins and `processes.json` (rBrowser's processes by role, id and program, without
 their command lines). Tokens, passwords, `Authorization` and `Cookie` lines, `Bearer`, `Basic`
 and `Digest` values, the user and password in an address and the config's header values are
-masked. **Not masked**: the addresses of pages in the logs.
+masked, and so are the values of the secret headers (`X-CSRF-Token` and the like) and of every
+secret-named parameter of the one list the [bug report](screenshots) and the recorder use
+(tokens and keys, `jwt`, session ids, signed-URL and SAML parameters; `code` stays readable,
+since the log names its own error codes so). **Not masked**: the rest of a page's address in the logs.
 
 **Crash dumps** go in only when you tick **Include crash dumps** beside **Save diagnostics**
 (**Settings › Advanced › Diagnostics**) for that one ZIP, or pass `rbrowser diagnostics

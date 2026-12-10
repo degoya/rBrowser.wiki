@@ -75,7 +75,14 @@ the same.
 
 rBrowser measures its own hot paths while it runs: the sync's wait and replay per engine, the
 loads it gives the views, plugin calls, the shell's queries and the start-up time to the first
-view's first load. **Show the timing counters** (`⌘ D B`, MCP `app_perf`) names the p95 of the
+view's first load. A Firefox view's replay is counted per event kind (`firefox.replay.click`,
+`.hover`, `.wheel`, `.key`, `.scroll`, `.form`, `.focus`) and per step
+(`firefox.replay.step.prologue` in the page, `firefox.replay.step.actions` in Firefox's input).
+`mcp.toolsRevision` times the MCP server's rebuild of its tool list, which runs only when the
+plugin tools change, so its count says how often that was. `plugin.emitDropped` counts the
+page-script messages to plugin panels dropped over their
+[rate limit](plugins#when-a-plugin-misbehaves), with no time.
+**Show the timing counters** (`⌘ D B`, MCP `app_perf`) names the p95 of the
 sync, the shell, the plugins and the start-up; the diagnostics ZIP carries all of them as
 `perf.json`. **Settings › Advanced › Diagnostics › Timing counters** (`performance.counters`, on)
 switches the measuring off; nothing leaves the machine.

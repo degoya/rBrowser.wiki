@@ -104,6 +104,10 @@ More on what rBrowser keeps and what leaves your computer: [Data protection note
   `javascript:` or the browser's own pages. The address bar and the command line keep the wider
   list: a person chose those. A recorder step an agent adds, updates or plays is held to the
   same rule.
+- Run a command only a person runs. Every command the [MCP tools](mcp-tools) list as
+  omitted for a reason other than a display or UI one (`ui-only`, `display`) is refused, and so
+  are `update.install`, `project.open` and `project.new`, whatever their entry says; the answer
+  names the command and the reason: `<id> is a person's, MCP cannot run it: <reason>`.
 - Run rBrowser's shortcuts with the keys it presses in a view (`press_key`): they reach the page
   only. It may change the shortcut of a display or UI command, never of a command
   only a person runs.

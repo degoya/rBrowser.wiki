@@ -35,12 +35,15 @@ scripts/package-windows.sh         # artifacts/windows/rbrowser-<version>-window
 scripts/package-windows.sh --msi   # also the per-user MSI (WiX 5, on Windows only)
 scripts/run-windows.sh             # copy to %LOCALAPPDATA% and start - never run from \\wsl.localhost
 scripts/e2e-windows.sh --package <zip>   # the end-to-end run of K1 to K12 against a package
-scripts/package-linux.sh --deb --rpm     # on Linux: the tarball, deb and rpm into artifacts/linux/
+scripts/package-linux.sh --deb --rpm     # on Linux: the tarball, deb, rpm and SHA256SUMS into artifacts/linux/
 scripts/e2e-linux.sh --package <tar.gz>  # on Linux: the same end-to-end run against the tarball
 ```
 
 The ZIP is reproducible: its members are sorted and dated to the commit's time, so two builds of
-one commit write the same SHA-256. Only the CEF language files `en-US`, `de`, `es` and `fr` ship.
+one commit write the same SHA-256. The Linux tarball is reproducible the same way - its members
+sorted, owned by `0:0`, dated to the commit; the deb and the rpm are nfpm's and not held to that -
+and `artifacts/linux/SHA256SUMS` lists what a run wrote. Only the CEF language files `en-US`,
+`de`, `es` and `fr` ship.
 The MSI is built on Windows only, with WiX 5 pinned exactly (`RB_WIX_VERSION` in
 `scripts/lib/tool-versions.sh`; WiX 5 because WiX 6 and later require accepting a maintenance-fee
 EULA). `scripts/package-msi.sh <package ZIP or folder> <out.msi>` builds it from a package; the
@@ -146,7 +149,9 @@ tool pins move with `scripts/update-deps.sh`, not through Dependabot.
 **Pinning.** Every action is pinned to a full commit SHA with its release as a comment
 (`actions/checkout@<sha> # v7.0.1`), never to a tag such as `@v4`. Every workflow starts from
 `permissions: {}` and gives each job only what it needs (only the release's `publish` job may
-write), has a `concurrency` group and names its runner images. `scripts/check.sh --preflight`
+write), has a `concurrency` group and names its runner images. A job sets up Rust, Node and the
+cargo tools in one step, the composite action `.github/actions/setup-rust`, so the Node and tool
+installers are pinned there once. `scripts/check.sh --preflight`
 holds all of this: `scripts/check-actions-pinned.sh` (also over the plugin SDK's workflow),
 actionlint at its pin and a script test over permissions, runner images and the Dependabot
 directories. A new action is pinned with

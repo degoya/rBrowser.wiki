@@ -414,7 +414,6 @@ edits (a list such as `breakpoints` is one field there); the window's own refere
 | `sitemap.maxPages` | integer | `0` | Capture › Sitemap | At most this many pages per run; 0 for all. |
 | `sitemap.hostIntervalMs` | integer | `250` | Capture › Sitemap | The least time between two page loads on one host, in milliseconds (0 to 60000). |
 | `sitemap.respectRobots` | boolean | `true` | Capture › Sitemap | Leave out the pages the site's robots.txt disallows. |
-| `sitemap.hideSelectors` | array of string | `[]` | Capture › Sitemap | Deprecated, kept so older configs work: more elements to hide before every capture, as CSS selectors - they join `capture.hideSelectors`, which also holds the built-in list of consent managers. |
 | `sitemap.retries` | integer | `1` | Capture › Sitemap | How often a failed page is tried again (0 to 5). |
 | `sitemap.maxDepth` | integer | `3` | Capture › Sitemap | How deep sitemap indexes may nest (0 to 5). |
 | `sitemap.maxSitemapMib` | integer | `10` | Capture › Sitemap | The largest sitemap read, unpacked, in MiB (1 to 50). |

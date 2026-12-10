@@ -165,10 +165,9 @@ Before each page is captured, the render view gets the same preparation as every
 cookie banners and chat widgets hidden, animations and videos frozen, all undone afterwards - see
 [Screenshots without cookie banners and animations](screenshots#without-cookie-banners-and-animations).
 The settings are the capture-wide ones under **Settings › Capture › Cookie-banner hiding**
-(`capture.*`); `sitemap_capture` takes `hideBanners` and `freezeAnimations` for one run.
-
-The older `sitemap.hideSelectors` is **deprecated**: it is empty by default, and selectors still
-listed there join `capture.hideSelectors`. Move them to `capture.hideSelectors`.
+(`capture.*`); `sitemap_capture` takes `hideBanners` and `freezeAnimations` for one run. Your
+own elements to hide go into **More elements to hide** (`capture.hideSelectors`), the same list
+every screenshot uses.
 
 ## Safety
 

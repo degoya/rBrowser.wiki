@@ -47,7 +47,11 @@ A missing alt text, a nameless link and a missing `html lang` share their findin
 [accessibility check](checks#accessibility-axe), so the Findings panel shows each once.
 
 The page's schema.org data as a tree, held to the whole schema.org vocabulary and the rich
-results' needs, is in the [Structured data](structured-data) panel.
+results' needs, is in the [Structured data](structured-data) panel. While that plugin is
+active, it reports an item without a type or with a type schema.org does not know, a missing
+required property and JSON-LD that is no valid JSON, and the SEO check leaves those findings out
+(`microdata.type_missing`, `microdata.type_unknown`, `microdata.required_missing`,
+`structured.jsonld_invalid`); a value that contradicts the page's JSON-LD stays the SEO check's.
 
 **A small crawl:** over MCP (`scope: "crawl"`) the check follows the page's links on the same
 site, up to `seo.maxPages` pages (10), at most four requests a second, and leaves out what the

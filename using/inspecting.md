@@ -82,7 +82,8 @@ shown as a **collapsible tree** instead of plain text.
 | `⌘ V J` | Switch the active view between tree and raw text |
 
 **Settings** under **DevTools & Debugging › JSON/XML viewer** ([reference](settings)):
-on or off, the largest document (20 MiB; a larger one stays plain text with a notice), open as
+on or off, the largest document (20 MiB, which the notice writes as `21.0 MB`; a larger one stays
+plain text with a notice naming its size and the limit), open as
 tree or raw, the levels open at first, light, dark or automatic colours, and **Also in Firefox
 views**.
 

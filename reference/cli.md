@@ -114,7 +114,9 @@ else the current folder. No rBrowser window needs to run.
   (`\\wsl.localhost\<distro>\home\me\my-site`) work as they are.
 - **From WSL**, when you start `rbrowser.exe` from a Linux shell through interop, a Linux path
   is translated: `/home/me/my-site` becomes `\\wsl.localhost\<distro>\home\me\my-site`, and
-  `/mnt/c/work/my-site` becomes `C:\work\my-site`. rBrowser takes the distribution from the
+  `/mnt/c/work/my-site` becomes `C:\work\my-site`. A drive path is read under the distribution's
+  `[automount] root` (`/etc/wsl.conf`, `/mnt` by default): with `root = /win/`,
+  `/win/c/work/my-site` becomes `C:\work\my-site`. rBrowser takes the distribution from the
   current folder; when it cannot tell, it asks for a Windows path (exit code 2).
 - `rbrowser.exe` itself must not live on the WSL share: started from there it ends with exit
   code 2. Copy it to a Windows folder. See [WSL setup](wsl-setup).

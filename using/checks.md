@@ -231,7 +231,12 @@ are [skipped for the engine](#while-the-checks-run).
 | Visual regression | `⌘ C R` | Views that differ from their baselines | [Visual regression](visual-regression) |
 
 When two plugins find the same problem at the same element - a missing alt text found by the SEO
-check, the accessibility check and the outline - the Findings panel shows **one** finding.
+check, the accessibility check and the outline - the Findings panel shows **one** finding. Two
+kinds of problem have one source plugin: an uncaught exception is the error report's while it is
+active (the console check leaves it out), and schema.org data without a type or with an unknown
+one, a property a rich result needs and JSON-LD that is no valid JSON are the structured data
+check's while it is active (the SEO check leaves them out). With the source plugin switched off
+or not installed, the other one reports them.
 
 Besides the plugins, rBrowser reports one rule itself while you browse:
 `media.unsupported-format`, an Info finding for a video or audio the views cannot play - see
@@ -432,7 +437,7 @@ reported** with more than **Unused share reported** unused in every view (warnin
 - a function no view ran (interaction runs only).
 
 **Settings** under **Checks › Coverage** ([reference](settings#coverage)): **Smallest
-file reported** (`coverage.minBytes`, 10 KB), **Unused share reported** (`coverage.unusedPercent`,
+file reported** (`coverage.minBytes`, 10,240 bytes), **Unused share reported** (`coverage.unusedPercent`,
 50 %), **Default mode** (`coverage.defaultMode`, `load` or `interaction`), **Third-party files**
 (`coverage.thirdParty`, on), **Ignored files** (`coverage.ignore`, URL patterns such as
 `*/vendor/*`), **Network idle time** (`coverage.idleMs`, 500 ms) and **Load timeout**

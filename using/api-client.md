@@ -123,7 +123,8 @@ The **Import** tab reads Postman, Insomnia (JSON or YAML), Thunder Client, Bruno
 HTTPie, `.http` files, OpenAPI/Swagger, HAR or a pasted curl command into
 `.rbrowser/api/<folder>/` without overwriting anything. A preview shows what will be written and a
 report of what was taken, what rBrowser does not run (scripts, tests, some auth kinds) and what was
-left out. Tokens, passwords and cookies become `{{$secret name}}` placeholders.
+left out. Tokens, passwords and cookies become `{{$secret name}}` placeholders. A HAR file's
+requests are grouped into one folder per host, the host written in lower case.
 
 ## From the network panel
 

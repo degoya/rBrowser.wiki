@@ -52,7 +52,9 @@ page. If the helper cannot start, rBrowser falls back to polling. Details:
 beside `rbrowser.exe`, so you install nothing inside WSL. rBrowser runs it with
 `wsl.exe -d <distro> -e /mnt/c/.../rbrowser-wsl ...` straight from the Windows folder, so the
 distribution needs its Windows drives mounted (the WSL default) and allowed to run programs from
-them. A distribution that mounts them with `noexec`, or with an `fmask` that takes away the
+them. The drives are found where the distribution mounts them: `/mnt` by default, or the
+`[automount] root` its `/etc/wsl.conf` sets (`/` gives `/c/...`). rBrowser reads that once per
+distribution and run, so after changing it restart rBrowser (and WSL, `wsl --shutdown`). A distribution that mounts them with `noexec`, or with an `fmask` that takes away the
 execute bit, cannot run the packaged helper: copy `rbrowser-wsl` into the distribution and name
 the copy in **Helper path** (`wsl.helperPath`). A stopped distribution is started. The helper watches files for reload on save and, in NAT mode, carries
 the CDP tunnel for Playwright.
@@ -83,6 +85,10 @@ Use stdio and point the client at rBrowser's MCP bridge on Windows, the copy rBr
 ```bash
 claude mcp add rbrowser -- /mnt/c/Users/<you>/AppData/Local/rBrowser/mcp-bridge/rbrowser-mcp.exe mcp
 ```
+
+When the distribution mounts the Windows drives elsewhere (`[automount] root` in
+`/etc/wsl.conf`), the line rBrowser shows and copies for it follows that root - with
+`root = /win/` it starts `/win/c/Users/...` - and the bridge reads a drive path under the same root.
 
 The bridge forwards to the running rBrowser of the project, so the agent drives the views you
 see, and never holds the program folder. Without a running instance it says so. See [MCP server](mcp).

@@ -35,8 +35,10 @@ codecs: see [Own CEF runtime](own-cef-runtime).
 
 Firefox and WebKit cannot be embedded in rBrowser's process like Chromium, so each of their views
 runs in a **window of its own**, placed beside the main window (**Window placement**,
-`engines.external.placement`: `beside`, `monitor:<n>`, or `remember` - where it was last;
-restoring that after a restart of rBrowser is not built yet).
+`engines.external.placement`: `beside`, `monitor:<n>`, or `remember` - where the breakpoint's
+Firefox or Safari window was left, also after a restart of rBrowser, kept per project; a WebKit
+window cannot be placed). A Firefox or Safari window you moved by hand reopens where you left it
+when its view restarts. A new window always lands on a monitor.
 
 **Experimental, off by default:** with **Views in their cells** (`engines.external.embed`) on,
 that window **sits in the view's grid cell** like a Chromium view: rBrowser makes the main window

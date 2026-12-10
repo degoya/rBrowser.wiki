@@ -112,14 +112,15 @@ size.
   frame of its first view. A recording still running is listed once you stop it
   (`Ctrl+Shift+Space C W` or `C V`).
 - Nothing plays or loads until you choose a recording; then all its views stand side by side,
-  each with its breakpoint, length and file size. Each view shows its poster (the first frame)
+  each with its breakpoint, length and file size (in decimal units, `1.5 MB`, as every panel
+  writes sizes). Each view shows its poster (the first frame)
   in a frame of the video's own shape; the poster fills the frame and gives way to the video
   once it has a picture. The frame is never taller than about 60 % of the panel. A recording
   without a poster shows none; converting an MP4 writes one.
 - rBrowser streams a video from the recording. If its player cannot stream one, rBrowser loads
   that video whole into memory once and plays it from there; the status bar says so once for
-  that video. At most 512 MB per recording are held in memory; they are released when you pick
-  another recording or close the panel. A larger video says so under it - show it in the
+  that video. At most 512 MiB (`536.9 MB`) per recording are held in memory; they are released
+  when you pick another recording or close the panel. A larger video says so under it - show it in the
   folder to watch it. MP4 files are never loaded this way.
 - A video that still cannot play says why under its player - Chromium's reason, for example
   `DEMUXER_ERROR_COULD_NOT_OPEN: ...` or `PIPELINE_ERROR_NETWORK` - and once in the status bar.

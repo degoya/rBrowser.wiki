@@ -71,7 +71,10 @@ tables, switches and badges as in the settings - and shares one layout: the main
 buttons with tooltips in the header, a status line with an icon, the same tables, badges and empty
 and loading states, a question asked inline (never a dialog) before something is deleted. The
 panels follow the app's theme (**Settings › General › Appearance › Theme**, `ui.theme`), not only
-the system's light or dark mode, and stay usable at 400 px. The one exception is the
+the system's light or dark mode, and stay usable at 400 px. Sizes and times read alike in every
+panel and in the [Videos panel](video): bytes in decimal units as Chrome's DevTools write
+them (`512 B`, `1.5 kB`, `2.4 MB`; 1 kB is 1000 bytes), times as `4.3 ms`, `12 ms` or `1.25 s`.
+The one exception is the
 [Vue and React DevTools](#vue-and-react-devtools): they are the frameworks' own DevTools and look
 like them.
 
@@ -182,7 +185,9 @@ per plugin, and a closed view's lines go with it.
 
 **Checks:** uncaught exceptions (`console.js-error`, an error) and `console.error` calls
 (`console.console-error`, a warning) become findings when you run the checks (`⌘ K K`, see
-[Checks and findings](checks)).
+[Checks and findings](checks)). While the [error report](checks#error-report) is
+active, it is the one that reports an uncaught exception (`error-report.js-exception`), so the
+Findings panel lists it once; the console reports its `console.error` calls only.
 
 **Settings** under **DevTools & Debugging › Console** ([reference](settings#console)):
 levels shown, messages kept per view (1000), **Clear on navigation** (`console.clearOnNavigate`,
@@ -463,7 +468,10 @@ label and it shows that page.
   `__VUE_PROD_DEVTOOLS__`; the panel says so.
 
 Nothing leaves the view over the network: the backend in the page and the panel talk over DOM
-events and the plugin bridge, so no port and no socket is opened.
+events and the plugin bridge, so no port and no socket is opened. The page is not trusted, so the
+bridge is bounded: the page script listens to a backend only while its panel is connected, drops
+a message over 4 Mi characters, and the panel holds at most about 16 MB of a message arriving in
+pieces, dropping the oldest for room.
 
 **Settings** under **DevTools & Debugging › Framework DevTools** ([reference](settings#framework-devtools)):
 **Vue DevTools** (`frameworkDevtools.vue`) and **React DevTools** (`frameworkDevtools.react`),

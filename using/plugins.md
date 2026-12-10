@@ -292,6 +292,13 @@ setting. The scripts plugins run in the pages of the views keep their own 64 KiB
 that data comes from the pages. Panels that ask for an answer of a given size (SEO, Outline,
 Fonts, PWA check) use the limit.
 
+**Page-script messages to panels.** A page decides how often a plugin's page script sends, so
+rBrowser lets each plugin's page script in each view send at most 1024 messages to its panels at
+once and 512 a second after that - the same fixed limits for every plugin, with no setting. What
+is over is dropped, counted in the [timing counters](about#timing-counters)
+(`plugin.emitDropped`) and logged at most once a minute per plugin, with the number dropped since
+the last line.
+
 ## Writing a plugin
 
 See [Plugin development](plugin-development): the SDK's MIT-licensed templates for feature, check,

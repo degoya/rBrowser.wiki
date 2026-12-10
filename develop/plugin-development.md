@@ -79,7 +79,10 @@ Your plugin reads the effective value of its own key with `settings.get(key)`, a
 `settings.get("checks.rules")` answers the levels the person set on your own rules: an object of
 rule id (without your plugin's prefix) to `off`, `info`, `warning` or `error`, the project's keys
 over the user's. It is read only, and another plugin's rules never show; use it to show your
-findings at the severity the findings run gives them.
+findings at the severity the findings run gives them. `settings.get("plugins.active.<id>")`
+answers `true` while the first-party plugin `<id>` is active - installed, loaded and not
+switched off - and `false` for anything else, a plugin a person installed included; rBrowser's
+own checks use it to leave a finding to the plugin that is its source.
 
 ## Capabilities
 
@@ -133,13 +136,19 @@ page:
   `plugins/web-common/panel-ui/`; your plugin's panel can use the same parts
   ([below](#nuxt-ui-panels-for-your-plugin)). Use a Nuxt UI component wherever one fits, and build
   your own only from Nuxt UI parts.
-  - **One build per panel**, not a shared bundle: `web/vite.config.ts` is
+  - **One build per panel**: `web/vite.config.ts` is
     `panelConfig({ id, root, license, source })` of `panel-ui/vite.panel.ts` and writes
     `panel/dist/` - `panel.js` (one IIFE, no `type="module"`), `panel.css` (only the classes you
     use) and `THIRD-PARTY-LICENSES.txt`; `license` and `source` go into the header of the built
     files. `panel/index.html` loads `dist/panel.css` and, after `<div id="app">`, `dist/panel.js`.
-    rBrowser commits its own panels' `panel/dist/` (the packer builds without npm), and a test
-    builds again and compares, within 640 KiB of script and 256 KiB of styles.
+    **Your panel bundles everything** - Vue, the Nuxt UI components it uses, panel-ui and the
+    styles - so it runs on any rBrowser version.
+  - **rBrowser's own panels share a runtime.** The app serves Vue, the Nuxt UI components its
+    panels use, panel-ui and their styles once, at `rbrowser://plugin/_runtime/1/`, under the
+    panels' unchanged sandbox and CSP; a first-party panel is built with `runtime: true` and
+    carries only its own code and rules (held to 192 KiB of script and 16 KiB of styles). The
+    runtime's module list follows every Nuxt UI release and is no contract for other plugins, so
+    the SDK template leaves `runtime` off.
   - `web/src/panel/main.ts` calls `mountPanel(App, { prefix: 'plugin.<id>.', name })`. Its
     prelude puts an in-memory stand-in where the sandbox refuses `localStorage`, follows the
     app's theme (`ui.theme`) and connects to the panels window. A component gets `usePanel()`:
@@ -150,7 +159,10 @@ page:
   - **Events.** A page script's `emit`, an answer's `$post` to the panel and the host's own
     events reach a component through `onPanelEvent((message, view) => ...)` of
     `panel-ui/src/events.ts`; it returns the function that stops listening, and `view` is set
-    when the host names one. A panel that needs no events bundles none.
+    when the host names one. A panel that needs no events bundles none. A page script's `emit`
+    is held to 1024 messages at once and 512 a second per view, for every plugin alike; what is
+    over is dropped, counted (`plugin.emitDropped`) and logged once a minute - send a summary
+    per frame rather than one message per page event.
   - `App.vue` starts with `PanelFrame` (title, icon, the header's actions as `IconAction`s, the
     status line), then Nuxt UI components. Code in [syntax colours](devtools-panels#syntax-colours)
     comes from `panel-ui/src/code/` (`CodeBlock`, `CodeEditor`). Tabs go in `PanelTabs` of
@@ -238,10 +250,10 @@ relative paths hold.
 
 | | |
 | --- | --- |
-| Version | panel-ui 0.1.0 with Vue 3.5.45, Nuxt UI 4.12.0, Tailwind CSS 4.3.5 and the Lucide icons (`@iconify-json/lucide` 1.2.154), built with Vite 8.3.8 on Node 26.13.1; `web/package.json` pins them |
+| Version | panel-ui 0.1.0 with Vue 3.5.47, Nuxt UI 4.13.1, Tailwind CSS 4.3.5 and the Lucide icons (`@iconify-json/lucide` 1.2.165), built with Vite 8.4.2 on Node 26.15.0; `web/package.json` pins them |
 | Licence | panel-ui and `texts.js` are **MIT**, like the SDK. What the build bundles is MIT (Vue, Nuxt UI and its packages, Tailwind CSS) and ISC (Lucide); the build writes every package's name, version and licence text into `panel/dist/THIRD-PARTY-LICENSES.txt` - ship it with the panel |
-| How to include it | Keep `web/web-common/` as it is - replace it with a newer SDK's copy, never edit it. Name your plugin in `web/vite.config.ts` (`id`, `license`) and in `web/src/panel/main.ts` (the text prefix `plugin.<id>.`) |
-| Size | The example: `panel.js` about 350 KB (110 KB gzip), `panel.css` 206 KB (26 KB gzip); rBrowser holds its own panels to 640 KiB of script and 256 KiB of styles |
+| How to include it | Keep `web/web-common/` as it is - replace it with a newer SDK's copy, never edit it. It also carries the build presets rBrowser's own plugins use: `web/tsconfig.json` extends `web-common/tsconfig.base.json`, and `web/vitest.config.ts` is `panelTestConfig()` of `web-common/panel-ui/vitest.panel.ts`. Name your plugin in `web/vite.config.ts` (`id`, `license`) and in `web/src/panel/main.ts` (the text prefix `plugin.<id>.`) |
+| Size | The example: `panel.js` about 350 KB (110 KB gzip), `panel.css` 206 KB (26 KB gzip), everything bundled; panel-ui's budget for a panel that bundles everything is 672 KiB of script and 256 KiB of styles (`BUDGET` in `panel-ui/vite.panel.ts`) |
 
 Build the panel before you pack the plugin; the template does not check in `panel/dist/`:
 
