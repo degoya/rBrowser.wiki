@@ -78,7 +78,7 @@ reason in words (not only a colour):
 
 - **Trust this project** trusts it. The blocked parts become active; request headers reach the
   views at once, and the project's plugins load at once, without a restart
-  ([Live loading](plugins#live-loading)).
+  ([Live loading](plugins#live-loading)). The badge leaves the toolbar at once.
 - **Stay restricted** keeps everything blocked. Nothing is stored; the badge stays.
 
 `trust.grant` never trusts by itself: it only opens the dialog. The button in the dialog is the
