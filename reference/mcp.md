@@ -25,6 +25,10 @@ claude mcp add rbrowser -- /mnt/c/Users/<you>/AppData/Local/rBrowser/mcp-bridge/
 claude mcp add --transport http rbrowser http://127.0.0.1:<port>/mcp --header "Authorization: Bearer <token>"
 ```
 
+The bridge forwards up to eight requests at once, so a long tool call holds up neither `ping` nor
+other calls; more wait their turn. A request the client cancels while it waits is dropped; one that
+already runs in rBrowser runs to its end.
+
 ## The tools
 
 50 tools, grouped as in [MCP tools](mcp-tools):

@@ -147,8 +147,10 @@ Which way depends on WSL's networking mode ([WSL setup](wsl-setup)):
   It prints the port inside WSL and runs until you stop it. Without `--port` it takes
   `cdp.port`, so a fixed port in the settings saves looking it up.
 
-The tunnel carries only bytes: the proxy still checks the token of every connection. It needs the
-WSL helper `rbrowser-wsl`, which the package does not carry yet.
+The tunnel carries only bytes: the proxy still checks the token of every connection. For a client
+that reads slowly or pauses it holds up to 32 MiB per connection (a large screenshot fits); a client
+further behind is disconnected, and rBrowser's log says why. The tunnel needs the WSL helper
+`rbrowser-wsl`, which ships in the Windows package.
 
 ## The example
 

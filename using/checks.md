@@ -267,7 +267,7 @@ breakpoints of each.
 
 ## Lighthouse
 
-`⌘ K L` runs [Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.7.0 once **per Chromium
+`⌘ K L` runs [Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.9.1 once **per Chromium
 breakpoint**, each with that breakpoint's size, pixel ratio, mobile setting and user agent, one
 after another. Lighthouse runs in a headless browser of its own, so your views do not navigate.
 Failed audits (a score below 0.9) become findings per breakpoint; audits that name elements give

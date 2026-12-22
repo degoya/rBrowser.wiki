@@ -54,6 +54,9 @@ it installs only the ones you choose:
   plugin of yours. A catalog that did not answer is not asked again for five minutes.
   **Prefer the plugin catalog** (`plugins.catalog.preferRepository`, on) off installs every
   chosen plugin from the package and reaches no network.
+- **Several versions in the package folder.** When `plugins\` holds more than one version of a
+  plugin - a new ZIP unpacked over an older folder - the highest one loads, or the next older one
+  when it is refused.
 - **A project that needs a plugin.** When the project's `.rbrowser/config.json` has settings of a
   first-party plugin that is not installed (for example a `coverage` entry under `checks`), the
   status bar says *This project uses plugins that are not installed: ...* with an **Install**

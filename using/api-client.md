@@ -11,7 +11,8 @@ The open request's **header** stands above its tabs: method, URL and **Send**; b
 title, the collection (a pick list), **Save**, **Save as new**, **Delete**, **Copy as code** with
 its language and **Benchmark**. The tabs below it - Parameters, Headers, Body, Auth, Checks,
 Options - can be as tall as they need: switching tabs moves nothing in the header. The result of
-Copy as code and of a benchmark shows under the tabs.
+Copy as code and of a benchmark shows under the tabs. Opening another or a new request over
+unsaved changes asks first: **Replace** drops them, **Keep mine** leaves the editor as it is.
 
 The side column has the **Environment** pick list at the top, always there (*No environment*
 while `.rbrowser/api/http-client.env.json` has none), and four tabs under it, each an icon
@@ -92,6 +93,7 @@ two environments can swap names in one save. A rename onto the name of an enviro
 private values is refused (*already there*): remove that environment and save first, or choose
 another name. One save can remove an environment and give its name to another.
 
+Unsaved edits stay in the tab until you save them; **Read again** asks before it replaces them.
 When the file changed on disk since the tab read it, a save is refused; **Read again**, then make
 your change. When the file cannot be written, the private values are put back as they were, so the
 two never disagree.

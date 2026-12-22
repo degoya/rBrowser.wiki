@@ -272,7 +272,7 @@ relative paths hold.
 
 | | |
 | --- | --- |
-| Version | panel-ui 0.1.0 with Vue 3.5.47, Nuxt UI 4.13.1, Tailwind CSS 4.3.5 and the Lucide icons (`@iconify-json/lucide` 1.2.165), built with Vite 8.4.2 on Node 26.15.0; `web/package.json` pins them |
+| Version | panel-ui 0.1.0 with Vue 3.5.48, Nuxt UI 4.13.3, Tailwind CSS 4.3.5 and the Lucide icons (`@iconify-json/lucide` 1.2.169), built with Vite 8.4.5 on Node 26.15.1; `web/package.json` pins them |
 | Licence | panel-ui and `texts.js` are **MIT**, like the SDK. What the build bundles is MIT (Vue, Nuxt UI and its packages, Tailwind CSS) and ISC (Lucide); the build writes every package's name, version and licence text into `panel/dist/THIRD-PARTY-LICENSES.txt` - ship it with the panel |
 | How to include it | Keep `web/web-common/` as it is - replace it with a newer SDK's copy, never edit it. It also carries the build presets rBrowser's own plugins use: `web/tsconfig.json` extends `web-common/tsconfig.base.json`, and `web/vitest.config.ts` is `panelTestConfig()` of `web-common/panel-ui/vitest.panel.ts`. Name your plugin in `web/vite.config.ts` (`id`, `license`) and in `web/src/panel/main.ts` (the text prefix `plugin.<id>.`) |
 | Size | The example: `panel.js` about 350 KB (110 KB gzip), `panel.css` 206 KB (26 KB gzip), everything bundled; panel-ui's budget for a panel that bundles everything is 672 KiB of script and 256 KiB of styles (`BUDGET` in `panel-ui/vite.panel.ts`) |
@@ -287,7 +287,7 @@ rb-plugin-pack package . --component target/component.wasm --key <private.pem> -
 ```
 
 The manifest names the panel with `[[panels]]` (`entry = "panel/index.html"`, `icon`), and
-`sdk/ci/plugin.yml` builds and tests the panel on Node 26.13.1 with the rest. The panel runs in the
+`sdk/ci/plugin.yml` builds and tests the panel on Node 26.15.1 with the rest. The panel runs in the
 sandbox described [above](#panels-and-page-scripts): no network, no web fonts, no icon downloads,
 no `localStorage`.
 

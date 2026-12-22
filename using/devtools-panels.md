@@ -32,8 +32,8 @@ besides the shown one by default, set in **Settings › Plugins › Installed pl
 
 Every panel opens in the panels' content area and the side bar marks it - Rulers and guides,
 the screenshot editor and the simulators too. Opened without a panel named, the panels start with
-the first panel that is not one of those three. A panel with unsaved work (the screenshot editor)
-keeps it when you switch to another panel and back. A panel whose texts never arrive says "The
+the first panel that is not one of those three. A panel with unsaved work (the screenshot editor,
+Live CSS, Todo, Snippets, the API client, Load test) keeps it when you switch to another panel and back. A panel whose texts never arrive says "The
 panel's texts did not arrive." with **Retry**.
 
 **When a panel has to wait.** A plugin answers one call at a time, so a panel that asks while its
@@ -390,7 +390,8 @@ location.reload();
 
 The panel shows the list of snippets, with a search, beside a card with the editor: the name, the
 code in colour, **Run in** (all views or the active one) and **Run** as the main action. Deleting a
-saved snippet asks first, in the panel. Each run is a card with a badge, the views and the value in
+saved snippet asks first, in the panel, and so does opening another or a new snippet over unsaved
+changes (**Replace** or **Keep mine**). Each run is a card with a badge, the views and the value in
 colour; an error reads as a sentence, its stack trace on request.
 
 A snippet past its timeout is stopped and the view stays usable. A snippet whose header does not

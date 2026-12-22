@@ -18,5 +18,8 @@ is **Save shown as requests** in the [network panel](network-panel#into-the-api-
 The list reads the saved requests again when the panel gets the focus back or the list opens.
 Without the API client plugin, the button says that plugin is not loaded and where to turn it on.
 
+Opening another or a new scenario over unsaved changes asks first: **Replace** drops them, **Keep
+mine** leaves the editor as it is.
+
 The limits are in **Settings › Network › Load test** (50 users, 200 requests a second and 5
 minutes by default) - only you can raise them. MCP can read reports, never start or change a run.
